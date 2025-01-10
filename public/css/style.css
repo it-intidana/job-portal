@@ -38,7 +38,7 @@
 }
 body {
   margin: 0;
-  font-family: var(--bs-body-font-family);
+  font-family: 'Roboto';
   font-size: var(--bs-body-font-size);
   font-weight: var(--bs-body-font-weight);
   line-height: var(--bs-body-line-height);
@@ -124,10 +124,7 @@ b, strong {
 small, .small {
   font-size: 0.875em;
 }
-mark, .mark {
-  padding: 0.2em;
-  background-color: #fcf8e3;
-}
+
 sub, sup {
   position: relative;
   font-size: 0.75em;
@@ -9142,7 +9139,7 @@ textarea.form-control-lg {
   outline: none !important;
 }
 body {
-  font-family: 'Mont-Regular';
+  font-family: 'Roboto';
   font-size: 16px;
   border: none;
   height: 100%;
@@ -9160,19 +9157,19 @@ h1, h2, h3, h4, h5, h6 {
   margin: 0;
   line-height: 1.2;
   padding: 0px 0 20px;
-  font-family: 'Inter-Bold';
+  font-family: 'Roboto';
 }
 h1 span, h2 span, h3 span, h4 span, h5 span, h6 span {
   font-size: inherit;
   font-family: inherit;
   display: inline-block;
-  color: #A8DF8E;
+  color: #8eaedf;
 }
 h1 {
   font-size: 66px;
 }
 h1 span {
-  color: #A8DF8E;
+  color: #8eaedf;
 }
 h2 {
   font-size: 30px;
@@ -9182,7 +9179,7 @@ h2 {
 h2:after {
   content: "";
   position: absolute;
-  background-color: #A8DF8E;
+  background-color: #8eaedf;
   width: 70px;
   height: 4px;
   bottom: 0px;
@@ -9213,13 +9210,13 @@ span {
 p, q {
   font-size: 16px;
   line-height: 1.8;
-  font-family: 'Inter-Regular';
+  font-family: 'Roboto';
 }
 p span, q span {
   font-size: inherit;
 }
 a {
-  color: #A8DF8E;
+  color: #8eaedf;
 }
 a:hover {
   color: #000;
@@ -9237,7 +9234,7 @@ a:hover {
 }
 button, .btn {
   -webkit-transition: all 0.3s ease;
-  font-family: 'Mont-Book';
+  font-family: 'Roboto';
   font-size: 16px;
   text-align: center;
   font-weight: bold;
@@ -9247,8 +9244,8 @@ button, .btn {
 }
 button.btn-primary, .btn.btn-primary {
   color: #ffffff;
-  background: #A8DF8E;
-  border: 2px solid #A8DF8E;
+  background: #8eaedf;
+  border: 2px solid #8eaedf;
 }
 button.btn-primary:hover, button.btn-primary:focus, .btn.btn-primary:hover, .btn.btn-primary:focus {
   border: 2px solid #242021;
@@ -9260,13 +9257,13 @@ button.btn-secondary, .btn.btn-secondary {
   border: 2px solid #242021;
 }
 button.btn-secondary:hover, button.btn-secondary:focus, .btn.btn-secondary:hover, .btn.btn-secondary:focus {
-  border: 2px solid #A8DF8E;
-  background: #A8DF8E;
+  border: 2px solid #8eaedf;
+  background: #8eaedf;
   color: #ffffff;
 }
 button.btn-outline-primary, .btn.btn-outline-primary {
-  color: #A8DF8E;
-  border: 2px solid #A8DF8E;
+  color: #8eaedf;
+  border: 2px solid #8eaedf;
 }
 button.btn-outline-primary:hover, button.btn-outline-primary:focus, .btn.btn-outline-primary:hover, .btn.btn-outline-primary:focus {
   background: transparent;
@@ -9274,7 +9271,7 @@ button.btn-outline-primary:hover, button.btn-outline-primary:focus, .btn.btn-out
   border-color: #242021;
 }
 button.btn-outline-secondary, .btn.btn-outline-secondary {
-  font-family: 'Mont-Bold';
+  font-family: 'Roboto';
   border: 1px solid #ffffff;
   color: #ffffff;
   font-size: 14px;
@@ -9287,7 +9284,7 @@ button:focus, button:active, .btn:focus, .btn:active {
   box-shadow: none !important;
 }
 header .navbar-brand {
-  font-family: 'Mont-Bold';
+  font-family: 'Roboto';
 }
 .bg-2 {
   background: #F5F7FA;
@@ -9328,11 +9325,11 @@ header .navbar-brand {
 }
 .section-0 h1 {
   color: #FFF;
-  font-family: 'Inter-Bold';
+  font-family: 'Roboto';
 }
 .section-0 p {
   color: #FFF;
-  font-family: 'Inter-Bold';
+  font-family: 'Roboto';
   font-size: 24px;
 }
 .section-2 .single_catagory {
@@ -9347,7 +9344,7 @@ header .navbar-brand {
   background: #ffffff;
 }
 .section-3 .sidebar h2 {
-  font-family: 'Inter-Medium';
+  font-family: 'Roboto';
   font-size: 18px;
   padding-bottom: 15px;
   font-weight: normal;
@@ -9403,27 +9400,10 @@ header .navbar-brand {
   -moz-transition: 0.3s;
   -o-transition: 0.3s;
   transition: 0.3s;
-  font-family: 'Inter-Medium';
+  font-family: 'Roboto';
   text-transform: none;
 }
-.section-3 .job_listing_area .job_lists .single_jobs .jobs_right .apply_now a.heart_mark {
-  width: 40px;
-  height: 40px;
-  -webkit-border-radius: 5px;
-  -moz-border-radius: 5px;
-  border-radius: 5px;
-  color: #0ed300;
-  font-size: 14px;
-  line-height: 40px;
-  text-align: center;
-  display: inline-block;
-  background: #EFFDF5;
-  margin-right: 15px;
-}
-.section-3 .job_listing_area .job_lists .single_jobs .jobs_right .apply_now a.heart_mark:hover {
-  background: #00D363;
-  color: #fff;
-}
+
 .section-4 .job_details_area .job_sumary .summery_header {
   border-bottom: 1px solid #EAEAEA;
   padding: 40px;
@@ -9553,7 +9533,7 @@ header .navbar-brand {
   -webkit-border-radius: 5px;
   -moz-border-radius: 5px;
   border-radius: 5px;
-  color: #00D363;
+  color: #008dd3;
   font-size: 14px;
   line-height: 40px;
   text-align: center;
@@ -9561,7 +9541,7 @@ header .navbar-brand {
   background: #EFFDF5;
 }
 .section-4 .job_details_area .single_jobs .jobs_right .apply_now a.heart_mark:hover {
-  background: #00D363;
+  background: #008dd3;
   color: #fff;
 }
 label .req {
@@ -9571,13 +9551,13 @@ label .req {
   font-size: 1em;
 }
 footer .nav-link {
-  color: #A8DF8E;
+  color: #8eaedf;
 }
 .section-5 .card .thead, .section-5 .card tbody, .section-5 .card tfoot, .section-5 .card tr, .section-5 .card td, .section-5 .card th {
   border-bottom: 1px solid rgba(0, 0, 0, 0.125);
 }
 .section-5 .card .info1 {
-  font-family: 'Inter-SemiBold';
+  font-family: 'Roboto';
   padding-top: 10px;
   padding-bottom: 10px;
 }
@@ -9597,7 +9577,7 @@ footer .nav-link {
   padding: 10px 40px 10px 15px;
 }
 .section-5 .card .dropdown-menu .dropdown-item:hover {
-  background: #A8DF8E;
+  background: #8eaedf;
   color: #ffffff;
 }
 .section-5 .card .dropdown-menu .dropdown-item:hover i {
@@ -9617,7 +9597,7 @@ footer .nav-link {
   color: #000;
 }
 .section-5 .account-nav ul li a:hover {
-  color: #A8DF8E;
+  color: #8eaedf;
 }
 @font-face {
   font-family: 'fontello';
@@ -9667,7 +9647,7 @@ footer .nav-link {
   font-display: swap;
 }
 @font-face {
-  font-family: 'Inter-Bold';
+  font-family: 'Roboto';
   src: url('../fonts/inter/Inter-Bold.eot');
   src: url('../fonts/inter/Inter-Bold.eot?#iefix') format('embedded-opentype'), url('../fonts/inter/Inter-Bold.woff2') format('woff2'), url('../fonts/inter/Inter-Bold.woff') format('woff'), url('../fonts/inter/Inter-Bold.ttf') format('truetype');
   font-weight: bold;

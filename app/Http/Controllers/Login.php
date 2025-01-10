@@ -51,10 +51,10 @@ class Login extends Controller
             session($sessionData);
 
             Auth::login($user);
-
+            Session::flash('message', 'Register Berhasil!');
             return redirect()->route('dashboard');
         }
-
+        Session::flash('error', 'Register Gagal, coba lagi!');
         return back()->withErrors(['email' => 'Invalid credentials']);
     }
 

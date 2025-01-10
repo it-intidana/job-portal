@@ -3,6 +3,7 @@
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Login;
+use App\Http\Controllers\User;
 
 /*
 |--------------------------------------------------------------------------
@@ -25,6 +26,7 @@ Route::get('/detail', [HomeController::class, 'detail'])->name('job/detail');
 Route::get('/login', [Login::class, 'index'])->name('login');
 Route::post('/login', [Login::class, 'authenticate']);
 Route::get('/register', [Login::class, 'create'])->name('register');
+Route::post('/registerAccount', [User::class, 'register']);
 Route::post('/logout', [Login::class, 'logout'])->name('logout');
 Route::get('/dashboard', function () {
     return view('dashboard');

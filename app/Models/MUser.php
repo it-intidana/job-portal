@@ -10,9 +10,9 @@ class MUser extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    protected $table = 'm_users'; // Nama tabel
-    protected $primaryKey = 'mu_id'; // Primary key
-    public $timestamps = true; // Mendukung created_at dan updated_at
+    protected $table = 'm_users';
+    protected $primaryKey = 'mu_id';
+    public $timestamps = true;
 
     protected $fillable = [
         'mu_name',
