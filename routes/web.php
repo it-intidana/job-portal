@@ -27,6 +27,7 @@ Route::get('/login', [Login::class, 'index'])->name('login');
 Route::post('/login', [Login::class, 'authenticate']);
 Route::get('/register', [Login::class, 'create'])->name('register');
 Route::post('/registerAccount', [User::class, 'register']);
+Route::get('/forgot-password', [Login::class, 'forgotPassword']);
 
 // main
 Route::middleware(['checkLoggedIn'])->group(function () {

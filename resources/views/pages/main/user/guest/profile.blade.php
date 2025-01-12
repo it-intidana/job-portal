@@ -42,7 +42,14 @@
                                 <a href="saved-jobs.html"><i class="bi bi-bookmarks m-2"></i>Saved Jobs</a>
                             </li>
                             <li class="list-group-item d-flex justify-content-between align-items-center p-3">
-                                <a href="saved-jobs.html"><i class="bi bi-box-arrow-in-left m-2"></i>Log Out</a>
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST"
+                                    class="d-flex align-items-center">
+                                    @csrf
+                                    <button type="submit"
+                                        class="btn p-0 m-0 d-flex align-items-center">
+                                        <i class="bi bi-box-arrow-in-left m-2"></i> Log Out
+                                    </button>
+                                </form>
                             </li>
                         </ul>
                     </div>

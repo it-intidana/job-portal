@@ -85,6 +85,57 @@ class Login extends Controller
         return back()->withErrors(['email' => 'Email atau Password tidak cocok.'])->withInput();
     }
 
+    public function forgotPassword()
+    {
+        return view('pages.auth.forgotPassword');
+    }
+
+    public function forgotPasswordSubmit(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'email' => 'required|email',            
+        ], [
+            'email.required' => 'Email perlu diisi.',
+            'email.email' => 'Format email tidak valid.',            
+        ]);
+
+        if ($validator->fails()) {
+            Session::flash('error', 'Kirim Email Gagal! Periksa kembali inputan anda.');
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        $user = MUser::where('mu_email', $request->email)->first();
+
+        if (!$user) {
+            Session::flash('error', 'Email tidak ditemukan.');
+            return back()->withErrors(['email' => 'Email tidak terdaftar.'])->withInput();
+        }
+
+        if ($user && Hash::check($request->password, $user->mu_password)) {
+            $sessionData = [
+                'user_id' => $user->mu_id,
+                'user_name' => $user->mu_name,
+                'user_email' => $user->mu_email,
+                'user_role' => $user->mu_role,
+                'logged_in' => true,
+            ];
+
+            session($sessionData);
+
+            if (is_null($user->mu_last_login)) {
+                Session::flash('message', 'Selamat datang! Silakan lengkapi profil Anda.');
+                return redirect()->route('profile');
+            }            
+
+            Session::flash('message', 'Login Berhasil!');
+            return redirect()->route('index');
+        }
+        Session::flash('error', 'Email atau Password salah.');
+        return back()->withErrors(['email' => 'Email atau Password tidak cocok.'])->withInput();
+    }
+
     public function logout(Request $request)
     {
         Auth::logout();
