@@ -1,14 +1,14 @@
 @extends('layout.main')
 @section('content')
 <section class="section-0 lazy d-flex bg-image-style dark align-items-center"
-    style="background-image: url('http://127.0.0.1:8000/images/banner5.jpg'); background-size: cover;">
+    style="background-image: url('http://127.0.0.1:8000/images/banner5.jpg');">
     <div class="container">
         <div class="row">
             <div class="col-12 col-xl-8">
                 <h1>Find your dream job</h1>
                 <p>Thousands of jobs available.</p>
                 <div class="banner-btn mt-5">
-                    <a href="#" class="btn btn-primary mb-4 mb-sm-0">Explore Now</a>
+                    <a href="{{ route('job') }}" class="btn btn-primary mb-4 mb-sm-0">Explore Now</a>
                 </div>
             </div>
         </div>

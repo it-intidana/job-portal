@@ -15,28 +15,25 @@ use App\Http\Controllers\User;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-
+// guest
 Route::get('/', function () {
     return view('pages.main.index');
 })->name('index');
 Route::get('/job', [HomeController::class, 'list'])->name('job');
 Route::get('/detail', [HomeController::class, 'detail'])->name('job/detail');
 
-// login
+// login & register
 Route::get('/login', [Login::class, 'index'])->name('login');
 Route::post('/login', [Login::class, 'authenticate']);
 Route::get('/register', [Login::class, 'create'])->name('register');
 Route::post('/registerAccount', [User::class, 'register']);
-Route::post('/logout', [Login::class, 'logout'])->name('logout');
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware('auth')->name('dashboard');
 
-Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
-    Route::get('/user', [Login::class, 'index'])->name('user.index');
+// main
+Route::middleware(['checkLoggedIn'])->group(function () {
+    Route::get('/profile', [User::class, 'profileUser'])->name('profile');
+    Route::post('/resetPass', [User::class, 'resetPassword']);
+    Route::post('/logout', [Login::class, 'logout'])->name('logout');
 });
 
-Route::post('/index', [Login::class, 'authenticate']);
+// pic
+Route::get('/dashboard', [Login::class, 'index']);

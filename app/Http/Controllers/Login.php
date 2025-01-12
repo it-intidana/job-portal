@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 use App\Models\MUser;
 
 class Login extends Controller
@@ -27,35 +28,61 @@ class Login extends Controller
 
     public function authenticate(Request $request)
     {
-        $request->validate([
+        $validator = Validator::make($request->all(), [
             'email' => 'required|email',
-            'password' => 'required',
+            'password' => [
+                'required',
+                'min:8',
+                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\[\]{}|;:,.<>\/?\\-]).+$/'
+            ],
+        ], [
+            'email.required' => 'Email perlu diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'password.required' => 'Masukkan Password.',
+            'password.min' => 'Password mengandung 8 karakter.',
+            'password.regex' => 'Password mengandung huruf besar, huruf kecil, dan spesial karakter seperti !@#$%^&*.',
         ]);
+
+        if ($validator->fails()) {
+            Session::flash('error', 'Login Gagal! Periksa kembali inputan anda.');
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
 
         $user = MUser::where('mu_email', $request->email)->first();
 
-        if ($user && Hash::check($request->password, $user->mu_password)) {
-            $user->update([
-                'mu_last_login' => now(),
-            ]);
+        if (!$user) {
+            Session::flash('error', 'Email tidak ditemukan.');
+            return back()->withErrors(['email' => 'Email tidak terdaftar.'])->withInput();
+        }
+    
+        if (!Hash::check($request->password, $user->mu_password)) {
+            Session::flash('error', 'Password salah.');
+            return back()->withErrors(['password' => 'Password yang dimasukkan salah.'])->withInput();
+        }
 
+        if ($user && Hash::check($request->password, $user->mu_password)) {
             $sessionData = [
                 'user_id' => $user->mu_id,
                 'user_name' => $user->mu_name,
                 'user_email' => $user->mu_email,
                 'user_role' => $user->mu_role,
-                'user_password' => $user->mu_password,
                 'logged_in' => true,
             ];
 
             session($sessionData);
 
-            Auth::login($user);
-            Session::flash('message', 'Register Berhasil!');
-            return redirect()->route('dashboard');
+            if (is_null($user->mu_last_login)) {
+                Session::flash('message', 'Selamat datang! Silakan lengkapi profil Anda.');
+                return redirect()->route('profile');
+            }            
+
+            Session::flash('message', 'Login Berhasil!');
+            return redirect()->route('index');
         }
-        Session::flash('error', 'Register Gagal, coba lagi!');
-        return back()->withErrors(['email' => 'Invalid credentials']);
+        Session::flash('error', 'Email atau Password salah.');
+        return back()->withErrors(['email' => 'Email atau Password tidak cocok.'])->withInput();
     }
 
     public function logout(Request $request)
