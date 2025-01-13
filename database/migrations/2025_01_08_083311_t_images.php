@@ -16,8 +16,8 @@ return new class extends Migration
             $table->integer('ti_user_id');
             $table->string('ti_image');
             $table->string('ti_url');
-            $table->timestamp('ti_deleted_at')->nullable();
             $table->timestamps();
+            $table->timestamp('ti_deleted_at')->nullable();
         });
     }
 

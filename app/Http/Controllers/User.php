@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\PCommon;
 use App\Models\MUser;
+use App\Models\TUserDetail;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Session;
-use Illuminate\Support\Facades\Auth;
 
 class User extends Controller
 {
@@ -116,5 +117,78 @@ class User extends Controller
     public function profileUser()
     {
         return view('pages.main.user.guest.profile');
+    }
+
+    public function accountDetail()
+    {
+        $educations = PCommon::where('pc_fieldnm', 'EDUCATION')->get();
+        $maritalStatuses = PCommon::where('pc_fieldnm', 'MARRIED')->get();
+        $experiences = PCommon::where('pc_fieldnm', 'EXPERIENCE')->get();
+
+        $userId = session('user_id');
+        $userDetail = TUserDetail::where('tsd_user_id', $userId)->first();
+
+        return view('pages.main.user.guest.accountDetail', compact('educations', 'maritalStatuses', 'experiences', 'userDetail'));
+    }
+
+    public function updateAccount(Request $request)
+    {
+        $userId = session('user_id');
+        $validator = Validator::make($request->all(), [
+            'umur' => 'required',
+            'gender' => 'required',
+            'education' => 'required',
+            'married' => 'required',
+            'experience' => 'required',
+            'salary' => 'required',
+            'alamat' => 'required',
+        ], [
+            'umur.required' => 'Umur perlu diisi.',
+            'gender.required' => 'Jenis Kelamin perlu diisi.',
+            'education.required' => 'Pendidikan terakhir perlu diisi.',
+            'married.required' => 'Status pernikahan perlu diisi.',
+            'experience.required' => 'Pengalaman perlu diisi.',
+            'salary.required' => 'Ekspektasi gaji perlu diisi.',
+            'alamat.required' => 'Alamat perlu diisi.',
+        ]);
+
+        if ($validator->fails()) {
+            Session::flash('error', 'Update akun gagal, coba lagi!');
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        $userDetail = TUserDetail::where('tsd_user_id', $userId)->first();
+        $request->merge([
+            'salary' => str_replace('.', '', $request->salary)
+        ]);
+
+        if ($userDetail) {
+            $userDetail->update([
+                'tsd_umur' => $request->umur,
+                'tsd_gender' => $request->gender,
+                'tsd_education' => $request->education,
+                'tsd_married' => $request->married,
+                'tsd_experience' => $request->experience,
+                'tsd_salary' => $request->salary,
+                'tsd_alamat' => $request->alamat,
+                'updated_at' => now()
+            ]);
+        } else {
+            TUserDetail::create([
+                'tsd_user_id' => $userId,
+                'tsd_umur' => $request->umur,
+                'tsd_gender' => $request->gender,
+                'tsd_education' => $request->education,
+                'tsd_married' => $request->married,
+                'tsd_experience' => $request->experience,
+                'tsd_salary' => $request->salary,
+                'tsd_alamat' => $request->alamat,
+            ]);
+        }
+
+        Session::flash('message', 'Data berhasil diperbarui!');
+        return redirect()->route('accountDetail');
     }
 }

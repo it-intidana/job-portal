@@ -16,8 +16,8 @@ return new class extends Migration
             $table->integer('tf_user_id');
             $table->string('tf_filename');
             $table->string('tf_url');
-            $table->timestamp('tf_deleted_at')->nullable();
             $table->timestamps();
+            $table->timestamp('tf_deleted_at')->nullable();
         });
     }
 

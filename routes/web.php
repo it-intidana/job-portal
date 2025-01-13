@@ -15,6 +15,10 @@ use App\Http\Controllers\User;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
+Route::fallback(function () {
+    return response()->view('layout.404', [], 404);
+});
+
 // guest
 Route::get('/', function () {
     return view('pages.main.index');
@@ -32,6 +36,8 @@ Route::get('/forgot-password', [Login::class, 'forgotPassword']);
 // main
 Route::middleware(['checkLoggedIn'])->group(function () {
     Route::get('/profile', [User::class, 'profileUser'])->name('profile');
+    Route::get('/accountDetail', [User::class, 'accountDetail'])->name('accountDetail');
+    Route::post('/updateAccount', [User::class, 'updateAccount']);
     Route::post('/resetPass', [User::class, 'resetPassword']);
     Route::post('/logout', [Login::class, 'logout'])->name('logout');
 });
