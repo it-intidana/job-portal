@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\PCommon;
 use App\Models\MUser;
+use App\Models\TImages;
 use App\Models\TUserDetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -19,7 +20,6 @@ class User extends Controller
             'email' => [
                 'required',
                 'email',
-                'max:50',
                 'unique:m_users,mu_email'
             ],
             'password' => [
@@ -116,7 +116,50 @@ class User extends Controller
 
     public function profileUser()
     {
-        return view('pages.main.user.guest.profile');
+        $userId = session('user_id');
+        $userImage = TImages::where('ti_user_id', $userId)->first();
+        $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
+        return view('pages.main.user.guest.profile', compact('profileImage'));
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $userId = session('user_id');
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|max:50',
+            'email' => [
+                'required',
+                'email',
+                'unique:m_users,mu_email'
+            ],
+            'mobile' => 'required',            
+        ], [
+            'name.required' => 'Nama perlu diisi.',
+            'name.max' => 'Nama tidak boleh lebih dari 50 karakter.',
+            'email.required' => 'Email perlu diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email sudah terdaftar sebelumnya.',
+            'mobile.required' => 'No handphone perlu diisi.',            
+        ]);
+
+        if ($validator->fails()) {
+            Session::flash('error', 'Update profile gagal, coba lagi!');
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        $userDetail = MUser::where('mu_id', $userId)->first();       
+
+            $userDetail->update([
+                'mu_name' => $request->name,
+                'mu_email' => $request->email,
+                'mu_mobile' => $request->mobile,
+                'updated_at' => now()
+            ]);
+
+        Session::flash('message', 'Profile berhasil diperbarui!');
+        return redirect()->route('profile');
     }
 
     public function accountDetail()
@@ -130,6 +173,41 @@ class User extends Controller
 
         return view('pages.main.user.guest.accountDetail', compact('educations', 'maritalStatuses', 'experiences', 'userDetail'));
     }
+
+    public function imageUser(Request $request)
+    {
+        $userId = session('user_id');
+
+        $request->validate([
+            'image' => 'required|image|mimes:jpg,jpeg,png',
+        ], [
+            'image.required' => 'Gambar harus diunggah.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.mimes' => 'Hanya diperbolehkan format jpg, jpeg, dan png.',
+        ]);
+
+        $userImage = TImages::firstOrNew(['ti_user_id' => $userId]);
+
+        if ($request->hasFile('image')) {
+            $file = $request->file('image');
+            $randomName = uniqid() . '.' . $file->getClientOriginalExtension();
+
+            $file->move(public_path('images/profile'), $randomName);
+
+            if ($userImage->exists && file_exists(public_path('images/profile/' . $userImage->ti_url))) {
+                unlink(public_path('images/profile/' . $userImage->ti_url));
+            }
+
+            $userImage->ti_image = $file->getClientOriginalName();
+            $userImage->ti_url = $randomName;
+            $userImage->save();
+
+            return redirect()->back()->with('message', 'Berhasil mengupload foto profile!');
+        }
+
+        return redirect()->back()->with('error', 'Gagal upload foto profile.');
+    }
+
 
     public function updateAccount(Request $request)
     {

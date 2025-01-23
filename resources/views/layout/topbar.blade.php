@@ -21,10 +21,17 @@
 					</ul>
 					<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
 						<li class="nav-item dropdown">
+							@php
+								$userId = session('user_id');
+								$userImage = \App\Models\TImages::where('ti_user_id', $userId)->first();
+								$profileImage = $userImage
+									? asset('images/profile/' . $userImage->ti_url)
+									: asset('images/default-profile.png');
+							@endphp
 							<a class="nav-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown" href="#"
 								role="button" aria-haspopup="true" aria-expanded="false">
-								<img src="{{ asset('images/default-profile.png') }}" alt="avatar"
-									class="rounded-circle img-fluid me-2" style="width: 35px; height: 35px;">
+								<img src="{{ $profileImage }}" alt="avatar" class="rounded-circle img-fluid me-2"
+									style="width: 35px; height: 35px;">
 								<span class="fw-semibold me-1">{{ session('user_name') }}</span>
 								<i class="mdi mdi-chevron-down"></i>
 							</a>

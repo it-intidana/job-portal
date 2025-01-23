@@ -15,32 +15,35 @@
         <div class="row">
             @include('pages.main.user.guest.component.account')
             <div class="col-lg-9">
-                <div class="card border-0 shadow mb-4">
-                    <div class="card-body  p-4">
-                        <h3 class="fs-4 mb-1">My Profile</h3>
-                        <div class="mb-4">
-                            <label for="" class="mb-2">Name*</label>
-                            <input type="text" placeholder="Enter Name" class="form-control"
-                                value="{{ session('user_name') }}">
+                <form action="{{ url('/resetPass') }}" method="POST" id="resetPasswordForm">
+                    @csrf
+                    <div class="card border-0 shadow mb-4">
+                        <div class="card-body p-4">
+                            <h3 class="fs-4 mb-1">My Profile</h3>
+                            <div class="mb-4">
+                                <label for="" class="mb-2">Name*</label>
+                                <input type="text" name="name" placeholder="Enter Name" class="form-control"
+                                    value="{{ session('user_name') }}" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="" class="mb-2">Email*</label>
+                                <input type="text" name="email" placeholder="Enter Email" class="form-control"
+                                    value="{{ session('user_email') }}" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="" class="mb-2">Designation*</label>
+                                <input type="text" placeholder="Designation" class="form-control">
+                            </div>
+                            <div class="mb-4">
+                                <label for="" class="mb-2">Mobile*</label>
+                                <input type="text" name="mobile" placeholder="Mobile" class="form-control">
+                            </div>
                         </div>
-                        <div class="mb-4">
-                            <label for="" class="mb-2">Email*</label>
-                            <input type="text" placeholder="Enter Email" class="form-control"
-                                value="{{ session('user_email') }}">
-                        </div>
-                        <div class="mb-4">
-                            <label for="" class="mb-2">Designation*</label>
-                            <input type="text" placeholder="Designation" class="form-control">
-                        </div>
-                        <div class="mb-4">
-                            <label for="" class="mb-2">Mobile*</label>
-                            <input type="text" placeholder="Mobile" class="form-control">
+                        <div class="card-footer  p-4">
+                            <button type="button" class="btn btn-primary">Update</button>
                         </div>
                     </div>
-                    <div class="card-footer  p-4">
-                        <button type="button" class="btn btn-primary">Update</button>
-                    </div>
-                </div>
+                </form>
 
                 <form action="{{ url('/resetPass') }}" method="POST" id="resetPasswordForm">
                     @csrf

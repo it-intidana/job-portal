@@ -37,8 +37,10 @@ Route::get('/forgot-password', [Login::class, 'forgotPassword']);
 Route::middleware(['checkLoggedIn'])->group(function () {
     Route::get('/profile', [User::class, 'profileUser'])->name('profile');
     Route::get('/accountDetail', [User::class, 'accountDetail'])->name('accountDetail');
+    Route::post('/update-profile', [User::class, 'updateProfile']);
     Route::post('/updateAccount', [User::class, 'updateAccount']);
     Route::post('/resetPass', [User::class, 'resetPassword']);
+    Route::post('/uploadImageProfile', [User::class, 'imageUser']);
     Route::post('/logout', [Login::class, 'logout'])->name('logout');
 });
 
