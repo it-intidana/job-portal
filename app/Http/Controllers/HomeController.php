@@ -14,7 +14,8 @@ class HomeController extends Controller
 
     public function list()
     {
-        return view('pages.main.job.index');
+        $experiences = PCommon::where('pc_fieldnm', 'EXPERIENCE')->get();
+        return view('pages.main.job.index', compact('experiences'));
     }
 
     public function detail()
