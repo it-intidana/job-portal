@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Login;
+use App\Http\Controllers\User;
 
 /*
 |--------------------------------------------------------------------------
@@ -12,7 +15,36 @@ use Illuminate\Support\Facades\Route;
 | be assigned to the "web" middleware group. Make something great!
 |
 */
-
-Route::get('/', function () {
-    return view('welcome');
+Route::fallback(function () {
+    return response()->view('layout.404', [], 404);
 });
+
+// guest
+Route::get('/', function () {
+    return view('pages.main.index');
+})->name('index');
+Route::get('/job', [HomeController::class, 'list'])->name('job');
+Route::get('/detail', [HomeController::class, 'detail'])->name('job/detail');
+
+// login & register
+Route::get('/login', [Login::class, 'index'])->name('login');
+Route::post('/login', [Login::class, 'authenticate']);
+Route::get('/register', [Login::class, 'create'])->name('register');
+Route::post('/registerAccount', [User::class, 'register']);
+Route::get('/forgot-password', [Login::class, 'forgotPassword']);
+
+// main
+Route::middleware(['checkLoggedIn'])->group(function () {
+    Route::get('/profile', [User::class, 'profileUser'])->name('profile');
+    Route::get('/accountDetail', [User::class, 'accountDetail'])->name('accountDetail');
+    Route::post('/update-profile', [User::class, 'updateProfile']);
+    Route::post('/updateAccount', [User::class, 'updateAccount']);
+    Route::post('/resetPass', [User::class, 'resetPassword']);
+    Route::post('/uploadImageProfile', [User::class, 'imageUser']);
+    Route::get('/download-cv/{id}', [User::class, 'downloadCV']);
+    Route::post('/deleteCV', [User::class, 'deleteCV'])->name('deleteCV');
+    Route::post('/logout', [Login::class, 'logout'])->name('logout');
+});
+
+// pic
+Route::get('/dashboard', [Login::class, 'index']);
