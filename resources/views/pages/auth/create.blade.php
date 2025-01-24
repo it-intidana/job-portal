@@ -25,7 +25,7 @@
                                 placeholder="Enter Password" required>
                             <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"
                                 id="togglePassword1"
-                                style="position: absolute; top: 61%; right: 60px; cursor: pointer; transform: translateY(-50%); width: 30px;">
+                                style="position: absolute; top: 61%; right: 60px; cursor: pointer; transform: translateY(-50%); width: 25px;">
                         </div>
 
                         <div class="mb-3">
@@ -34,7 +34,7 @@
                                 placeholder="Enter Password" required>
                             <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"
                                 id="togglePassword2"
-                                style="position: absolute; top: 77%; right: 60px; cursor: pointer; transform: translateY(-50%); width: 30px;">
+                                style="position: absolute; top: 77%; right: 60px; cursor: pointer; transform: translateY(-50%); width: 25px;">
                         </div>
                         <button class="btn btn-primary mt-2">Register</button>
                     </form>

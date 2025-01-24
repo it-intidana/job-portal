@@ -53,7 +53,7 @@
                                     class="form-control" required>
                                 <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"
                                     id="togglePassword1"
-                                    style="position: absolute; top: 27%; right: 40px; cursor: pointer; transform: translateY(-50%); width: 30px;">
+                                    style="position: absolute; top: 27%; right: 40px; cursor: pointer; transform: translateY(-50%); width: 25px;">
                             </div>
                             <div class="mb-4">
                                 <label for="password" class="mb-2">New Password*</label>
@@ -61,7 +61,7 @@
                                     class="form-control" required>
                                 <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"
                                     id="togglePassword2"
-                                    style="position: absolute; top: 47%; right: 40px; cursor: pointer; transform: translateY(-50%); width: 30px;">
+                                    style="position: absolute; top: 47%; right: 40px; cursor: pointer; transform: translateY(-50%); width: 25px;">
                             </div>
                             <div class="mb-4">
                                 <label for="password_confirm" class="mb-2">Confirm Password*</label>
@@ -69,7 +69,7 @@
                                     placeholder="Confirm Password" class="form-control" required>
                                 <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"
                                     id="togglePassword3"
-                                    style="position: absolute; top: 68%; right: 40px; cursor: pointer; transform: translateY(-50%); width: 30px;">
+                                    style="position: absolute; top: 68%; right: 40px; cursor: pointer; transform: translateY(-50%); width: 25px;">
                             </div>
                         </div>
                         <div class="card-footer p-4">

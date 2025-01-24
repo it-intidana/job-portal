@@ -18,7 +18,7 @@
                             <input type="password" name="password" id="password" class="form-control" placeholder="Enter Password">
                             <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"
                                 id="togglePassword1"
-                                style="position: absolute; top: 66%; right: 60px; cursor: pointer; transform: translateY(-50%); width: 30px;">
+                                style="position: absolute; top: 66%; right: 60px; cursor: pointer; transform: translateY(-50%); width: 25px;">
                         </div> 
                         <div class="justify-content-between d-flex">
                         <button class="btn btn-primary mt-2">Login</button>

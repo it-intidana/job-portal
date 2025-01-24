@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 
 class User extends Controller
 {
@@ -66,6 +68,64 @@ class User extends Controller
             Session::flash('error', 'Register Gagal, coba lagi!');
             return redirect()->back()->withInput();
         }
+    }
+
+    public function forgotPassword(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email|exists:m_users,mu_email',
+        ], [
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.exists' => 'Email tidak ditemukan.',
+        ]);
+
+        $user = MUser::where('mu_email', $request->email)->first();
+
+        if (!$user) {
+            Session::flash('message', 'Pengguna dengan email tersebut tidak ditemukan!');
+            return redirect()->back();
+        }
+
+        // Generate random password
+        $randomPassword = $this->generateRandomPassword();
+
+        $user->update([
+            'mu_password' => Hash::make($randomPassword),
+            'mu_last_login' => null,
+        ]);
+
+        $emailData = [
+            'name' => $user->mu_name,
+            'email' => $user->mu_email,
+            'password' => $randomPassword,
+        ];
+
+        try {
+            Mail::send('pages.auth.forgotTemplate', $emailData, function ($message) use ($emailData) {
+                $message->to($emailData['email'], $emailData['name'])
+                    ->subject('Forgot Password Job Portal BPR Intidana');
+                $message->from(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
+            });
+
+            Session::flash('message', 'Password baru telah dikirim ke email Anda!');
+            return redirect()->route('login');
+        } catch (\Exception $e) {
+            \Log::error('Mail Error: ' . $e->getMessage());
+            Session::flash('error', 'Terjadi kesalahan saat mengirim email. Silakan coba lagi.');
+            return redirect()->back();
+        }
+    }
+
+    private function generateRandomPassword()
+    {
+        $upperCase = Str::random(2);
+        $lowerCase = Str::lower(Str::random(4));
+        $number = mt_rand(10, 99);
+        $specialCharacter = "!@#$%^&*()_+[]{}|;:,.<>\/?-";
+        $special = substr(str_shuffle($specialCharacter), 0, 2);
+
+        return str_shuffle($upperCase . $lowerCase . $number . $special);
     }
 
     public function resetPassword(Request $request)
