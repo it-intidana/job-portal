@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\PCommon;
 use App\Models\MUser;
+use App\Models\TFiles;
 use App\Models\TImages;
 use App\Models\TUserDetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Validation\Rule;
 
 class User extends Controller
 {
@@ -117,9 +119,10 @@ class User extends Controller
     public function profileUser()
     {
         $userId = session('user_id');
+        $user = MUser::where('mu_id', $userId)->first();
         $userImage = TImages::where('ti_user_id', $userId)->first();
         $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
-        return view('pages.main.user.guest.profile', compact('profileImage'));
+        return view('pages.main.user.guest.profile', compact('user', 'profileImage'));
     }
 
     public function updateProfile(Request $request)
@@ -130,16 +133,16 @@ class User extends Controller
             'email' => [
                 'required',
                 'email',
-                'unique:m_users,mu_email'
+                Rule::unique('m_users', 'mu_email')->ignore($userId, 'mu_id')
             ],
-            'mobile' => 'required',            
+            'mobile' => 'required',
         ], [
             'name.required' => 'Nama perlu diisi.',
             'name.max' => 'Nama tidak boleh lebih dari 50 karakter.',
             'email.required' => 'Email perlu diisi.',
             'email.email' => 'Format email tidak valid.',
             'email.unique' => 'Email sudah terdaftar sebelumnya.',
-            'mobile.required' => 'No handphone perlu diisi.',            
+            'mobile.required' => 'No handphone perlu diisi.',
         ]);
 
         if ($validator->fails()) {
@@ -149,14 +152,14 @@ class User extends Controller
                 ->withInput();
         }
 
-        $userDetail = MUser::where('mu_id', $userId)->first();       
+        $userDetail = MUser::where('mu_id', $userId)->first();
 
-            $userDetail->update([
-                'mu_name' => $request->name,
-                'mu_email' => $request->email,
-                'mu_mobile' => $request->mobile,
-                'updated_at' => now()
-            ]);
+        $userDetail->update([
+            'mu_name' => $request->name,
+            'mu_email' => $request->email,
+            'mu_mobile' => $request->mobile,
+            'updated_at' => now()
+        ]);
 
         Session::flash('message', 'Profile berhasil diperbarui!');
         return redirect()->route('profile');
@@ -170,8 +173,13 @@ class User extends Controller
 
         $userId = session('user_id');
         $userDetail = TUserDetail::where('tsd_user_id', $userId)->first();
+        $userFile = TFiles::where('tf_user_id', $userId)->first();
 
-        return view('pages.main.user.guest.accountDetail', compact('educations', 'maritalStatuses', 'experiences', 'userDetail'));
+        $user = MUser::where('mu_id', $userId)->first();
+        $userImage = TImages::where('ti_user_id', $userId)->first();
+        $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
+
+        return view('pages.main.user.guest.accountDetail', compact('user', 'profileImage', 'educations', 'maritalStatuses', 'experiences', 'userDetail', 'userFile'));
     }
 
     public function imageUser(Request $request)
@@ -208,7 +216,6 @@ class User extends Controller
         return redirect()->back()->with('error', 'Gagal upload foto profile.');
     }
 
-
     public function updateAccount(Request $request)
     {
         $userId = session('user_id');
@@ -220,6 +227,7 @@ class User extends Controller
             'experience' => 'required',
             'salary' => 'required',
             'alamat' => 'required',
+
         ], [
             'umur.required' => 'Umur perlu diisi.',
             'gender.required' => 'Jenis Kelamin perlu diisi.',
@@ -228,6 +236,7 @@ class User extends Controller
             'experience.required' => 'Pengalaman perlu diisi.',
             'salary.required' => 'Ekspektasi gaji perlu diisi.',
             'alamat.required' => 'Alamat perlu diisi.',
+
         ]);
 
         if ($validator->fails()) {
@@ -266,7 +275,72 @@ class User extends Controller
             ]);
         }
 
+        if ($request->hasFile('cv')) {
+            $file = $request->file('cv');
+            $originalName = $file->getClientOriginalName();
+            $randomName = uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->storeAs('files/cv', $randomName, 'public');
+
+            $existingFile = TFiles::where('tf_user_id', $userId)->first();
+
+            if ($existingFile) {
+                $oldFilePath = storage_path('app/public/files/cv/' . $existingFile->tf_url);
+                if (file_exists($oldFilePath)) {
+                    unlink($oldFilePath);
+                }
+
+                $existingFile->update([
+                    'tf_filename' => $originalName,
+                    'tf_url' => $randomName,
+                    'updated_at' => now()
+                ]);
+            } else {
+                TFiles::create([
+                    'tf_user_id' => $userId,
+                    'tf_filename' => $originalName,
+                    'tf_url' => $randomName,
+                ]);
+            }
+        }
         Session::flash('message', 'Data berhasil diperbarui!');
         return redirect()->route('accountDetail');
+    }
+
+    public function downloadCV($id)
+    {
+        $file = TFiles::find($id);
+
+        if ($file) {
+            $filePath = storage_path('app/public/files/cv/' . $file->tf_url);
+
+            if (file_exists($filePath)) {
+                return response()->download($filePath, $file->tf_filename);
+            } else {
+                Session::flash('error', 'File tidak ditemukan di server!');
+                return redirect()->back();
+            }
+        } else {
+            Session::flash('error', 'File tidak ditemukan di database!');
+            return redirect()->back();
+        }
+    }
+
+    public function deleteCV(Request $request)
+    {
+        $fileId = $request->input('file_id');
+        $file = TFiles::find($fileId);
+
+        if ($file) {
+            $filePath = storage_path('app/public/files/cv/' . $file->tf_url);
+            if (file_exists($filePath)) {
+                unlink($filePath);
+            }
+            $file->delete();
+            Session::flash('message', 'File CV berhasil dihapus!');
+        } else {
+            Session::flash('error', 'File CV tidak ditemukan!');
+        }
+
+        return redirect()->back();
     }
 }

@@ -41,6 +41,8 @@ Route::middleware(['checkLoggedIn'])->group(function () {
     Route::post('/updateAccount', [User::class, 'updateAccount']);
     Route::post('/resetPass', [User::class, 'resetPassword']);
     Route::post('/uploadImageProfile', [User::class, 'imageUser']);
+    Route::get('/download-cv/{id}', [User::class, 'downloadCV']);
+    Route::post('/deleteCV', [User::class, 'deleteCV'])->name('deleteCV');
     Route::post('/logout', [Login::class, 'logout'])->name('logout');
 });
 

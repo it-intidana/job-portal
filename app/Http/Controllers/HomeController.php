@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PCommon;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -18,6 +19,12 @@ class HomeController extends Controller
 
     public function detail()
     {
-        return view('pages.main.job.detail');
+        $companyData = PCommon::where('pc_fieldnm', 'COMPANYPROFILE')->get();
+        $companyProfile = [];
+        foreach ($companyData as $data) {
+            $companyProfile[$data->pc_fieldcd] = $data->pc_descrip;
+        }
+
+        return view('pages.main.job.detail', compact('companyProfile'));
     }
 }

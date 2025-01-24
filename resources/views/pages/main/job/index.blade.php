@@ -4,7 +4,7 @@
     <div class="container">     
         <div class="row">
             <div class="col-6 col-md-10 ">
-                <h2>Find Jobs</h2>  
+                <h2 class="line-h2">Find Jobs</h2>  
             </div>
             <div class="col-6 col-md-2">
                 <div class="align-end">

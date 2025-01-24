@@ -23,6 +23,7 @@
 						<li class="nav-item dropdown">
 							@php
 								$userId = session('user_id');
+								$user = \App\Models\MUser::find($userId);
 								$userImage = \App\Models\TImages::where('ti_user_id', $userId)->first();
 								$profileImage = $userImage
 									? asset('images/profile/' . $userImage->ti_url)
@@ -32,7 +33,7 @@
 								role="button" aria-haspopup="true" aria-expanded="false">
 								<img src="{{ $profileImage }}" alt="avatar" class="rounded-circle img-fluid me-2"
 									style="width: 35px; height: 35px;">
-								<span class="fw-semibold me-1">{{ session('user_name') }}</span>
+								<span class="fw-semibold me-1">{{ $user->mu_name ?? '' }}</span>
 								<i class="mdi mdi-chevron-down"></i>
 							</a>
 							<ul class="dropdown-menu dropdown-menu-end">

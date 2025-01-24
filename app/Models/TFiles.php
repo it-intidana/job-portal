@@ -17,6 +17,5 @@ class TFiles extends Model
         'tf_user_id',
         'tf_filename',
         'tf_url',
-        'tf_deleted_at',
     ];
 }

@@ -74,6 +74,7 @@ class Login extends Controller
             session($sessionData);
 
             if (is_null($user->mu_last_login)) {
+                $user->update(['mu_last_login' => now()]);
                 Session::flash('message', 'Selamat datang! Silakan lengkapi profil Anda.');
                 return redirect()->route('profile');
             }            

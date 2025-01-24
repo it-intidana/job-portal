@@ -46,7 +46,7 @@
 
 <section class="section-2 bg-2 py-5">
     <div class="container">
-        <h2>Popular Categories</h2>
+        <h2 class="line-h2">Popular Categories</h2>
         <div class="row pt-5">
             <div class="col-lg-4 col-xl-3 col-md-6">
                 <div class="single_catagory">
@@ -78,7 +78,7 @@
 
 <section class="section-3 py-5">
     <div class="container">
-        <h2>Featured Jobs</h2>
+        <h2 class="line-h2">Featured Jobs</h2>
         <div class="row pt-5">
             <div class="job_listing_area">
                 <div class="job_lists">
