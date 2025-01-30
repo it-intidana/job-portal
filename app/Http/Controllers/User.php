@@ -182,7 +182,7 @@ class User extends Controller
         $user = MUser::where('mu_id', $userId)->first();
         $userImage = TImages::where('ti_user_id', $userId)->first();
         $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
-        return view('pages.main.user.guest.profile', compact('user', 'profileImage'));
+        return view('pages.main.user.profile', compact('user', 'profileImage'));
     }
 
     public function updateProfile(Request $request)
@@ -239,7 +239,7 @@ class User extends Controller
         $userImage = TImages::where('ti_user_id', $userId)->first();
         $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
 
-        return view('pages.main.user.guest.accountDetail', compact('user', 'profileImage', 'educations', 'maritalStatuses', 'experiences', 'userDetail', 'userFile'));
+        return view('pages.main.user.accountDetail', compact('user', 'profileImage', 'educations', 'maritalStatuses', 'experiences', 'userDetail', 'userFile'));
     }
 
     public function imageUser(Request $request)

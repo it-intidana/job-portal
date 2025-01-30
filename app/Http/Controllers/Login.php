@@ -73,14 +73,19 @@ class Login extends Controller
 
             session($sessionData);
 
-            if (is_null($user->mu_last_login)) {
-                $user->update(['mu_last_login' => now()]);
-                Session::flash('message', 'Selamat datang! Silakan lengkapi profil Anda.');
-                return redirect()->route('profile');
-            }            
+            if ($user->mu_role == 'RL3') {
+                if (is_null($user->mu_last_login)) {
+                    $user->update(['mu_last_login' => now()]);
+                    Session::flash('message', 'Selamat datang! Silakan lengkapi profil Anda.');
+                    return redirect()->route('profile');
+                }
 
-            Session::flash('message', 'Login Berhasil!');
-            return redirect()->route('index');
+                Session::flash('message', 'Login Berhasil!');
+                return redirect()->route('index');
+            } else {
+                $user->update(['mu_last_login' => now()]);
+                return redirect()->route('dashboard');
+            }
         }
         Session::flash('error', 'Email atau Password salah.');
         return back()->withErrors(['email' => 'Email atau Password tidak cocok.'])->withInput();

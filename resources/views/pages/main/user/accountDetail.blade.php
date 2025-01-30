@@ -1,4 +1,4 @@
-@extends('layout.main')
+@extends('layout.main.main')
 @section('content')
 <section class="section-5 bg-2">
     <div class="container py-5">
@@ -13,7 +13,7 @@
             </div>
         </div>
         <div class="row">
-            @include('pages.main.user.guest.component.account')
+            @include('pages.main.user.component.account')
             <form action="{{ url('/updateAccount') }}" method="POST" enctype="multipart/form-data" class="col-lg-9"
                 id="updateAccountForm">
                 @csrf

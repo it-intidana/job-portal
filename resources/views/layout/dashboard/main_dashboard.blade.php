@@ -1,0 +1,36 @@
+@include('layout.dashboard.header')
+
+<body id="page-top" class="dark-sidebar">
+    <div class="page-wrapper">
+        <div class="page-content-tab">
+            @include('layout.alert')
+            @yield('content')
+            @include('layout.main.footer')
+        </div>
+    </div>
+
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('js/sb-admin-2.js') }}"></script>
+    <script src="{{ asset('js/Chart.js') }}"></script>
+    <script src="{{ asset('js/chart-area-demo.js') }}"></script>
+    <script src="{{ asset('js/chart-pie-demo.js') }}"></script>    
+    @include('layout.sweet-alert')
+    <script>
+        $(document).ready(function () {
+            $('#sidebarToggle').click(function() {
+                if ($('#accordionSidebar').hasClass('toggled')) {
+                    $('#logo-large').hide();
+                    $('#logo-small').show();
+                } else {
+                    $('#logo-large').show();
+                    $('#logo-small').hide();
+                }
+            });
+        });
+    </script>
+    @yield('script')
+</body>
+
+</html>

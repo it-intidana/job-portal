@@ -1,4 +1,4 @@
-@extends('layout.main')
+@extends('layout.main.main')
 @section('content')
 <section class="section-5">
     <div class="container my-5">

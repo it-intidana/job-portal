@@ -1,4 +1,4 @@
-@extends('layout.main')
+@extends('layout.main.main')
 @section('content')
 <section class="section-0 lazy d-flex bg-image-style dark align-items-center"
     style="background-image: url('http://127.0.0.1:8000/images/banner5.jpg');">

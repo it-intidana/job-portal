@@ -1,12 +1,12 @@
-@include('layout.header')
+@include('layout.main.header')
 
 <body id="body" class="dark-sidebar">
-    @include('layout.topbar')    
+    @include('layout.main.topbar')    
     <div class="page-wrapper">
         <div class="page-content-tab">
             @include('layout.alert')
             @yield('content')
-            @include('layout.footer')
+            @include('layout.main.footer')
         </div>
     </div>
 

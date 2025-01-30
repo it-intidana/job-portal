@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Dashboard;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Login;
@@ -16,7 +17,7 @@ use App\Http\Controllers\User;
 |
 */
 Route::fallback(function () {
-    return response()->view('layout.404', [], 404);
+    return response()->view('layout.main.404', [], 404);
 });
 
 // guest
@@ -48,4 +49,6 @@ Route::middleware(['checkLoggedIn'])->group(function () {
 });
 
 // pic
-Route::get('/dashboard', [Login::class, 'index']);
+Route::middleware(['checkLoggedIn'])->group(function () {
+Route::get('/dashboard', [Dashboard::class, 'index'])->name('dashboard');
+});
