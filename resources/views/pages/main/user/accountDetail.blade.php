@@ -18,7 +18,7 @@
                 id="updateAccountForm">
                 @csrf
                 <div>
-                    <div class="card border-0 shadow mb-4">
+                    <div class="card border-bottom-primary shadow mb-4">
                         <div class="card-body p-4">
                             <h3 class="fs-4 mb-1">Account Detail</h3>
                             <div class="row">

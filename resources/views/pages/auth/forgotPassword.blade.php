@@ -5,7 +5,7 @@
         <div class="py-lg-2">&nbsp;</div>
         <div class="row d-flex justify-content-center">
             <div class="col-md-5">
-                <div class="card shadow border-0 p-5">
+                <div class="card shadow border-bottom-primary p-5">
                     <h1 class="h3">Forgot Password</h1>
                     <form action="{{ url('/forgot-user-password') }}" method="POST">
                     @csrf

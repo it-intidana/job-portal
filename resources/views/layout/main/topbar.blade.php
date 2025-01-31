@@ -37,6 +37,16 @@
 								<i class="mdi mdi-chevron-down"></i>
 							</a>
 							<ul class="dropdown-menu dropdown-menu-end">
+								@php
+									$userRole = session('user_role');
+								@endphp
+								@if($userRole !== 'RL3')
+									<li>
+										<a class="dropdown-item" href="{{ route('dashboard') }}">
+											<i class="ti ti-user font-16 me-2"></i> Dashboard
+										</a>
+									</li>
+								@endif
 								<li><a class="dropdown-item" href="{{ route('profile') }}">
 										<i class="ti ti-user font-16 me-2"></i> Profile</a></li>
 								<li>

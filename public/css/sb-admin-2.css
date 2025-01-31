@@ -6482,7 +6482,7 @@ button.bg-light:focus {
 }
 
 .bg-dark {
-  background-color: #5a5c69 !important;
+  background-color: rgba(var(33, 37, 41)) !important;
 }
 
 a.bg-dark:hover, a.bg-dark:focus,
@@ -10045,12 +10045,20 @@ a:focus {
   border-left: 0.25rem solid #4e73df !important;
 }
 
+.border-right-primary {
+  border-right: 0.25rem solid #4e73df !important;
+}
+
 .border-bottom-primary {
   border-bottom: 0.25rem solid #4e73df !important;
 }
 
 .border-left-secondary {
   border-left: 0.25rem solid #858796 !important;
+}
+
+.border-right-secondary {
+  border-right: 0.25rem solid #858796 !important;
 }
 
 .border-bottom-secondary {
@@ -10061,12 +10069,20 @@ a:focus {
   border-left: 0.25rem solid #1cc88a !important;
 }
 
+.border-right-success {
+  border-right: 0.25rem solid #1cc88a !important;
+}
+
 .border-bottom-success {
   border-bottom: 0.25rem solid #1cc88a !important;
 }
 
 .border-left-info {
   border-left: 0.25rem solid #36b9cc !important;
+}
+
+.border-right-info {
+  border-right: 0.25rem solid #36b9cc !important;
 }
 
 .border-bottom-info {
@@ -10077,12 +10093,20 @@ a:focus {
   border-left: 0.25rem solid #f6c23e !important;
 }
 
+.border-right-warning {
+  border-right: 0.25rem solid #f6c23e !important;
+}
+
 .border-bottom-warning {
   border-bottom: 0.25rem solid #f6c23e !important;
 }
 
 .border-left-danger {
   border-left: 0.25rem solid #e74a3b !important;
+}
+
+.border-right-danger {
+  border-right: 0.25rem solid #e74a3b !important;
 }
 
 .border-bottom-danger {
@@ -10093,12 +10117,20 @@ a:focus {
   border-left: 0.25rem solid #f8f9fc !important;
 }
 
+.border-right-light {
+  border-right: 0.25rem solid #f8f9fc !important;
+}
+
 .border-bottom-light {
   border-bottom: 0.25rem solid #f8f9fc !important;
 }
 
 .border-left-dark {
   border-left: 0.25rem solid #5a5c69 !important;
+}
+
+.border-right-dark {
+  border-right: 0.25rem solid #5a5c69 !important;
 }
 
 .border-bottom-dark {
