@@ -3,8 +3,14 @@
 <body id="page-top" class="dark-sidebar">
     <div class="page-wrapper">
         <div class="page-content-tab">
-            @include('layout.alert')
-            @yield('content')
+            <div id="wrapper">
+                @include('layout.dashboard.sidebar')
+                <div id="content-wrapper" class="d-flex flex-column">
+                    @include('layout.dashboard.topbar')
+                    @include('layout.alert')
+                    @yield('content')
+                </div>
+            </div>
             @include('layout.main.footer')
         </div>
     </div>
@@ -15,11 +21,11 @@
     <script src="{{ asset('js/sb-admin-2.js') }}"></script>
     <script src="{{ asset('js/Chart.js') }}"></script>
     <script src="{{ asset('js/chart-area-demo.js') }}"></script>
-    <script src="{{ asset('js/chart-pie-demo.js') }}"></script>    
+    <script src="{{ asset('js/chart-pie-demo.js') }}"></script>
     @include('layout.sweet-alert')
     <script>
         $(document).ready(function () {
-            $('#sidebarToggle').click(function() {
+            $('#sidebarToggle').click(function () {
                 if ($('#accordionSidebar').hasClass('toggled')) {
                     $('#logo-large').hide();
                     $('#logo-small').show();

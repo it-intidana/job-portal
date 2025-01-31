@@ -36,7 +36,7 @@ Route::get('/forgot-password', [Login::class, 'forgotPassword']);
 Route::post('/forgot-user-password', [User::class, 'forgotPassword']);
 
 // main
-Route::middleware(['checkLoggedIn'])->group(function () {
+Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2,RL3'])->group(function () {
     Route::get('/profile', [User::class, 'profileUser'])->name('profile');
     Route::get('/accountDetail', [User::class, 'accountDetail'])->name('accountDetail');
     Route::post('/update-profile', [User::class, 'updateProfile']);
@@ -49,6 +49,9 @@ Route::middleware(['checkLoggedIn'])->group(function () {
 });
 
 // pic
-Route::middleware(['checkLoggedIn'])->group(function () {
-Route::get('/dashboard', [Dashboard::class, 'index'])->name('dashboard');
+Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->get('/dashboard', [Dashboard::class, 'index'])->name('dashboard');
+
+// user pic
+Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('user')->group(function () {
+    Route::get('/profile', [User::class, 'profileUserPIC'])->name('user.profile');
 });

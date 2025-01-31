@@ -173,9 +173,10 @@ class User extends Controller
         ]);
 
         Session::flash('message', 'Password berhasil diubah!');
-        return redirect()->route('profile');
+        return redirect()->back();
     }
 
+    // user public
     public function profileUser()
     {
         $userId = session('user_id');
@@ -222,7 +223,7 @@ class User extends Controller
         ]);
 
         Session::flash('message', 'Profile berhasil diperbarui!');
-        return redirect()->route('profile');
+        return redirect()->back();
     }
 
     public function accountDetail()
@@ -402,5 +403,15 @@ class User extends Controller
         }
 
         return redirect()->back();
+    }
+
+    // user internal
+    public function profileUserPIC()
+    {
+        $userId = session('user_id');
+        $user = MUser::where('mu_id', $userId)->first();
+        $userImage = TImages::where('ti_user_id', $userId)->first();
+        $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
+        return view('pages.dashboard.user.profile', compact('user', 'profileImage'));
     }
 }

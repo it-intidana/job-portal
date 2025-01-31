@@ -10,11 +10,14 @@
             <img id="logo-large" src="{{ asset('images/logo-intidana.png') }}" alt="logo-intidana" class="img-fluid">
         </div>
     </a>
-
+    <hr class="sidebar-divider d-none d-md-block">
+    <div class="text-center d-none d-md-inline">
+        <button class="rounded-circle border-0" id="sidebarToggle"></button>
+    </div>
     <hr class="sidebar-divider my-0">
-    <li class="nav-item active">
+    <li class="nav-item">
         <a class="nav-link" href="{{route('dashboard')}}">
-            <i class="fas fa-fw fa-tachometer-alt"></i>
+            <i class="fas fa-solid fa-house"></i>
             <span>Dashboard</span></a>
     </li>
     <hr class="sidebar-divider">
@@ -84,17 +87,23 @@
             <i class="fas fa-fw fa-table"></i>
             <span>Tables</span></a>
     </li>
-    <hr class="sidebar-divider d-none d-md-block">
-    <div class="text-center d-none d-md-inline">
-        <button class="rounded-circle border-0" id="sidebarToggle"></button>
+    <hr class="sidebar-divider">
+    <div class="sidebar-heading">
+        Master
     </div>
     <li class="nav-item">
-    <form id="logout-form" action="{{ route('logout') }}" method="POST">
-        @csrf
-        <button type="submit" class="btn btn-link nav-link" style="cursor: pointer;">
-            <i class="fa-solid fa-arrow-right-from-bracket"></i>
-            <span>Log Out</span>
-        </button>
-    </form>
-</li>
+        <a class="nav-link" href="{{route('user.profile')}}">
+        <i class="fa-solid fa-user"></i>
+            <span>Profile</span></a>
+    </li>
+    <hr class="sidebar-divider d-none d-md-block">
+    <li class="nav-item">
+        <form id="logout-form" action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="btn btn-link nav-link" style="cursor: pointer;">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Log Out</span>
+            </button>
+        </form>
+    </li>
 </ul>
