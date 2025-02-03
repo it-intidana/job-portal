@@ -11,7 +11,7 @@
                     @csrf
                         <div class="mb-3">
                             <label for="" class="mb-2">Email*</label>
-                            <input type="text" name="email" id="email" class="form-control" placeholder="example@example.com">
+                            <input type="email" name="email" id="email" class="form-control" placeholder="example@example.com">
                         </div> 
                         <div class="justify-content-between d-flex">
                         <button class="btn btn-primary mt-2">Submit</button>

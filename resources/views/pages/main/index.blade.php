@@ -49,7 +49,7 @@
         <h2 class="line-h2">Popular Categories</h2>
         <div class="row pt-5">
             <div class="col-lg-4 col-xl-3 col-md-6">
-                <div class="single_catagory">
+                <div class="single_catagory border-bottom-primary">
                     <a href="{{ route('index', 'design-creative') }}">
                         <h4 class="pb-2">Design &amp; Creative</h4>
                     </a>
@@ -57,7 +57,7 @@
                 </div>
             </div>
             <div class="col-lg-4 col-xl-3 col-md-6">
-                <div class="single_catagory">
+                <div class="single_catagory border-bottom-primary">
                     <a href="{{ route('index', 'finance') }}">
                         <h4 class="pb-2">Finance</h4>
                     </a>
@@ -65,7 +65,7 @@
                 </div>
             </div>
             <div class="col-lg-4 col-xl-3 col-md-6">
-                <div class="single_catagory">
+                <div class="single_catagory border-bottom-primary">
                     <a href="{{ route('index', 'banking') }}">
                         <h4 class="pb-2">Banking</h4>
                     </a>
