@@ -330,35 +330,33 @@ class User extends Controller
     public function imageUser(Request $request)
     {
         $userId = session('user_id');
-
         $request->validate([
-            'image' => 'required|image|mimes:jpg,jpeg,png',
+            'croppedImage' => 'required|string',
         ], [
-            'image.required' => 'Gambar harus diunggah.',
-            'image.image' => 'File harus berupa gambar.',
-            'image.mimes' => 'Hanya diperbolehkan format jpg, jpeg, dan png.',
+            'croppedImage.required' => 'Gambar harus diunggah.',
+            'croppedImage.string' => 'Format gambar tidak valid.',
         ]);
 
         $userImage = TImages::firstOrNew(['ti_user_id' => $userId]);
 
-        if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $randomName = uniqid() . '.' . $file->getClientOriginalExtension();
+        $croppedImage = $request->input('croppedImage');
 
-            $file->move(public_path('images/profile'), $randomName);
+        $croppedImage = str_replace('data:image/png;base64,', '', $croppedImage);
+        $croppedImage = str_replace(' ', '+', $croppedImage);
 
-            if ($userImage->exists && file_exists(public_path('images/profile/' . $userImage->ti_url))) {
-                unlink(public_path('images/profile/' . $userImage->ti_url));
-            }
+        $randomName = uniqid() . '.png';
 
-            $userImage->ti_image = $file->getClientOriginalName();
-            $userImage->ti_url = $randomName;
-            $userImage->save();
+        \File::put(public_path('images/profile/' . $randomName), base64_decode($croppedImage));
 
-            return redirect()->back()->with('message', 'Berhasil mengupload foto profile!');
+        if ($userImage->exists && file_exists(public_path('images/profile/' . $userImage->ti_url))) {
+            unlink(public_path('images/profile/' . $userImage->ti_url));
         }
 
-        return redirect()->back()->with('error', 'Gagal upload foto profile.');
+        $userImage->ti_image = $randomName;
+        $userImage->ti_url = $randomName;
+        $userImage->save();
+
+        return redirect()->back()->with('message', 'Berhasil mengupload foto profile!');
     }
 
     public function updateAccount(Request $request)
