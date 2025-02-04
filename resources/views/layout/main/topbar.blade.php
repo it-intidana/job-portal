@@ -25,6 +25,8 @@
 								$userId = session('user_id');
 								$user = \App\Models\MUser::find($userId);
 								$userImage = \App\Models\TImages::where('ti_user_id', $userId)->first();
+								$userRole = $user->mu_role;
+								$userVerify = $user->mu_verify;
 								$profileImage = $userImage
 									? asset('images/profile/' . $userImage->ti_url)
 									: asset('images/default-profile.png');
@@ -37,10 +39,6 @@
 								<i class="mdi mdi-chevron-down"></i>
 							</a>
 							<ul class="dropdown-menu dropdown-menu-end">
-								@php
-									$userRole = session('user_role');
-									$userVerify = session('user_verify');
-								@endphp
 								@if($userRole !== 'RL3')
 									<li>
 										<a class="dropdown-item" href="{{ route('dashboard') }}">
