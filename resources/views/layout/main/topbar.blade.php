@@ -39,6 +39,7 @@
 							<ul class="dropdown-menu dropdown-menu-end">
 								@php
 									$userRole = session('user_role');
+									$userVerify = session('user_verify');
 								@endphp
 								@if($userRole !== 'RL3')
 									<li>
@@ -47,11 +48,13 @@
 										</a>
 									</li>
 								@endif
+								@if($userRole == 'RL3' && $userVerify == 1 || $userRole !== 'RL3')
 								<li><a class="dropdown-item" href="{{ route('profile') }}">
 										<i class="ti ti-user font-16 me-2"></i> Profile</a></li>
 								<li>
 									<hr class="dropdown-divider">
 								</li>
+								@endif
 								<li>
 									<form id="logout-form" action="{{ route('logout') }}" method="POST">
 										@csrf

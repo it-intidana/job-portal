@@ -26,6 +26,7 @@ Route::get('/', function () {
 })->name('index');
 Route::get('/job', [HomeController::class, 'list'])->name('job');
 Route::get('/detail', [HomeController::class, 'detail'])->name('job/detail');
+Route::post('/logout', [Login::class, 'logout'])->name('logout');
 
 // login & register
 Route::get('/login', [Login::class, 'index'])->name('login');
@@ -34,6 +35,9 @@ Route::get('/register', [Login::class, 'create'])->name('register');
 Route::post('/registerAccount', [User::class, 'register']);
 Route::get('/forgot-password', [Login::class, 'forgotPassword']);
 Route::post('/forgot-user-password', [User::class, 'forgotPassword']);
+Route::get('/verifyEmail', [Login::class, 'verifyEmail'])->name('verifyEmail');
+Route::post('/verify-user-email', [User::class, 'verifyEmail']);
+Route::post('/resend-verify-email', [User::class, 'resendVerifyEmail']);
 
 // main
 Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2,RL3'])->group(function () {
@@ -45,7 +49,6 @@ Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2,RL3'])->group(functio
     Route::post('/uploadImageProfile', [User::class, 'imageUser']);
     Route::get('/download-cv/{id}', [User::class, 'downloadCV']);
     Route::post('/deleteCV', [User::class, 'deleteCV'])->name('deleteCV');
-    Route::post('/logout', [Login::class, 'logout'])->name('logout');
 });
 
 // pic
