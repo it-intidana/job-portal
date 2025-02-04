@@ -1,4 +1,4 @@
-@extends('layout.main')
+@extends('layout.main.main')
 @section('content')
 <div class="container-md">
     <div class="d-flex justify-content-center">

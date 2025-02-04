@@ -19,6 +19,11 @@ class CheckLoggedIn
         if (!session()->get('logged_in')) {
             return redirect()->route('login');
         }
+        
+        if (session('user_role') === 'RL3' && session('user_verify') == 0) {
+            return redirect()->route('verifyEmail')->with('error', 'Silakan verifikasi email anda terlebih dahulu.');
+        }
+
         return $next($request);
     }
 }

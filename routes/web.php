@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Dashboard;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Login;
@@ -16,7 +17,7 @@ use App\Http\Controllers\User;
 |
 */
 Route::fallback(function () {
-    return response()->view('layout.404', [], 404);
+    return response()->view('layout.main.404', [], 404);
 });
 
 // guest
@@ -25,6 +26,7 @@ Route::get('/', function () {
 })->name('index');
 Route::get('/job', [HomeController::class, 'list'])->name('job');
 Route::get('/detail', [HomeController::class, 'detail'])->name('job/detail');
+Route::post('/logout', [Login::class, 'logout'])->name('logout');
 
 // login & register
 Route::get('/login', [Login::class, 'index'])->name('login');
@@ -32,9 +34,13 @@ Route::post('/login', [Login::class, 'authenticate']);
 Route::get('/register', [Login::class, 'create'])->name('register');
 Route::post('/registerAccount', [User::class, 'register']);
 Route::get('/forgot-password', [Login::class, 'forgotPassword']);
+Route::post('/forgot-user-password', [User::class, 'forgotPassword']);
+Route::get('/verifyEmail', [Login::class, 'verifyEmail'])->name('verifyEmail');
+Route::post('/verify-user-email', [User::class, 'verifyEmail']);
+Route::post('/resend-verify-email', [User::class, 'resendVerifyEmail']);
 
 // main
-Route::middleware(['checkLoggedIn'])->group(function () {
+Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2,RL3'])->group(function () {
     Route::get('/profile', [User::class, 'profileUser'])->name('profile');
     Route::get('/accountDetail', [User::class, 'accountDetail'])->name('accountDetail');
     Route::post('/update-profile', [User::class, 'updateProfile']);
@@ -43,8 +49,12 @@ Route::middleware(['checkLoggedIn'])->group(function () {
     Route::post('/uploadImageProfile', [User::class, 'imageUser']);
     Route::get('/download-cv/{id}', [User::class, 'downloadCV']);
     Route::post('/deleteCV', [User::class, 'deleteCV'])->name('deleteCV');
-    Route::post('/logout', [Login::class, 'logout'])->name('logout');
 });
 
 // pic
-Route::get('/dashboard', [Login::class, 'index']);
+Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->get('/dashboard', [Dashboard::class, 'index'])->name('dashboard');
+
+// user pic
+Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('user')->group(function () {
+    Route::get('/profile', [User::class, 'profileUserPIC'])->name('user.profile');
+});

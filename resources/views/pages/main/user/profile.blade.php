@@ -1,4 +1,4 @@
-@extends('layout.main')
+@extends('layout.main.main')
 @section('content')
 <section class="section-5 bg-2">
     <div class="container py-5">
@@ -13,11 +13,11 @@
             </div>
         </div>
         <div class="row">
-            @include('pages.main.user.guest.component.account')
+            @include('pages.main.user.component.account')
             <div class="col-lg-9">
                 <form action="{{ url('/update-profile') }}" method="POST" id="updateProfileForm">
                     @csrf
-                    <div class="card border-0 shadow mb-4">
+                    <div class="card border-bottom-primary shadow mb-4">
                         <div class="card-body p-4">
                             <h3 class="fs-4 mb-1">My Profile</h3>
                             <div class="mb-4">
@@ -44,7 +44,7 @@
 
                 <form action="{{ url('/resetPass') }}" method="POST" id="resetPasswordForm">
                     @csrf
-                    <div class="card border-0 shadow mb-4">
+                    <div class="card border-bottom-primary shadow mb-4">
                         <div class="card-body p-4">
                             <h3 class="fs-4 mb-1">Change Password</h3>
                             <div class="mb-4">
@@ -53,7 +53,7 @@
                                     class="form-control" required>
                                 <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"
                                     id="togglePassword1"
-                                    style="position: absolute; top: 27%; right: 40px; cursor: pointer; transform: translateY(-50%); width: 30px;">
+                                    style="position: absolute; top: 27%; right: 40px; cursor: pointer; transform: translateY(-50%); width: 25px;">
                             </div>
                             <div class="mb-4">
                                 <label for="password" class="mb-2">New Password*</label>
@@ -61,7 +61,7 @@
                                     class="form-control" required>
                                 <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"
                                     id="togglePassword2"
-                                    style="position: absolute; top: 47%; right: 40px; cursor: pointer; transform: translateY(-50%); width: 30px;">
+                                    style="position: absolute; top: 47%; right: 40px; cursor: pointer; transform: translateY(-50%); width: 25px;">
                             </div>
                             <div class="mb-4">
                                 <label for="password_confirm" class="mb-2">Confirm Password*</label>
@@ -69,7 +69,7 @@
                                     placeholder="Confirm Password" class="form-control" required>
                                 <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"
                                     id="togglePassword3"
-                                    style="position: absolute; top: 68%; right: 40px; cursor: pointer; transform: translateY(-50%); width: 30px;">
+                                    style="position: absolute; top: 68%; right: 40px; cursor: pointer; transform: translateY(-50%); width: 25px;">
                             </div>
                         </div>
                         <div class="card-footer p-4">

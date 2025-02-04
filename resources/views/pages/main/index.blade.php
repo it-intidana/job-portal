@@ -1,7 +1,7 @@
-@extends('layout.main')
+@extends('layout.main.main')
 @section('content')
 <section class="section-0 lazy d-flex bg-image-style dark align-items-center"
-    style="background-image: url('http://127.0.0.1:8000/images/banner5.jpg');">
+    style="background-image: url('{{ asset('images/banner5.jpg') }}');">
     <div class="container">
         <div class="row">
             <div class="col-12 col-xl-8">
@@ -49,7 +49,7 @@
         <h2 class="line-h2">Popular Categories</h2>
         <div class="row pt-5">
             <div class="col-lg-4 col-xl-3 col-md-6">
-                <div class="single_catagory">
+                <div class="single_catagory border-bottom-primary">
                     <a href="{{ route('index', 'design-creative') }}">
                         <h4 class="pb-2">Design &amp; Creative</h4>
                     </a>
@@ -57,7 +57,7 @@
                 </div>
             </div>
             <div class="col-lg-4 col-xl-3 col-md-6">
-                <div class="single_catagory">
+                <div class="single_catagory border-bottom-primary">
                     <a href="{{ route('index', 'finance') }}">
                         <h4 class="pb-2">Finance</h4>
                     </a>
@@ -65,7 +65,7 @@
                 </div>
             </div>
             <div class="col-lg-4 col-xl-3 col-md-6">
-                <div class="single_catagory">
+                <div class="single_catagory border-bottom-primary">
                     <a href="{{ route('index', 'banking') }}">
                         <h4 class="pb-2">Banking</h4>
                     </a>
