@@ -96,6 +96,11 @@
         <i class="fa-solid fa-user"></i>
             <span>Profile</span></a>
     </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{route('user.list')}}">
+        <i class="fa-solid fa-users"></i>
+            <span>User</span></a>
+    </li>
     <hr class="sidebar-divider d-none d-md-block">
     <li class="nav-item">
         <form id="logout-form" action="{{ route('logout') }}" method="POST">

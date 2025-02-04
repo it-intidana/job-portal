@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Login;
 use App\Http\Controllers\User;
+use App\Http\Controllers\Master\Musers;
 
 /*
 |--------------------------------------------------------------------------
@@ -57,4 +58,8 @@ Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->get('/dashboard',
 // user pic
 Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('user')->group(function () {
     Route::get('/profile', [User::class, 'profileUserPIC'])->name('user.profile');
+    Route::get('/list-user', [Musers::class, 'listUser'])->name('user.list');
+    Route::get('/create-user', [Musers::class, 'createUser'])->name('user.create');
+    Route::post('/save-user', [Musers::class, 'saveUser'])->name('user.save');
+    Route::post('/reset-password/{id}', [Musers::class, 'resetPassword'])->name('user.resetPassword');
 });

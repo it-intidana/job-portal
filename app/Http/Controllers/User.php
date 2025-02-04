@@ -128,8 +128,7 @@ class User extends Controller
         $specialCharacter = "!@#$%^&*()_+[]{}|;:,.<>\/?-";
         $special = substr(str_shuffle($specialCharacter), 0, 2);
 
-        $password = $upperCase . $lowerCase . $number . $special;
-        return str_shuffle($password);
+        return str_shuffle($upperCase . $lowerCase . $number . $special);
     }
 
     public function resetPassword(Request $request)
@@ -496,11 +495,5 @@ class User extends Controller
         $userImage = TImages::where('ti_user_id', $userId)->first();
         $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
         return view('pages.dashboard.user.profile', compact('user', 'profileImage'));
-    }
-
-    public function listUser()
-    {
-        $users = MUser::where('mu_role', 'RL2')->get();
-        return view('pages.dashboard.master.user.index', compact('users'));
     }
 }
