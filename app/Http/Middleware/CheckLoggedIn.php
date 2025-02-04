@@ -19,8 +19,10 @@ class CheckLoggedIn
         if (!session()->get('logged_in')) {
             return redirect()->route('login');
         }
-        
-        if (session('user_role') === 'RL3' && session('user_verify') == 0) {
+
+        $userId = session('user_id');
+        $user = \App\Models\MUser::find($userId);
+        if ($user && $user->mu_role === 'RL3' && $user->mu_verify == 0) {
             return redirect()->route('verifyEmail')->with('error', 'Silakan verifikasi email anda terlebih dahulu.');
         }
 
