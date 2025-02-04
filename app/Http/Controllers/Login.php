@@ -39,7 +39,6 @@ class Login extends Controller
             'password' => [
                 'required',
                 'min:8',
-                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\[\]{}|;:,.<>\/?\\-]).+$/'
             ],
         ], [
             'email.required' => 'Email perlu diisi.',
@@ -47,7 +46,6 @@ class Login extends Controller
             'email.regex' => 'Hanya email Gmail dan Yahoo yang diperbolehkan.',
             'password.required' => 'Masukkan Password.',
             'password.min' => 'Password mengandung 8 karakter.',
-            'password.regex' => 'Password mengandung huruf besar, huruf kecil, dan spesial karakter seperti !@#$%^&*.',
         ]);
 
         if ($validator->fails()) {
