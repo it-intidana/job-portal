@@ -1,7 +1,7 @@
 @extends('layout.dashboard.main_dashboard')
 @section('content')
 <div class="container-fluid">
-    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <div class="col-sm-12 text-end mb-4">
         <a href="{{ route('user.create') }}" type="button" class="btn btn-outline-info">Tambah user</a>
     </div>
     <div class="col-lg-12">
