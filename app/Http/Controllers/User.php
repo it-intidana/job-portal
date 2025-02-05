@@ -6,6 +6,7 @@ use App\Models\PCommon;
 use App\Models\MUser;
 use App\Models\TFiles;
 use App\Models\TImages;
+use App\Models\TLogEmail;
 use App\Models\TUserDetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -24,7 +25,8 @@ class User extends Controller
             'email' => [
                 'required',
                 'email',
-                'unique:m_users,mu_email'
+                'unique:m_users,mu_email',
+                'regex:/^[a-zA-Z0-9._%+-]+@(gmail\.com|yahoo\.com)$/'
             ],
             'password' => [
                 'required',
@@ -39,6 +41,7 @@ class User extends Controller
             'email.required' => 'Email perlu diisi.',
             'email.email' => 'Format email tidak valid.',
             'email.unique' => 'Email sudah terdaftar sebelumnya.',
+            'email.regex' => 'Hanya email Gmail dan Yahoo yang diperbolehkan.',
             'password.required' => 'Masukkan Password.',
             'password.min' => 'Password harus minimal 8 karakter.',
             'password.max' => 'Password tidak boleh lebih dari 200 karakter.',
@@ -104,7 +107,7 @@ class User extends Controller
         try {
             Mail::send('pages.auth.forgotTemplate', $emailData, function ($message) use ($emailData) {
                 $message->to($emailData['email'], $emailData['name'])
-                    ->subject('Forgot Password Job Portal BPR Intidana');
+                    ->subject('Forgot Password - Job Portal BPR Intidana');
                 $message->from(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
             });
 
@@ -173,16 +176,98 @@ class User extends Controller
         ]);
 
         Session::flash('message', 'Password berhasil diubah!');
+        return redirect()->back();
+    }
+
+    public function verifyEmail(Request $request)
+    {
+        $request->validate([
+            'verification_code' => 'required|digits:6',
+        ], [
+            'verification_code.required' => 'Kode verifikasi wajib diisi.',
+            'verification_code.digits' => 'Kode verifikasi harus 6 digit.',
+        ]);
+
+        $user = MUser::where('mu_id', session('user_id'))->first();
+
+        if (!$user) {
+            Session::flash('error', 'Pengguna tidak ditemukan.');
+            return redirect()->route('login');
+        }
+
+        $logEmail = TLogEmail::where('tle_useride', $user->mu_id)
+            ->latest('created_at')
+            ->first();
+
+        if (!$logEmail || $logEmail->tle_code !== $request->verification_code) {
+            Session::flash('error', 'Kode verifikasi salah atau tidak ditemukan.');
+            return redirect()->route('verifyEmail');
+        }
+
+        if (now()->diffInMinutes($logEmail->created_at) > 60) {
+            Session::flash('error', 'Kode verifikasi telah kedaluwarsa.');
+            return redirect()->route('verifyEmail');
+        }
+
+        $user->update([
+            'mu_verify' => 1,
+            'mu_last_login' => now()
+        ]);
+        Session::flash('message', 'Selamat datang! Silakan lengkapi profil Anda!.');
         return redirect()->route('profile');
     }
 
+    public function resendVerifyEmail(Request $request)
+    {
+        $user = MUser::where('mu_id', session('user_id'))->first();
+
+        if (!$user) {
+            return response()->json(['error' => 'User not found.'], 404);
+        }
+
+        $lastVerification = TLogEmail::where('tle_useride', $user)
+            ->latest('created_at')
+            ->first();
+
+        if ($lastVerification && now()->diffInMinutes($lastVerification->created_at) <= 60) {
+            return response()->json(['message' => 'Kode sudah dikirim. Coba lagi nanti.'], 429);
+        }
+
+        $verificationCode = mt_rand(100000, 999999);
+
+        TLogEmail::create([
+            'tle_useride' => $user->mu_id,
+            'tle_keterangan' => "Kode verifikasi ulang telah dikirim ke {$user->mu_email}",
+            'tle_code' => $verificationCode,
+        ]);
+
+        $emailData = [
+            'name' => $user->mu_name,
+            'email' => $user->mu_email,
+            'verification_code' => $verificationCode,
+        ];
+
+        try {
+            Mail::send('pages.auth.verifyTemplate', $emailData, function ($message) use ($emailData) {
+                $message->to($emailData['email'], $emailData['name'])
+                    ->subject('Verifikasi Email - Job Portal BPR Intidana');
+                $message->from(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
+            });
+
+            return response()->json(['message' => 'Kode verifikasi dikirim!']);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Gagal mengirim email.'], 500);
+        }
+    }
+
+    // user public
     public function profileUser()
     {
         $userId = session('user_id');
         $user = MUser::where('mu_id', $userId)->first();
         $userImage = TImages::where('ti_user_id', $userId)->first();
         $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
-        return view('pages.main.user.guest.profile', compact('user', 'profileImage'));
+        return view('pages.main.user.profile', compact('user', 'profileImage'));
     }
 
     public function updateProfile(Request $request)
@@ -222,7 +307,7 @@ class User extends Controller
         ]);
 
         Session::flash('message', 'Profile berhasil diperbarui!');
-        return redirect()->route('profile');
+        return redirect()->back();
     }
 
     public function accountDetail()
@@ -239,41 +324,39 @@ class User extends Controller
         $userImage = TImages::where('ti_user_id', $userId)->first();
         $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
 
-        return view('pages.main.user.guest.accountDetail', compact('user', 'profileImage', 'educations', 'maritalStatuses', 'experiences', 'userDetail', 'userFile'));
+        return view('pages.main.user.accountDetail', compact('user', 'profileImage', 'educations', 'maritalStatuses', 'experiences', 'userDetail', 'userFile'));
     }
 
     public function imageUser(Request $request)
     {
         $userId = session('user_id');
-
         $request->validate([
-            'image' => 'required|image|mimes:jpg,jpeg,png',
+            'croppedImage' => 'required|string',
         ], [
-            'image.required' => 'Gambar harus diunggah.',
-            'image.image' => 'File harus berupa gambar.',
-            'image.mimes' => 'Hanya diperbolehkan format jpg, jpeg, dan png.',
+            'croppedImage.required' => 'Gambar harus diunggah.',
+            'croppedImage.string' => 'Format gambar tidak valid.',
         ]);
 
         $userImage = TImages::firstOrNew(['ti_user_id' => $userId]);
 
-        if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $randomName = uniqid() . '.' . $file->getClientOriginalExtension();
+        $croppedImage = $request->input('croppedImage');
 
-            $file->move(public_path('images/profile'), $randomName);
+        $croppedImage = str_replace('data:image/png;base64,', '', $croppedImage);
+        $croppedImage = str_replace(' ', '+', $croppedImage);
 
-            if ($userImage->exists && file_exists(public_path('images/profile/' . $userImage->ti_url))) {
-                unlink(public_path('images/profile/' . $userImage->ti_url));
-            }
+        $randomName = uniqid() . '.png';
 
-            $userImage->ti_image = $file->getClientOriginalName();
-            $userImage->ti_url = $randomName;
-            $userImage->save();
+        \File::put(public_path('images/profile/' . $randomName), base64_decode($croppedImage));
 
-            return redirect()->back()->with('message', 'Berhasil mengupload foto profile!');
+        if ($userImage->exists && file_exists(public_path('images/profile/' . $userImage->ti_url))) {
+            unlink(public_path('images/profile/' . $userImage->ti_url));
         }
 
-        return redirect()->back()->with('error', 'Gagal upload foto profile.');
+        $userImage->ti_image = $randomName;
+        $userImage->ti_url = $randomName;
+        $userImage->save();
+
+        return redirect()->back()->with('message', 'Berhasil mengupload foto profile!');
     }
 
     public function updateAccount(Request $request)
@@ -402,5 +485,15 @@ class User extends Controller
         }
 
         return redirect()->back();
+    }
+
+    // user internal
+    public function profileUserPIC()
+    {
+        $userId = session('user_id');
+        $user = MUser::where('mu_id', $userId)->first();
+        $userImage = TImages::where('ti_user_id', $userId)->first();
+        $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
+        return view('pages.dashboard.user.profile', compact('user', 'profileImage'));
     }
 }

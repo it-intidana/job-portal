@@ -1,4 +1,4 @@
-@extends('layout.main')
+@extends('layout.main.main')
 @section('content')
 <section class="section-3 py-5 bg-2 ">
     <div class="container">     

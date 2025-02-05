@@ -1,4 +1,4 @@
-<div class="card shadow border-0 my-4">
+<div class="card shadow border-bottom-primary border-right-primary my-4">
     <div class="job_sumary">
         <div class="summery_header pb-1 pt-4">
             <h3>Company Details</h3>

@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('mu_mobile')->nullable();
             $table->string('mu_password');
             $table->string('mu_role');
+            $table->integer('mu_verify')->default(0);
             $table->timestamp('mu_last_login')->nullable();
             $table->rememberToken();
             $table->timestamps();

@@ -20,6 +20,7 @@ class MUser extends Authenticatable
         'mu_mobile',
         'mu_password',
         'mu_role',
+        'mu_verify',
         'mu_last_login',
     ];
 

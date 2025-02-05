@@ -1,17 +1,17 @@
-@extends('layout.main')
+@extends('layout.main.main')
 @section('content')
 <section class="section-5">
     <div class="container my-5">
         <div class="py-lg-2">&nbsp;</div>
         <div class="row d-flex justify-content-center">
             <div class="col-md-5">
-                <div class="card shadow border-0 p-5">
+                <div class="card shadow border-bottom-primary p-5">
                     <h1 class="h3">Forgot Password</h1>
                     <form action="{{ url('/forgot-user-password') }}" method="POST">
                     @csrf
                         <div class="mb-3">
                             <label for="" class="mb-2">Email*</label>
-                            <input type="text" name="email" id="email" class="form-control" placeholder="example@example.com">
+                            <input type="email" name="email" id="email" class="form-control" placeholder="example@example.com">
                         </div> 
                         <div class="justify-content-between d-flex">
                         <button class="btn btn-primary mt-2">Submit</button>

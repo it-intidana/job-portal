@@ -1,5 +1,5 @@
 <div class="col-md-4 col-lg-3 sidebar mb-4">
-    <div class="card border-0 shadow p-4">
+    <div class="card border-bottom-primary border-left-primary shadow p-4">
         <div class="mb-4">
             <h2>Keywords</h2>
             <input type="text" placeholder="Keywords" class="form-control">
