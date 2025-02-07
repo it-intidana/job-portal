@@ -22,10 +22,10 @@
                     <a href="{{route('accountDetail')}}"><i class="bi bi-person-lines-fill m-2"></i>Account Detail</a>
                 </li>
                 <li class="list-group-item d-flex justify-content-between align-items-center p-3">
-                    <a href="job-applied.html"><i class="bi bi-clipboard2-check m-2"></i>Jobs Applied</a>
+                    <a href="{{route('jobApply')}}"><i class="bi bi-clipboard2-check m-2"></i>Jobs Applied</a>
                 </li>
                 <li class="list-group-item d-flex justify-content-between align-items-center p-3">
-                    <a href="saved-jobs.html"><i class="bi bi-bookmarks m-2"></i>Saved Jobs</a>
+                    <a href="{{route('jobSaved')}}"><i class="bi bi-bookmarks m-2"></i>Saved Jobs</a>
                 </li>
                 <li class="list-group-item d-flex justify-content-between align-items-center p-3">
                     <form id="logout-form" action="{{ route('logout') }}" method="POST"
