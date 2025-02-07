@@ -9,7 +9,7 @@
             <li data-step="4">Kelola</li>
         </ul>
         <div class="progress-2">
-            <div id="progressBar" class="progress-bar"></div>
+            <div id="progressBar" class="progress-bar-2"></div>
         </div>
     </div>
 
