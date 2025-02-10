@@ -487,6 +487,24 @@ class User extends Controller
         return redirect()->back();
     }
 
+    public function listJobUser()
+    {
+        $userId = session('user_id');
+        $user = MUser::where('mu_id', $userId)->first();
+        $userImage = TImages::where('ti_user_id', $userId)->first();
+        $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
+        return view('pages.main.user.job_apply', compact('user', 'profileImage'));
+    }
+
+    public function listJobSavedUser()
+    {
+        $userId = session('user_id');
+        $user = MUser::where('mu_id', $userId)->first();
+        $userImage = TImages::where('ti_user_id', $userId)->first();
+        $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
+        return view('pages.main.user.job_saved', compact('user', 'profileImage'));
+    }
+
     // user internal
     public function profileUserPIC()
     {

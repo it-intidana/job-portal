@@ -45,9 +45,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-sm-12 text-end">
-                        <button type="submit" class="btn btn-outline-primary mt-2 mr-1">Submit</button>
-                        <a href="{{route('user.list')}}" class="btn btn-outline-secondary mt-2">Kembali</a>
+                    <div class="col-sm-12 text-end mt-2">
+                        <a href="{{route('user.list')}}" class="btn btn-outline-secondary mr-1">Kembali</a>
+                        <button type="submit" class="btn btn-outline-primary">Submit</button>
                     </div>
                 </form>
             </div>

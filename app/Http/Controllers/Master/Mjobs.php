@@ -13,4 +13,9 @@ class Mjobs extends Controller
     {        
         return view('pages.dashboard.job.index');
     }
+
+    public function createJob()
+    {        
+        return view('pages.dashboard.job.create');
+    }
 }

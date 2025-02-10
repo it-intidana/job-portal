@@ -44,7 +44,9 @@ Route::post('/resend-verify-email', [User::class, 'resendVerifyEmail']);
 // main
 Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2,RL3'])->group(function () {
     Route::get('/profile', [User::class, 'profileUser'])->name('profile');
-    Route::get('/accountDetail', [User::class, 'accountDetail'])->name('accountDetail');
+    Route::get('/account-detail', [User::class, 'accountDetail'])->name('accountDetail');
+    Route::get('/job-apply', [User::class, 'listJobUser'])->name('jobApply');
+    Route::get('/job-saved', [User::class, 'listJobSavedUser'])->name('jobSaved');
     Route::post('/update-profile', [User::class, 'updateProfile']);
     Route::post('/updateAccount', [User::class, 'updateAccount']);
     Route::post('/resetPass', [User::class, 'resetPassword']);
@@ -67,6 +69,6 @@ Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('user')->g
 
 Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('job')->group(function () {
     Route::get('/list', [Mjobs::class, 'listJob'])->name('job.list');
-    Route::get('/create', [Mjobs::class, 'createUser'])->name('job.create');
-    Route::post('/save', [Mjobs::class, 'saveUser'])->name('job.save');
+    Route::get('/create', [Mjobs::class, 'createJob'])->name('job.create');
+    Route::post('/save', [Mjobs::class, 'saveJob'])->name('job.save');
 });
