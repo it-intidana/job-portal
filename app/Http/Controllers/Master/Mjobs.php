@@ -6,16 +6,95 @@ use App\Http\Controllers\Controller;
 use App\Models\MJob;
 use App\Models\PCommon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Session;
 
 class Mjobs extends Controller
 {
     public function listJob()
-    {        
-        return view('pages.dashboard.job.index');
+    {
+        $job = MJob::getAllJob();
+        return view('pages.dashboard.job.index', compact('job'));
     }
 
     public function createJob()
-    {        
-        return view('pages.dashboard.job.create');
+    {
+        $jobLocation = PCommon::jobLocation();
+        $jobType = PCommon::jobType();
+        $jobCategory = PCommon::jobCategory();
+        $jobExperience = PCommon::jobExperience();
+        return view('pages.dashboard.job.create', compact('jobLocation', 'jobType', 'jobCategory', 'jobExperience'));
+    }
+
+    public function saveJob(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'title' => 'required',
+            'location' => 'required',
+            'jobType' => 'required',
+            'gajiStart' => 'required',
+            'gajiEnd' => 'required',
+            'showGaji' => 'required',
+            'category' => 'required',
+            'experience' => 'required',
+            'startDate' => 'required',
+            'endDate' => 'required',
+            'description' => 'required',
+            'responsibility' => 'required',
+            'kualifikasi' => 'required',
+            'benefit' => 'required',
+
+        ], [
+            'title.required' => 'Nama lowongan perlu diisi.',
+            'location.required' => 'Lokasi pekerjaan perlu diisi.',
+            'jobType.required' => 'Status Karyawan perlu dipilih.',
+            'gajiStart.required' => 'Minimal gaji perlu diisi.',
+            'gajiEnd.required' => 'Maksimal  gaji perlu diisi.',
+            'showGaji.required' => 'Menampilkan upah pekerjaan perlu dipilih.',
+            'category.required' => 'Kategori pekerjaan perlu dipilih.',
+            'experience.required' => 'Minimal pengalaman pekerjaan perlu dipilih.',
+            'startDate.required' => 'Tanggal awal lowongan perlu diisi.',
+            'endDate.required' => 'Tanggal akhir lowongan perlu diisi.',
+            'description.required' => 'Deskripsi pekerjaan perlu diisi.',
+            'responsibility.required' => 'Responsibilitas pekerjaan perlu diisi.',
+            'kualifikasi.required' => 'Kualifikasi pekerjaan perlu diisi.',
+            'benefit.required' => 'Benefit pekerjaan perlu diisi.',
+        ]);
+
+        if ($validator->fails()) {
+            Session::flash('error', 'Gagal membuat pekerjaan!');
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
+        $status = ($request->action == 'A') ? 0 : 1;
+
+        $job = MJob::create([
+            'mj_title' => $request->title,
+            'mj_location' => $request->location,
+            'mj_type_job' => $request->jobType,
+            'mj_gaji_start' => str_replace('.', '', $request->gajiStart),
+            'mj_gaji_end' => str_replace('.', '', $request->gajiEnd),
+            'mj_gaji_show' => $request->showGaji,
+            'mj_category' => $request->category,
+            'mj_experience' => $request->experience,
+            'mj_start_date' => $request->startDate,
+            'mj_end_date' => $request->endDate,
+            'mj_status' => $status,
+            'mj_description' => $request->description,
+            'mj_responsibility' => $request->responsibility,
+            'mj_kualifikasi' => $request->kualifikasi,
+            'mj_benefits' => $request->benefit,
+            'mj_useride' => session('user_id'),
+        ]);
+
+        if ($job) {
+            Session::flash('message', 'Berhasil membuat pekerjaan!');
+            return redirect()->route('job.list');
+        } else {
+            Session::flash('error', 'Gagal membuat pekerjaan coba lagi!');
+            return redirect()->back()->withInput();
+        }
     }
 }

@@ -1,6 +1,6 @@
 @extends('layout.dashboard.main_dashboard')
 @section('content')
-<div class="container mt-5">
+<div class="container mt-5 mb-5">
     <div class="progress-container">
         <ul class="progress-steps">
             <li class="active" data-step="1">Klasifikasi</li>
@@ -13,7 +13,8 @@
         </div>
     </div>
 
-    <form id="multiStepForm" class="mt-5">
+    <form action="{{ route('job.save') }}" method="POST" id="multiStepForm" class="mt-5">
+    @csrf
         <div class="step" id="step1">
             <div class="card border-bottom-primary shadow mb-5">
                 <div class="card-header">
@@ -23,8 +24,64 @@
                 </div>
                 <div class="card-body">
                     <div class="mb-3">
-                        <label for="jobTitle">Jabatan</label>
-                        <input type="text" class="form-control" id="jobTitle" placeholder="Masukkan nama jabatan">
+                        <label class="font-weight-bold" for="jobTitle">Nama Jabatan</label>
+                        <input type="text" name="title" class="form-control" id="jobTitle"
+                            placeholder="Masukkan nama jabatan" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="font-weight-bold" for="location">Lokasi Penempatan</label>
+                        <select name="location" class="form-control" id="location">
+                            <option value="">Select Location</option>
+                            @foreach($jobLocation as $location)
+                                <option value="{{ $location->pc_fieldcd }}">{{ $location->pc_descrip }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="font-weight-bold">Status Karyawan</label>
+                        @foreach($jobType as $jobTipe)
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="jobType"
+                                    id="jobType{{ $jobTipe->pc_fieldcd }}" value="{{ $jobTipe->pc_fieldcd }}">
+                                <label class="form-check-label" for="jobType{{ $jobTipe->pc_fieldcd }}">
+                                    {{ $jobTipe->pc_descrip }}
+                                </label>
+                            </div>
+                        @endforeach
+                    </div>
+                    <div class="mb-3">
+                        <label class="font-weight-bold" for="gaji">Kisaran Gaji</label>
+                        <p class="text-muted">
+                            Masukkan kisaran gaji untuk ditawarkan ke kandidat. Jika gaji memiliki jumlah yang pasti,
+                            masukkan jumlah yang sama di kedua kolom.
+                        </p>
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <label>Minimal Gaji</label>
+                                <input type="text" name="gajiStart" class="form-control" id="gajiStart"
+                                    placeholder="Masukkan gaji minimal" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Maksimal Gaji</label>
+                                <input type="text" name="gajiEnd" class="form-control" id="gajiEnd"
+                                    placeholder="Masukkan gaji maksimal" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="font-weight-bold">Tampilkan upah di lowongan</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="showGaji" id="showGaji-1" value="1">
+                            <label class="form-check-label" for="showGaji-1">
+                                Tampilkan gaji
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="showGaji" id="showGaji-2" value="0">
+                            <label class="form-check-label" for="showGaji-2">
+                                Sembunyikan gaji
+                            </label>
+                        </div>
                     </div>
                     <div class="col-sm-12 text-end mt-2">
                         <button type="button" class="btn btn-primary next-step">Selanjutnya</button>
@@ -42,11 +99,45 @@
                 </div>
                 <div class="card-body">
                     <div class="mb-3">
-                        <label for="location">Lokasi</label>
-                        <input type="text" class="form-control" id="location" placeholder="Masukkan lokasi">
+                        <label class="font-weight-bold" for="category">Kategori Pekerjaan</label>
+                        <select name="category" class="form-control" id="" required>
+                            <option value="">Select Category</option>
+                            @foreach($jobCategory as $category)
+                                <option value="{{ $category->pc_fieldcd }}">
+                                    {{ $category->pc_descrip }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="font-weight-bold" for="category">Minimal Pengalaman</label>
+                        <select name="experience" class="form-control" id="" required>
+                            <option value="">Select Experience</option>
+                            @foreach($jobExperience as $experience)
+                                <option value="{{ $experience->pc_fieldcd }}">
+                                    {{ $experience->pc_descrip }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="font-weight-bold" for="gaji">Tanggal Lowongan</label>
+                        <div class="row g-2">
+                            <div class="col-md-6">
+                                <label>Tanggal Awal</label>
+                                <input type="date" name="startDate" class="form-control" id="startDate" value="<?= date('Y-m-d') ?>"
+                                min="<?= date('Y-m-d') ?>" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Tanggal Akhir</label>
+                                <input type="date" name="endDate" class="form-control" id="endDate"
+                                    placeholder="Pilih tanggal akhir lowongan"
+                                    min="<?= date('Y-m-d') ?>" required>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-sm-12 text-end mt-2">
-                        <button type="button" class="btn btn-secondary prev-step">Kembali</button>
+                        <button type="button" class="btn btn-secondary prev-step mr-1">Kembali</button>
                         <button type="button" class="btn btn-primary next-step">Selanjutnya</button>
                     </div>
                 </div>
@@ -62,26 +153,26 @@
                 </div>
                 <div class="card-body">
                     <div class="mb-3">
-                        <label for="description">Deskripsi Pekerjaan</label>
-                        <textarea class="form-control" id="description"
+                        <label class="font-weight-bold" for="description">Deskripsi Pekerjaan</label>
+                        <textarea class="form-control" id="description" name="description"
                             placeholder="Masukkan deskripsi pekerjaan"></textarea>
                     </div>
                     <div class="mb-3">
-                        <label for="responsibility">Responsibilitas Pekerjaan</label>
-                        <textarea class="form-control" id="responsibility"
+                        <label class="font-weight-bold" for="responsibility">Tugas & Tanggung Jawab</label>
+                        <textarea class="form-control" id="responsibility" name="responsibility"
                             placeholder="Masukkan responsibilitas pekerjaan"></textarea>
                     </div>
                     <div class="mb-3">
-                        <label for="kualifikasi">Kualifikasi</label>
-                        <textarea class="form-control" id="kualifikasi"
+                        <label class="font-weight-bold" for="kualifikasi">Kualifikasi</label>
+                        <textarea class="form-control" id="kualifikasi" name="kualifikasi"
                             placeholder="Masukkan kualifikasi kandidat"></textarea>
                     </div>
                     <div class="mb-3">
-                        <label for="benefit">Benefits</label>
-                        <textarea class="form-control" id="benefit" placeholder="Masukkan benefits"></textarea>
+                        <label class="font-weight-bold" for="benefit">Benefit</label>
+                        <textarea class="form-control" id="benefit" name="benefit" placeholder="Masukkan benefits"></textarea>
                     </div>
                     <div class="col-sm-12 text-end mt-2">
-                        <button type="button" class="btn btn-secondary prev-step">Kembali</button>
+                        <button type="button" class="btn btn-secondary prev-step mr-1">Kembali</button>
                         <button type="button" class="btn btn-primary next-step">Selanjutnya</button>
                     </div>
                 </div>
@@ -98,8 +189,9 @@
                 <div class="card-body">
                     <p>Pastikan semua data yang dimasukkan sudah benar.</p>
                     <div class="col-sm-12 text-end mt-2">
-                        <button type="button" class="btn btn-secondary prev-step">Kembali</button>
-                        <button type="submit" class="btn btn-success">Simpan</button>
+                        <button type="button" class="btn btn-secondary prev-step mr-1">Kembali</button>
+                        <button type="submit" name="action" value="A" class="btn btn-warning mr-1">Draft</button>
+                        <button type="submit" name="action" value="B" class="btn btn-success">Simpan</button>
                     </div>
                 </div>
             </div>
@@ -171,5 +263,22 @@
         .catch(error => {
             console.error(error);
         });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        function formatRupiah(input) {
+            let angka = input.value.replace(/\./g, ""); // Hapus titik lama
+            let formatted = angka.replace(/\B(?=(\d{3})+(?!\d))/g, "."); // Tambahkan titik setiap 3 angka
+            input.value = formatted;
+        }
+
+        document.getElementById("gajiStart").addEventListener("input", function () {
+            formatRupiah(this);
+        });
+
+        document.getElementById("gajiEnd").addEventListener("input", function () {
+            formatRupiah(this);
+        });
+    });
 </script>
 @endsection
