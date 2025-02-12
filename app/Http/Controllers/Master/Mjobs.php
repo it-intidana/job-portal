@@ -14,7 +14,7 @@ class Mjobs extends Controller
     public function listJob()
     {
         $job = MJob::getAllJob();
-        return view('pages.dashboard.job.index', compact('job'));
+        return view('pages.dashboard.master.job.index', compact('job'));
     }
 
     public function createJob()
@@ -23,7 +23,7 @@ class Mjobs extends Controller
         $jobType = PCommon::jobType();
         $jobCategory = PCommon::jobCategory();
         $jobExperience = PCommon::jobExperience();
-        return view('pages.dashboard.job.create', compact('jobLocation', 'jobType', 'jobCategory', 'jobExperience'));
+        return view('pages.dashboard.master.job.create', compact('jobLocation', 'jobType', 'jobCategory', 'jobExperience'));
     }
 
     public function saveJob(Request $request)
@@ -111,7 +111,7 @@ class Mjobs extends Controller
         $jobType = PCommon::jobType();
         $jobCategory = PCommon::jobCategory();
         $jobExperience = PCommon::jobExperience();
-        return view('pages.dashboard.job.edit', compact('job', 'jobLocation', 'jobType', 'jobCategory', 'jobExperience'));
+        return view('pages.dashboard.master.job.edit', compact('job', 'jobLocation', 'jobType', 'jobCategory', 'jobExperience'));
     }
 
     public function updateJob(Request $request, $id)
