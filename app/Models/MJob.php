@@ -58,7 +58,7 @@ class MJob extends Model
             ->leftJoin('p_common as cat', 'cat.pc_fieldcd', '=', 'm_job.mj_category')
             ->whereNull('m_job.mj_deleted_at')
             ->where('m_job.mj_status', 1)
-            ;
+            ->orderBy('m_job.mj_id', 'desc');
     }
 
     public static function getJobById($id)

@@ -23,9 +23,7 @@ Route::fallback(function () {
 });
 
 // guest
-Route::get('/', function () {
-    return view('pages.main.index');
-})->name('index');
+Route::get('/', [HomeController::class, 'index'])->name('index');
 Route::get('/job', [HomeController::class, 'list'])->name('job');
 Route::get('/detail/{id}', [HomeController::class, 'detail'])->name('job.detail');
 Route::post('/logout', [Login::class, 'logout'])->name('logout');

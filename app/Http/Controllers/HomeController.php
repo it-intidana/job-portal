@@ -11,7 +11,11 @@ class HomeController extends Controller
 {
     public function index()
     {
-        return view('pages.main.index');
+        $categorys = PCommon::jobCategory();
+        $jobTypes = PCommon::jobType();
+        $experiences = PCommon::jobExperience();
+        $jobs = MJob::getAllJobActive()->paginate(6);
+        return view('pages.main.index', compact('categorys', 'jobTypes',  'experiences', 'jobs'));
     }
 
     public function list()
