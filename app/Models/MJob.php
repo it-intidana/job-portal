@@ -33,9 +33,47 @@ class MJob extends Model
         'mj_userupde',
         'mj_deleted_at',
     ];
-    
+
     public static function getAllJob()
     {
-        return self::all()->where('mj_deleted_at', null);
+        return self::select(
+            'm_job.*',
+            'pc_descrip'
+        )
+            ->leftJoin('p_common', 'p_common.pc_fieldcd', '=', 'm_job.mj_type_job')
+            ->whereNull('m_job.mj_deleted_at')
+            ->get();
+    }
+
+    public static function getAllJobActive()
+    {
+        return self::select(
+            'm_job.*',
+            'p_job.pc_descrip as job_type',
+            'loc.pc_descrip as location',
+            'cat.pc_descrip as category'
+        )
+            ->leftJoin('p_common as p_job', 'p_job.pc_fieldcd', '=', 'm_job.mj_type_job')
+            ->leftJoin('p_common as loc', 'loc.pc_fieldcd', '=', 'm_job.mj_location')
+            ->leftJoin('p_common as cat', 'cat.pc_fieldcd', '=', 'm_job.mj_category')
+            ->whereNull('m_job.mj_deleted_at')
+            ->where('m_job.mj_status', 1)
+            ;
+    }
+
+    public static function getJobById($id)
+    {
+        return self::where('m_job.mj_id', $id)
+            ->leftJoin('p_common as p_job', 'p_job.pc_fieldcd', '=', 'm_job.mj_type_job')
+            ->leftJoin('p_common as loc', 'loc.pc_fieldcd', '=', 'm_job.mj_location')
+            ->leftJoin('p_common as cat', 'cat.pc_fieldcd', '=', 'm_job.mj_category')
+            ->whereNull('m_job.mj_deleted_at')
+            ->select(
+                'm_job.*',
+                'p_job.pc_descrip as job_type',
+                'loc.pc_descrip as location',
+                'cat.pc_descrip as category'
+            )
+            ->first();
     }
 }

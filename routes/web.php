@@ -27,7 +27,7 @@ Route::get('/', function () {
     return view('pages.main.index');
 })->name('index');
 Route::get('/job', [HomeController::class, 'list'])->name('job');
-Route::get('/detail', [HomeController::class, 'detail'])->name('job/detail');
+Route::get('/detail/{id}', [HomeController::class, 'detail'])->name('job.detail');
 Route::post('/logout', [Login::class, 'logout'])->name('logout');
 
 // login & register
@@ -67,8 +67,11 @@ Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('user')->g
     Route::post('/reset-password/{id}', [Musers::class, 'resetPassword'])->name('user.resetPassword');
 });
 
+// job
 Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('job')->group(function () {
     Route::get('/list', [Mjobs::class, 'listJob'])->name('job.list');
     Route::get('/create', [Mjobs::class, 'createJob'])->name('job.create');
     Route::post('/save', [Mjobs::class, 'saveJob'])->name('job.save');
+    Route::get('/edit/{id}', [Mjobs::class, 'editJob'])->name('job.edit');
+    Route::post('/update/{id}', [Mjobs::class, 'updateJob'])->name('job.update');
 });

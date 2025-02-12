@@ -13,11 +13,12 @@
                 </div>
                 <div class="card-body">
                     <table class="table table-hover" id="datatable_1">
-                        <thead>
+                        <thead class="thead-light">
                             <tr>
-                                <th scope="col">No</th>
+                                <!-- <th scope="col">No</th> -->
                                 <th scope="col">Status</th>
                                 <th scope="col">Lowongan</th>
+                                <th scope="col">Tipe</th>
                                 <th scope="col">Kandidat</th>
                                 <th scope="col">Aksi</th>
                             </tr>
@@ -26,7 +27,7 @@
                             @php $no = 1; @endphp
                             @foreach ($job as $jobs)
                                 <tr>
-                                    <td>{{ $no++ }}</td>
+                                    <!-- <td>{{ $no++ }}</td> -->
                                     <td>
                                         @if ($jobs->mj_status == 0)
                                             <span class="badge badge-pill text-black badge-warning">Draft</span>
@@ -38,9 +39,18 @@
                                             <span class="badge badge-pill badge-secondary">Kadaluwarsa</span>
                                         @endif
                                     </td>
-                                    <td>{{ $jobs->mj_title }}</td>
+                                    <td>
+                                        <a href="{{ route('job.edit', $jobs->mj_id) }}" style="text-decoration: underline">
+                                            {{ $jobs->mj_title }}
+                                        </a>
+                                    </td>
+                                    <td>{{ $jobs->pc_descrip }}</td>
                                     <td> </td>
-                                    <td> </td>
+                                    <td>
+                                        <div class="dropdown">
+                                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                                        </div>
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>

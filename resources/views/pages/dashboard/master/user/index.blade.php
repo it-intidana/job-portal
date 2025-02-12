@@ -11,7 +11,7 @@
             </div>
             <div class="card-body">
                 <table class="table" id="datatable_1">
-                    <thead>
+                    <thead class="thead-light">
                         <tr>
                             <th>No</th>
                             <th>Nama</th>

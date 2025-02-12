@@ -1,6 +1,10 @@
 @extends('layout.dashboard.main_dashboard')
 @section('content')
 <div class="container mt-5 mb-5">
+<div class="col-sm-12 mb-3">
+    <a href="{{route('job.list')}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> &nbsp;Kembali</a>
+    </div>
+    
     <div class="progress-container">
         <ul class="progress-steps">
             <li class="active" data-step="1">Klasifikasi</li>
