@@ -313,7 +313,7 @@ class User extends Controller
     public function accountDetail()
     {
         $educations = PCommon::where('pc_fieldnm', 'EDUCATION')->get();
-        $maritalStatuses = PCommon::where('pc_fieldnm', 'MARRIED')->get();
+        $maritalStatuses = PCommon::where('pc_fieldnm', 'JOINNOTICE')->get();
         $experiences = PCommon::where('pc_fieldnm', 'EXPERIENCE')->get();
 
         $userId = session('user_id');
@@ -366,7 +366,7 @@ class User extends Controller
             'umur' => 'required',
             'gender' => 'required',
             'education' => 'required',
-            'married' => 'required',
+            'joinNotice' => 'required',
             'experience' => 'required',
             'salary' => 'required',
             'alamat' => 'required',
@@ -375,7 +375,7 @@ class User extends Controller
             'umur.required' => 'Umur perlu diisi.',
             'gender.required' => 'Jenis Kelamin perlu diisi.',
             'education.required' => 'Pendidikan terakhir perlu diisi.',
-            'married.required' => 'Status pernikahan perlu diisi.',
+            'joinNotice.required' => 'Waktu join perlu diisi.',
             'experience.required' => 'Pengalaman perlu diisi.',
             'salary.required' => 'Ekspektasi gaji perlu diisi.',
             'alamat.required' => 'Alamat perlu diisi.',
@@ -399,7 +399,7 @@ class User extends Controller
                 'tsd_umur' => $request->umur,
                 'tsd_gender' => $request->gender,
                 'tsd_education' => $request->education,
-                'tsd_married' => $request->married,
+                'tsd_join_notice' => $request->joinNotice,
                 'tsd_experience' => $request->experience,
                 'tsd_salary' => $request->salary,
                 'tsd_alamat' => $request->alamat,
@@ -411,7 +411,7 @@ class User extends Controller
                 'tsd_umur' => $request->umur,
                 'tsd_gender' => $request->gender,
                 'tsd_education' => $request->education,
-                'tsd_married' => $request->married,
+                'tsd_join_notice' => $request->joinNotice,
                 'tsd_experience' => $request->experience,
                 'tsd_salary' => $request->salary,
                 'tsd_alamat' => $request->alamat,

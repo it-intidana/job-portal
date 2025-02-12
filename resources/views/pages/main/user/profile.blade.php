@@ -21,17 +21,17 @@
                         <div class="card-body p-4">
                             <h3 class="fs-4 mb-1">My Profile</h3>
                             <div class="mb-4">
-                                <label for="" class="mb-2">Name*</label>
+                                <label for="" class="mb-2">Name <small class="text-danger mt-2">*</small></label>
                                 <input type="text" name="name" placeholder="Enter Name" class="form-control"
                                     value="{{  $user->mu_name ?? '' }}" required>
                             </div>
                             <div class="mb-4">
-                                <label for="" class="mb-2">Email*</label>
+                                <label for="" class="mb-2">Email <small class="text-danger mt-2">*</small></label>
                                 <input type="text" name="email" placeholder="Enter Email" class="form-control"
                                     value="{{  $user->mu_email ?? '' }}" required>
                             </div>
                             <div class="mb-4">
-                                <label for="" class="mb-2">Mobile*</label>
+                                <label for="" class="mb-2">Mobile <small class="text-danger mt-2">*</small></label>
                                 <input type="number" name="mobile" placeholder="Mobile" class="form-control"
                                 value="{{ $user->mu_mobile ?? '' }}">
                             </div>
@@ -48,7 +48,7 @@
                         <div class="card-body p-4">
                             <h3 class="fs-4 mb-1">Change Password</h3>
                             <div class="mb-4">
-                                <label for="password_old" class="mb-2">Old Password*</label>
+                                <label for="password_old" class="mb-2">Old Password <small class="text-danger mt-2">*</small></label>
                                 <input type="password" name="password_old" id="password_old" placeholder="Old Password"
                                     class="form-control" required>
                                 <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"
@@ -56,7 +56,7 @@
                                     style="position: absolute; top: 27%; right: 40px; cursor: pointer; transform: translateY(-50%); width: 25px;">
                             </div>
                             <div class="mb-4">
-                                <label for="password" class="mb-2">New Password*</label>
+                                <label for="password" class="mb-2">New Password <small class="text-danger mt-2">*</small></label>
                                 <input type="password" name="password" id="password" placeholder="New Password"
                                     class="form-control" required>
                                 <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"
@@ -64,7 +64,7 @@
                                     style="position: absolute; top: 47%; right: 40px; cursor: pointer; transform: translateY(-50%); width: 25px;">
                             </div>
                             <div class="mb-4">
-                                <label for="password_confirm" class="mb-2">Confirm Password*</label>
+                                <label for="password_confirm" class="mb-2">Confirm Password <small class="text-danger mt-2">*</small></label>
                                 <input type="password" name="password_confirm" id="password_confirm"
                                     placeholder="Confirm Password" class="form-control" required>
                                 <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"

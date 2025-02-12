@@ -14,7 +14,7 @@
                     <form action="{{ url('/verify-user-email') }}" method="POST">
                         @csrf
                         <div class="mb-3">
-                            <label for="" class="mb-2">Verification Code<span class="text-danger">*</span></label>
+                            <label for="" class="mb-2">Verification Code<span class="text-danger"> <small class="text-danger mt-2">*</small></span></label>
                             <input type="number" name="verification_code" id="verification_code" class="form-control"
                                 placeholder="Enter Code">
                         </div>

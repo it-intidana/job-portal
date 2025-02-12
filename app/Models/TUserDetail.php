@@ -15,7 +15,7 @@ class TUserDetail extends Model
 
     protected $fillable = [
         'tsd_user_id',
-        'tsd_married',
+        'tsd_join_notice',
         'tsd_umur',
         'tsd_gender',
         'tsd_education',

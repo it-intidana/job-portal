@@ -10,17 +10,17 @@
                     <form action="{{ url('/registerAccount') }}" method="POST">
                         @csrf
                         <div class="mb-3">
-                            <label for="" class="mb-2">Name*</label>
+                            <label for="" class="mb-2">Name <small class="text-danger mt-2">*</small></label>
                             <input type="text" name="name" id="name" class="form-control" placeholder="Enter Name"
                                 required>
                         </div>
                         <div class="mb-3">
-                            <label for="" class="mb-2">Email*</label>
+                            <label for="" class="mb-2">Email <small class="text-danger mt-2">*</small></label>
                             <input type="text" name="email" id="email" class="form-control" placeholder="Enter Email"
                                 required>
                         </div>
                         <div class="mb-3">
-                            <label for="password" class="mb-2">Password*</label>
+                            <label for="password" class="mb-2">Password <small class="text-danger mt-2">*</small></label>
                             <input type="password" name="password" id="password" class="form-control"
                                 placeholder="Enter Password" required>
                             <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"
@@ -29,7 +29,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="password_confirm" class="mb-2">Confirm Password*</label>
+                            <label for="password_confirm" class="mb-2">Confirm Password <small class="text-danger mt-2">*</small></label>
                             <input type="password" name="password_confirm" id="password_confirm" class="form-control"
                                 placeholder="Enter Password" required>
                             <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"

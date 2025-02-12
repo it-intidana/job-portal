@@ -24,12 +24,14 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <div class="mb-4">
-                                        <label for="" class="mb-2">Umur*</label>
+                                        <label for="" class="mb-2">Umur <small
+                                                class="text-danger mt-2">*</small></label>
                                         <input type="number" name="umur" placeholder="Enter Umur" class="form-control"
                                             value="{{ $userDetail->tsd_umur ?? '' }}">
                                     </div>
                                     <div class="mb-4">
-                                        <label for="gender" class="mb-2">Jenis Kelamin*</label>
+                                        <label for="gender" class="mb-2">Jenis Kelamin <small
+                                                class="text-danger mt-2">*</small></label>
                                         <select name="gender" id="gender" class="form-control" required>
                                             <option value="" selected disabled>Pilih Jenis Kelamin
                                             </option>
@@ -38,7 +40,8 @@
                                         </select>
                                     </div>
                                     <div class="mb-4">
-                                        <label for="education" class="mb-2">Pendidikan Terakhir*</label>
+                                        <label for="education" class="mb-2">Pendidikan Terakhir <small
+                                                class="text-danger mt-2">*</small></label>
                                         <select name="education" id="education" class="form-control" required>
                                             <option value="" selected disabled>Pilih Pendidikan</option>
                                             @foreach($educations as $education)
@@ -51,19 +54,21 @@
                                 </div>
                                 <div class="col-md-6">
                                     <div class="mb-4">
-                                        <label for="married" class="mb-2">Status Menikah*</label>
-                                        <select name="married" id="married" class="form-control" required>
+                                        <label for="joinNotice" class="mb-2">Waktu Pemberitahuan Join <small
+                                                class="text-danger mt-2">*</small></label>
+                                        <select name="joinNotice" id="joinNotice" class="form-control" required>
                                             <option value="" selected disabled>
                                                 Pilih Status</option>
                                             @foreach($maritalStatuses as $status)
-                                                <option value="{{ $status->pc_fieldcd }}" {{ $userDetail && $userDetail->tsd_married == $status->pc_fieldcd ? 'selected' : '' }}>
+                                                <option value="{{ $status->pc_fieldcd }}" {{ $userDetail && $userDetail->tsd_join_notice == $status->pc_fieldcd ? 'selected' : '' }}>
                                                     {{ $status->pc_descrip }}
                                                 </option>
                                             @endforeach
                                         </select>
                                     </div>
                                     <div class="mb-4">
-                                        <label for="experience" class="mb-2">Work Experience*</label>
+                                        <label for="experience" class="mb-2">Work Experience <small
+                                                class="text-danger mt-2">*</small></label>
                                         <select name="experience" id="experience" class="form-control" required>
                                             <option value="" selected disabled>Pilih Tahun</option>
                                             @foreach($experiences as $experience)
@@ -74,7 +79,8 @@
                                         </select>
                                     </div>
                                     <div class="mb-4">
-                                        <label for="salary" class="mb-2">Ekspektasi Gaji*</label>
+                                        <label for="salary" class="mb-2">Ekspektasi Gaji <small
+                                                class="text-danger mt-2">*</small></label>
                                         <div class="input-group">
                                             <span class="input-group-text">Rp</span>
                                             <input type="text" placeholder="Enter Salary" name="salary" id="salary"
@@ -86,13 +92,15 @@
                                 </div>
                             </div>
                             <div class="mb-4">
-                                <label for="alamat" class="mb-2">Alamat*</label>
+                                <label for="alamat" class="mb-2">Alamat <small
+                                        class="text-danger mt-2">*</small></label>
                                 <textarea name="alamat" id="alamat" placeholder="Enter Alamat" class="form-control"
                                     style="resize: none; min-height: 100px;"
                                     required>{{ $userDetail->tsd_alamat ?? '' }}</textarea>
                             </div>
                             <div class="mb-4">
-                                <label for="cv" class="mb-2">Dokumen CV*</label>
+                                <label for="cv" class="mb-2">Dokumen CV <small
+                                        class="text-danger mt-2">*</small></label>
                                 <input type="file" id="fileInput" class="form-control" name="cv" accept=".pdf">
 
                                 @if (!empty($userFile))
@@ -109,6 +117,12 @@
                                         </button>
                                     </div>
                                 @endif
+                            </div>
+                            <div class="mb-4">
+                                <label class="mb-2">Riwayat Pekerjaan <small
+                                class="text-danger mt-2">*</small></label>
+                                <textarea class="form-control" id="historyJob" name="historyJob"
+                                    placeholder="Masukkan riwayat pekerjaan"></textarea>
                             </div>
                         </div>
                         <div class="card-footer p-4">
@@ -163,5 +177,12 @@
             }
         });
     }
+</script>
+<script>
+    ClassicEditor
+        .create(document.querySelector('#historyJob'))
+        .catch(error => {
+            console.error(error);
+        });
 </script>
 @endsection

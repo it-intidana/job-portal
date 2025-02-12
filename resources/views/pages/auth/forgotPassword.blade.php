@@ -10,7 +10,7 @@
                     <form action="{{ url('/forgot-user-password') }}" method="POST">
                     @csrf
                         <div class="mb-3">
-                            <label for="" class="mb-2">Email*</label>
+                            <label for="" class="mb-2">Email <small class="text-danger mt-2">*</small></label>
                             <input type="email" name="email" id="email" class="form-control" placeholder="example@example.com">
                         </div> 
                         <div class="justify-content-between d-flex">
