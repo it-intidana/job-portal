@@ -181,4 +181,31 @@ class Mjobs extends Controller
 
         return redirect()->route('job.list')->with('success', 'Pekerjaan berhasil diperbarui.');
     }
+
+    public function deleteJob($id)
+    {
+        $job = MJob::findOrFail($id);
+        $job->mj_deleted_at = now();
+        $job->save();
+
+        Session::flash('message', 'Berhasil membuat pekerjaan!');
+        return redirect()->route('job.list');
+    }
+
+    public function updateJobStatus(Request $request, $id)
+    {
+        $job = MJob::findOrFail($id);
+        $status = $request->input('status');
+
+        if (!in_array($status, haystack: [0, 1, 2, 3])) {
+            Session::flash('error', 'Invalid status!');
+            return redirect()->route('job.list');
+        }
+
+        $job->mj_status = $status;
+        $job->save();
+
+        Session::flash('message', 'Berhasil mengupdate status pekerjaan!');
+        return redirect()->route('job.list');
+    }
 }
