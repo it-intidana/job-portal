@@ -372,8 +372,8 @@ class User extends Controller
             'alamat' => 'required',
 
         ], [
-            'umur.required' => 'Umur perlu diisi.',
-            'gender.required' => 'Jenis Kelamin perlu diisi.',
+            'umur.required' => 'Age perlu diisi.',
+            'gender.required' => 'Gender perlu diisi.',
             'education.required' => 'Pendidikan terakhir perlu diisi.',
             'joinNotice.required' => 'Waktu join perlu diisi.',
             'experience.required' => 'Pengalaman perlu diisi.',

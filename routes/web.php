@@ -26,6 +26,9 @@ Route::fallback(function () {
 Route::get('/', [HomeController::class, 'index'])->name('index');
 Route::get('/job', [HomeController::class, 'list'])->name('job');
 Route::get('/detail/{id}', [HomeController::class, 'detail'])->name('job.detail');
+Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2,RL3'])->group(function () {
+    Route::post('/job-apply/{id}', [HomeController::class, 'jobApply'])->name('job.apply');
+});
 Route::post('/logout', [Login::class, 'logout'])->name('logout');
 
 // login & register
@@ -65,7 +68,7 @@ Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('user')->g
     Route::post('/reset-password/{id}', [Musers::class, 'resetPassword'])->name('user.resetPassword');
 });
 
-// job
+// job pic
 Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('job')->group(function () {
     Route::get('/list', [Mjobs::class, 'listJob'])->name('job.list');
     Route::get('/create', [Mjobs::class, 'createJob'])->name('job.create');
