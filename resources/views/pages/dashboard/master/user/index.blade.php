@@ -11,38 +11,40 @@
                 <h6 class="m-0 font-weight-bold text-primary">List User</h6>
             </div>
             <div class="card-body">
-                <table class="table" id="datatable_1">
-                    <thead class="thead-light">
-                        <tr>
-                            <th>No</th>
-                            <th>Nama</th>
-                            <th>Email</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @php $no = 1; @endphp
-                        @foreach ($users as $user)
+                <div class="table-responsive">
+                    <table class="table table-responsive table-hover" id="datatable_1">
+                        <thead class="thead-light">
                             <tr>
-                                <td>{{ $no++ }}</td>
-                                <td>{{ $user->mu_name }}</td>
-                                <td>{{ $user->mu_email }}</td>
-                                <td>
-                                    <form id="resetPasswordForm-{{ $user->mu_id }}"
-                                        action="{{ route('user.resetPassword', $user->mu_id) }}" method="POST"
-                                        style="display: none;">
-                                        @csrf
-                                    </form>
-                                    <button type="button" class="btn btn-sm btn-warning resetPasswordBtn"
-                                        data-id="{{ $user->mu_id }}" data-password="{{ $defaultPassword }}">
-                                        Reset Password
-                                    </button>
-                                    <button type="button" class="btn btn-sm btn-info">Profile</button>
-                                </td>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th>Email</th>
+                                <th>Aksi</th>
                             </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            @php $no = 1; @endphp
+                            @foreach ($users as $user)
+                                <tr>
+                                    <td>{{ $no++ }}</td>
+                                    <td>{{ $user->mu_name }}</td>
+                                    <td>{{ $user->mu_email }}</td>
+                                    <td>
+                                        <form id="resetPasswordForm-{{ $user->mu_id }}"
+                                            action="{{ route('user.resetPassword', $user->mu_id) }}" method="POST"
+                                            style="display: none;">
+                                            @csrf
+                                        </form>
+                                        <button type="button" class="btn btn-sm btn-warning resetPasswordBtn"
+                                            data-id="{{ $user->mu_id }}" data-password="{{ $defaultPassword }}">
+                                            Reset Password
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-info">Profile</button>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>

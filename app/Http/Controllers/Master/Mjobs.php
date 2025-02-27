@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Master;
 use App\Http\Controllers\Controller;
 use App\Models\MJob;
 use App\Models\PCommon;
+use App\Models\TJobApply;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Session;
@@ -14,6 +15,9 @@ class Mjobs extends Controller
     public function listJob()
     {
         $job = MJob::getAllJob();
+        foreach ($job as $j) {
+            $j->candidate_count = TJobApply::where('tja_job_id', $j->mj_id)->count();
+        }
         return view('pages.dashboard.master.job.index', compact('job'));
     }
 
@@ -185,9 +189,14 @@ class Mjobs extends Controller
 
     public function deleteJob($id)
     {
-        $job = MJob::findOrFail($id);
-        $job->mj_deleted_at = now();
-        $job->save();
+        $job = MJob::find($id);
+        if (!$job) {
+            return redirect()->route('job.list')->with('error', 'Pekerjaan tidak ditemukan.');
+        }
+        
+        $job->update([
+            'mj_deleted_at' => now(),
+        ]);
 
         Session::flash('message', 'Berhasil membuat pekerjaan!');
         return redirect()->route('job.list');
@@ -201,7 +210,7 @@ class Mjobs extends Controller
         if (!in_array($status, [0, 1, 2, 3])) {
             Session::flash('error', 'Invalid status!');
             return redirect()->route('job.list');
-        }        
+        }
 
         $job->mj_status = $status;
         $job->save();
