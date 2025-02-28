@@ -118,7 +118,8 @@ body {
   z-index: 1001;
   padding: 20px;
   box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
-  
+  overflow-x: auto;
+  overflow-y: auto;
 }
 
 [tabindex="-1"]:focus:not(:focus-visible) {

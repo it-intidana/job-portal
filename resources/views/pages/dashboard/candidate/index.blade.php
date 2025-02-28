@@ -1,59 +1,106 @@
 @extends('layout.dashboard.main_dashboard')
-@section('content')
-    @foreach ($kandidat as $item)
-        <div class="container-fluid">
-            <div class="row">
-                <div class="col-lg-12 mb-4">
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">Candidate</h6>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-hover" id="datatable_1">
-                                    <thead class="thead-light">
-                                        <tr>
-                                            <th scope="col">Nama</th>
-                                            <th scope="col">Pendidikan Terakhir</th>
-                                            <th scope="col">Pengalaman</th>
-                                            <th scope="col">Waktu Pemberitahuan</th>
-                                            <th scope="col">Gaji Bulanan</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td class="text-warning" style="text-decoration: underline"
-                                                onclick="showSidebar('{{ $item->mu_name }}', '{{ $item->profile_image_url }}', '{{ $item->mu_email }}', '{{ $item->mu_mobile }}')">
-                                                {{ $item->mu_name }}
-                                            </td>
-                                            <td>{{ $item->education }}</td>
-                                            <td>{{ $item->experience }}</td>
-                                            <td>{{ $item->join_notice }}</td>
-                                            <td>Rp {{ $item->formatted_salary }}</td>
-                                        </tr>
-    
-                                    </tbody>
-                                </table>
+@section('content')    
+    <div class="container-fluid">
+        <div class="col-sm-12 mb-3">
+            <a href="{{route('job.list')}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> &nbsp;Kembali</a>
+        </div>
+        <div class="row">
+            <!-- job -->
+            <div class="col-lg-12">
+                <div class="card shadow mb-3">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Job Information</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6><b>Title :</b> {{ $job->mj_title }}</h6>
+                                <h6><b>Location :</b> {{ $job->location }}</h6>
+                                <h6><b>Type Job :</b> {{ $job->job_type }}</h6>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><b>Category :</b> {{ $job->category }}</h6>
+                                <h6><b>Salary :</b> @if ($job->mj_gaji_start == $job->mj_gaji_end)
+                                    Rp{{ number_format($job->mj_gaji_start, 0, ".", ".") }}
+                                @else
+                                    Rp{{ number_format($job->mj_gaji_start, 0, ".", ".") }} -
+                                    Rp{{ number_format($job->mj_gaji_end, 0, ".", ".") }}
+                                @endif
+                                </h6>
+                                <h6><b>Published :</b> {{date('d/m/y', strtotime($job->mj_start_date))}} -
+                                    {{date('d/m/y', strtotime($job->mj_end_date))}}
+                                </h6>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        </div>
 
+            <div class="col-lg-12">
+                <div class="card shadow mb-3 p-3">
+                    <div class="card-header">
+                        <!-- candidate -->
+                        <ul class="nav nav-tabs" id="candidateTab" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" id="screening-tab" data-bs-toggle="tab" href="#screening"
+                                    role="tab">Screening</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="interview-hc-tab" data-bs-toggle="tab" href="#interview-hc"
+                                    role="tab">Interview
+                                    HC</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="interview-user-tab" data-bs-toggle="tab" href="#interview-user"
+                                    role="tab">Interview User</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="offering-letter-tab" data-bs-toggle="tab" href="#offering-letter"
+                                    role="tab">Offering Letter</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-content" id="candidateTabContent">
+                        <!-- Screening Tab -->
+                        <div class="tab-pane fade show active" id="screening" role="tabpanel">
+                            @include('pages.dashboard.candidate.component.candidate_table', ['candidates' => $screening, 'tableId' => 'datatable_screening'])
+                        </div>
+
+                        <!-- Interview HC Tab -->
+                        <div class="tab-pane fade" id="interview-hc" role="tabpanel">
+                            @include('pages.dashboard.candidate.component.candidate_table', ['candidates' => $interviewHC, 'tableId' => 'datatable_interview_hc'])
+                        </div>
+
+                        <!-- Interview User Tab -->
+                        <div class="tab-pane fade" id="interview-user" role="tabpanel">
+                            @include('pages.dashboard.candidate.component.candidate_table', ['candidates' => $interviewUser, 'tableId' => 'datatable_interview_user'])
+                        </div>
+
+                        <!-- Offering Letter Tab -->
+                        <div class="tab-pane fade" id="offering-letter" role="tabpanel">
+                            @include('pages.dashboard.candidate.component.candidate_table', ['candidates' => $offeringLetter, 'tableId' => 'datatable_offering_letter'])
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @foreach ($screening->merge($interviewHC)->merge($interviewUser)->merge($offeringLetter) as $item)
         <div id="overlay-2" class="overlay-2" onclick="hideSidebar()"></div>
-
         <div id="sidebar-2" class="sidebar-2">
-            <div class="card border-left-primary border-bottom-primary shadow mb-4 p-3">
+            <div class="card border-right-primary border-bottom-primary shadow mb-4 p-3">
                 <div class="d-flex align-items-center">
                     <img id="sidebar-profile-image" src="" alt="avatar" class="rounded-circle img-fluid shadow"
                         style="width: 100px; height: 100px;">
                     <div>
                         <h2 id="sidebar-title" class="ml-4"></h2>
                         <div id="sidebar-contact-info" class="ml-4">
-                            <span id="sidebar-email" class="text-decoration-underline"></span>
-                            <span id="sidebar-mobile" class="ml-3 text-decoration-underline"></span>
+                            <i class="fa-regular fa-envelope mr-2"></i><span id="sidebar-email"
+                                class="text-decoration-underline mb-1"></span>
+                            <i class="fa-solid fa-phone mr-2 ml-2"></i></i><span id="sidebar-mobile"
+                                class="text-decoration-underline mb-1"></span>
                         </div>
                     </div>
                 </div>
@@ -118,35 +165,48 @@
 
                     </div>
                     <div class="tab-pane fade" id="nav-resume" role="tabpanel" aria-labelledby="nav-resume-tab">
-    <div class="card-body p-4">
-        @if (!empty($item->file_url))
-            @php
-                $fileExtension = pathinfo($item->file_url, PATHINFO_EXTENSION);
-            @endphp
-            
-            @if (in_array($fileExtension, ['pdf']))
-                <iframe src="{{ asset('storage/files/cv/' . $item->file_url) }}" width="100%" height="600px"></iframe>
-            @else
-                <a href="{{ asset('storage/files/cv/' . $item->file_url) }}" target="_blank" class="btn btn-primary">
-                    Download Resume
-                </a>
-            @endif
-        @else
-            <p class="text-muted">No resume available.</p>
-        @endif
-    </div>
-</div>
+                        <div class="card-body p-4">
+                            @if (!empty($item->file_url))
+                                            @php
+                                                $fileExtension = pathinfo($item->file_url, PATHINFO_EXTENSION);
+                                            @endphp
 
-                </div>
+                                            @if (in_array($fileExtension, ['pdf']))
+                                                <iframe src="{{ asset('storage/files/cv/' . $item->file_url) }}" width="100%"
+                                                    height="600px"></iframe>
+                                            @else
+                                                <a href="{{ asset('storage/files/cv/' . $item->file_url) }}" target="_blank"
+                                                    class="btn btn-primary">
+                                                    Download Resume
+                                                </a>
+                                            @endif
+                            @else
+                                <p class="text-muted">No resume available.</p>
+                            @endif
+                        </div>
+                    </div>
+
+                </div>                
             </div>
         </div>
     @endforeach
+
     @section('script')
         <script>
             $(document).ready(function () {
-                $('#datatable_1').DataTable();
+                $('#datatable_screening').DataTable();
+
+                $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+                    let targetTab = $(e.target).attr("href");
+                    let tableId = $(targetTab).find("table").attr("id");
+
+                    if (!$.fn.DataTable.isDataTable("#" + tableId)) {
+                        $("#" + tableId).DataTable();
+                    }
+                });
             });
         </script>
+
         <script>
             function showSidebar(name, profileImage, email, mobile) {
                 document.getElementById('sidebar-title').innerText = name;

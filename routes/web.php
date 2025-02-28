@@ -75,11 +75,12 @@ Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('job')->gr
     Route::get('/create', [Mjobs::class, 'createJob'])->name('job.create');
     Route::post('/save', [Mjobs::class, 'saveJob'])->name('job.save');
     Route::get('/edit/{id}', [Mjobs::class, 'editJob'])->name('job.edit');
+    Route::get('/update/{id}', [Mjobs::class, 'updateJob'])->name('job.update');
     Route::post('/update-status/{id}', [Mjobs::class, 'updateJobStatus'])->name('job.updateStatus');
     Route::post('/delete/{id}', [Mjobs::class, 'deleteJob'])->name('job.delete');
 });
 
 // candidate pic
 Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('candidate')->group(function () {
-    Route::get('/list', [Candidate::class, 'listCandidate'])->name('candidate.list');
+    Route::get('/list/{id}', [Candidate::class, 'listCandidate'])->name('candidate.list');
 });

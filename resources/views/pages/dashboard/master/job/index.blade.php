@@ -49,7 +49,7 @@
                                             </td>
                                             <td>{{ $jobs->job_type }}</td>
                                             <td>
-                                                <a href="{{ route('candidate.list') }}" style="text-decoration: underline"
+                                                <a href="{{ route('candidate.list', $jobs->mj_id) }}" style="text-decoration: underline"
                                                     class="text-primary">
                                                     {{ $jobs->candidate_count }}
                                                 </a>

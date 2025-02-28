@@ -75,7 +75,7 @@ class HomeController extends Controller
         $jobApply = TJobApply::create([
             'tja_job_id' => $job->mj_id,
             'tja_user_id' => $userId,
-            'tja_progress' => 0
+            'tja_progress' => 1
         ]);
 
         if ($jobApply) {
