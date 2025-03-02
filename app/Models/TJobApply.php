@@ -16,6 +16,8 @@ class TJobApply extends Model
         'tja_job_id',
         'tja_user_id',
         'tja_progress',
+        'tja_active',
+        'tja_userupde',
         'tja_deleted_at'
     ];
 
@@ -51,6 +53,7 @@ class TJobApply extends Model
             ->whereNull('t_job_apply.tja_deleted_at')
             ->where('mj_id', $id)
             ->where('tja_progress', $progress)
+            ->where('tja_active', 1)
             ->orderBy('t_job_apply.tja_id', 'asc')
             ->get()
             ->map(function ($item) {

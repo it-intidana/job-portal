@@ -16,7 +16,7 @@ class Mjobs extends Controller
     {
         $job = MJob::getAllJob();
         foreach ($job as $j) {
-            $j->candidate_count = TJobApply::where('tja_job_id', $j->mj_id)->count();
+            $j->candidate_count = TJobApply::where('tja_job_id', $j->mj_id)->where('tja_active', 1)->count();
         }
         return view('pages.dashboard.master.job.index', compact('job'));
     }

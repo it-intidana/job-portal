@@ -111,8 +111,10 @@
     @section('script')
         <script>
             $(document).ready(function () {
-                $('#datatable_1').DataTable();
-            });
+        $('#datatable_1').DataTable({
+        "ordering": false
+    });
+});
         </script>
         <script>
     function showLoading() {

@@ -90,7 +90,7 @@
     @foreach ($screening->merge($interviewHC)->merge($interviewUser)->merge($offeringLetter) as $item)
         <div id="overlay-2" class="overlay-2" onclick="hideSidebar()"></div>
         <div id="sidebar-2" class="sidebar-2">
-            <div class="card border-right-primary border-bottom-primary shadow mb-4 p-3">
+            <div class="card border-right-primary border-bottom-primary shadow p-3">
                 <div class="d-flex align-items-center">
                     <img id="sidebar-profile-image" src="" alt="avatar" class="rounded-circle img-fluid shadow"
                         style="width: 100px; height: 100px;">
@@ -186,12 +186,24 @@
                         </div>
                     </div>
 
-                </div>                
+                </div>
+            </div>
+            <div class="col-lg-12 text-end mb-4">
+                <button class="button btn btn-danger" data-job-id="{{ $item->tja_job_id }}"
+                    data-user-id="{{ $item->tja_user_id }}">
+                    <i class="fa-regular fa-thumbs-up" style="transform: rotate(180deg);"></i>&nbsp;Tidak Cocok
+                </button>
+                <button id="progressButton" class="button btn btn-primary m-3" data-job-id="{{ $item->tja_job_id }}"
+                    data-user-id="{{ $item->tja_user_id }}">
+                    <span id="progressText">Interview HC</span>&nbsp;
+                    <i class="fa-regular fa-thumbs-up" aria-hidden="true"></i>
+                </button>
             </div>
         </div>
     @endforeach
 
     @section('script')
+        <meta name="csrf-token" content="{{ csrf_token() }}">
         <script>
             $(document).ready(function () {
                 $('#datatable_screening').DataTable();
@@ -221,6 +233,104 @@
                 document.getElementById('overlay-2').style.display = 'none';
                 document.getElementById('sidebar-2').style.display = 'none';
             }
+        </script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const progressButtons = document.querySelectorAll(".btn-primary");
+                const rejectButtons = document.querySelectorAll(".btn-danger");
+
+                const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
+
+                function getCandidateData(button) {
+                    return {
+                        jobId: button?.getAttribute("data-job-id") || null,
+                        userId: button?.getAttribute("data-user-id") || null
+                    };
+                }
+
+                function handleProgressUpdate(event) {
+                    const button = event.currentTarget;
+                    const { jobId, userId } = getCandidateData(button);
+
+                    if (!jobId || !userId) {
+                        console.error("Job ID atau User ID tidak ditemukan!");
+                        return;
+                    }
+
+                    Swal.fire({
+                        title: "Konfirmasi",
+                        text: "Apakah Anda yakin ingin menaikkan tahap kandidat?",
+                        icon: "warning",
+                        showCancelButton: true,
+                        confirmButtonText: "Ya, lanjutkan",
+                        cancelButtonText: "Batal"
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            fetch(`/candidate/progress/${jobId}/${userId}`, {
+                                method: "POST",
+                                headers: {
+                                    "X-CSRF-TOKEN": csrfToken,
+                                    "Content-Type": "application/json"
+                                }
+                            })
+                                .then(() => {
+                                    Swal.fire("Sukses!", "Progress berhasil diperbarui!", "success").then(() => {
+                                        location.reload();
+                                    });
+                                })
+                                .catch(() => {
+                                    Swal.fire("Error!", "Terjadi kesalahan saat memperbarui progress.", "error");
+                                });
+                        }
+                    });
+                }
+
+                function handleRejectCandidate(event) {
+                    const button = event.currentTarget;
+                    const { jobId, userId } = getCandidateData(button);
+
+                    if (!jobId || !userId) {
+                        console.error("Job ID atau User ID tidak ditemukan!");
+                        return;
+                    }
+
+                    Swal.fire({
+                        title: "Tolak Kandidat?",
+                        text: "Kandidat akan dihapus dari daftar aktif!",
+                        icon: "warning",
+                        showCancelButton: true,
+                        confirmButtonText: "Ya, tolak",
+                        cancelButtonText: "Batal"
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            fetch(`/candidate/reject/${jobId}/${userId}`, {
+                                method: "POST",
+                                headers: {
+                                    "X-CSRF-TOKEN": csrfToken,
+                                    "Content-Type": "application/json"
+                                }
+                            })
+                                .then(() => {
+                                    Swal.fire("Ditolak!", "Kandidat berhasil ditolak!", "success").then(() => {
+                                        location.reload();
+                                    });
+                                })
+                                .catch(() => {
+                                    Swal.fire("Error!", "Terjadi kesalahan saat menolak kandidat.", "error");
+                                });
+                        }
+                    });
+                }
+
+                progressButtons.forEach(button => {
+                    button.addEventListener("click", handleProgressUpdate);
+                });
+
+                rejectButtons.forEach(button => {
+                    button.addEventListener("click", handleRejectCandidate);
+                });
+            });
         </script>
     @endsection
 @endsection

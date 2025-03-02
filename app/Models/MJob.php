@@ -44,7 +44,8 @@ class MJob extends Model
             ->leftJoin('p_common as p_job', 'p_job.pc_fieldcd', '=', 'm_job.mj_type_job')
             ->leftJoin('p_common as loc', 'loc.pc_fieldcd', '=', 'm_job.mj_location')
             ->whereNull('m_job.mj_deleted_at')
-            ->orderBy('m_job.mj_id', 'desc')
+            ->orderBy('m_job.mj_status', 'asc')
+            ->orderBy('mj_id', 'desc')
             ->get();
     }
 

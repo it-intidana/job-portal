@@ -83,4 +83,6 @@ Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('job')->gr
 // candidate pic
 Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('candidate')->group(function () {
     Route::get('/list/{id}', [Candidate::class, 'listCandidate'])->name('candidate.list');
+    Route::post('/progress/{jobId}/{userId}', [Candidate::class, 'updateProgressCandidate'])->name('candidate.updateProgress');
+    Route::post('/reject/{jobId}/{userId}', [Candidate::class, 'rejectCandidate'])->name('candidate.reject');
 });
