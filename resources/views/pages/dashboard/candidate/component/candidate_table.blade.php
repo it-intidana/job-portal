@@ -17,10 +17,11 @@
                 <tbody>
                     @forelse ($candidates as $item)
                         <tr>
-                            <td class="text-warning" style="text-decoration: underline"
-                                                onclick="showSidebar('{{ $item->mu_name }}', '{{ $item->profile_image_url }}', '{{ $item->mu_email }}', '{{ $item->mu_mobile }}')">
-                                                {{ $item->mu_name }}
-                                            </td></td>
+                            <td class="text-primary" style="text-decoration: underline"
+                                onclick="showSidebar('{{ $item->mu_name }}', '{{ $item->profile_image_url }}', '{{ $item->mu_email }}', '{{ $item->mu_mobile }}')">
+                                {{ $item->mu_name }}
+                            </td>
+                            </td>
                             <td>{{ $item->education }}</td>
                             <td>{{ $item->experience }}</td>
                             <td>{{ $item->join_notice }}</td>

@@ -36,9 +36,8 @@
         </a>
         <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
-                <h6 class="collapse-header">Custom Components:</h6>
+                <h6 class="collapse-header">Job:</h6>
                 <a class="collapse-item" href="{{route('job.list')}}">Job List</a>
-                <a class="collapse-item" href="cards.html">Cards</a>
             </div>
         </div>
     </li>
@@ -56,12 +55,7 @@
         <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Job:</h6>
-                <a class="collapse-item" href="login.html">Offering Letter</a>
-                <a class="collapse-item" href="register.html">Rejection</a>
-                <div class="collapse-divider"></div>
-                <h6 class="collapse-header">Other Pages:</h6>
-                <a class="collapse-item" href="404.html">404 Page</a>
-                <a class="collapse-item" href="blank.html">Blank Page</a>
+                <a class="collapse-item" href="{{route('report.list')}}">Job</a>
             </div>
         </div>
     </li>

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Candidate;
 use App\Http\Controllers\Dashboard;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Report;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Login;
 use App\Http\Controllers\User;
@@ -85,4 +86,11 @@ Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('candidate
     Route::get('/list/{id}', [Candidate::class, 'listCandidate'])->name('candidate.list');
     Route::post('/progress/{jobId}/{userId}', [Candidate::class, 'updateProgressCandidate'])->name('candidate.updateProgress');
     Route::post('/reject/{jobId}/{userId}', [Candidate::class, 'rejectCandidate'])->name('candidate.reject');
+});
+
+// report pic
+Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('report')->group(function () {
+    Route::get('/list', [Report::class, 'listJobReport'])->name('report.list'); 
+    Route::get('/candidate/{id}', [Report::class, 'listCandidateReport'])->name('report.candidate');
+    Route::get('/export-candidates/{type}', [Report::class, 'export'])->name('export.candidates');
 });

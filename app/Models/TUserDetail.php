@@ -21,7 +21,6 @@ class TUserDetail extends Model
         'tsd_education',
         'tsd_experience',
         'tsd_salary',
-        'tsd_summary',
         'tsd_alamat',
     ];
 }

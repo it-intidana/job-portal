@@ -46,7 +46,6 @@ class Candidate extends Controller
         return redirect()->route('candidate.list', $jobId);
     }
 
-    // Fungsi untuk menolak kandidat (set tja_active = 0)
     public function rejectCandidate(Request $request, $jobId, $userId)
     {
         $candidate = TJobApply::where('tja_job_id', $jobId)

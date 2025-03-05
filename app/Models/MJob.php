@@ -80,4 +80,20 @@ class MJob extends Model
             )
             ->first();
     }
+
+    public static function getAllJobReport()
+    {
+        return self::select(
+            'm_job.*',
+            'p_job.pc_descrip as job_type',
+            'loc.pc_descrip as location',
+        )
+            ->leftJoin('p_common as p_job', 'p_job.pc_fieldcd', '=', 'm_job.mj_type_job')
+            ->leftJoin('p_common as loc', 'loc.pc_fieldcd', '=', 'm_job.mj_location')
+            ->whereNull('m_job.mj_deleted_at')
+            ->orderBy('m_job.mj_status', 'asc')
+            ->orderBy('mj_id', 'desc')
+            ->whereNot('mj_status', 0)
+            ->get();
+    }
 }
