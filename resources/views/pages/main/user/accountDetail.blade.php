@@ -34,9 +34,24 @@
                                             <select name="gender" id="gender" class="form-control" required>
                                                 <option value="" selected disabled>Select Gender
                                                 </option>
-                                                <option value="L" {{ $userDetail && $userDetail->tsd_gender == 'L' ? 'selected' : '' }}>Laki - Laki</option>
-                                                <option value="P" {{ $userDetail && $userDetail->tsd_gender == 'P' ? 'selected' : '' }}>Perempuan</option>
+                                                <option value="L" {{ $userDetail && $userDetail->tsd_gender == 'L' ? 'selected' : '' }}>Male</option>
+                                                <option value="P" {{ $userDetail && $userDetail->tsd_gender == 'P' ? 'selected' : '' }}>Female</option>
                                             </select>
+                                        </div>
+                                        <div class="mb-4">
+                                            <label for="university" class="mb-2">University <small
+                                                    class="text-danger mt-2">*</small></label>
+                                            <input type="text" name="university" id="university" placeholder="Enter University"
+                                                class="form-control" autocomplete="off" required>
+                                                <span><small
+                                                class="text-danger mt-2">*  Notes: choose a university from the options</small></span>
+
+                                                <ul id="university-list" class="list-group position-absolute w-100"
+                                                style="max-height: 200px; overflow-y: auto; display: none; z-index: 1000;max-width: fit-content">
+                                            </ul>
+
+                                            <div id="loading-university" class="text-muted text-center mt-1" style="display: none;">
+                                                Loading...</div>
                                         </div>
                                         <div class="mb-4">
                                             <label for="education" class="mb-2">Last Education <small
@@ -77,52 +92,73 @@
                                                 @endforeach
                                             </select>
                                         </div>
-                                        <div class="mb-4">
-                                            <label for="salary" class="mb-2">Salary Expectation <small
+                                        <div class="mb-4 position-relative">
+                                            <label for="majors" class="mb-2">Majors <small
                                                     class="text-danger mt-2">*</small></label>
-                                            <div class="input-group">
-                                                <span class="input-group-text">Rp</span>
-                                                <input type="text" placeholder="Enter Salary" name="salary" id="salary"
-                                                    class="form-control"
-                                                    value="{{ isset($userDetail) ? number_format((float) $userDetail->tsd_salary, 0, ',', '.') : '' }}"
-                                                    required>
-                                            </div>
+                                            <input type="text" id="majors" name="majors" placeholder="Enter Majors"
+                                                class="form-control" autocomplete="off" required>
+                                                <span><small
+                                                class="text-danger mt-2">*  Notes: choose a major from the options</small></span>
+
+                                            <ul id="majors-list" class="list-group position-absolute w-100"
+                                                style="max-height: 200px; overflow-y: auto; display: none; z-index: 1000;">
+                                            </ul>
+
+                                            <div id="loading" class="text-muted text-center mt-1" style="display: none;">
+                                                Loading...</div>
+                                        </div>
+                                        <div class="mb-4">
+                                            <label for="gpa" class="mb-2">GPA (Grade Point Average) <small
+                                                    class="text-danger mt-2">*</small></label>
+                                            <input type="text" id="gpa" name="gpa" placeholder="Enter GPA"
+                                                class="form-control" required>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="mb-4">
-                                    <label for="alamat" class="mb-2">Alamat <small
-                                            class="text-danger mt-2">*</small></label>
-                                    <textarea name="alamat" id="alamat" placeholder="Enter Alamat" class="form-control"
-                                        style="resize: none; min-height: 100px;"
-                                        required>{{ $userDetail->tsd_alamat ?? '' }}</textarea>
-                                </div>
-                                <div class="mb-4">
-                                    <label for="cv" class="mb-2">Dokumen CV <small
-                                            class="text-danger mt-2">*</small></label>
-                                    <input type="file" id="fileInput" class="form-control" name="cv" accept=".pdf" required>
-
-                                    @if (!empty($userFile))
-                                        <div class="input-group mt-2">
-                                            <input type="text" class="form-control" value="{{ $userFile->tf_filename }}"
-                                                disabled>
-                                            <a class="btn btn-primary" target="_blank"
-                                                href="{{ url('download-cv/' . $userFile->tf_id) }}">
-                                                <i class="bi bi-download"></i>
-                                            </a>
-                                            <button type="button" class="btn btn-danger"
-                                                onclick="confirmDelete('{{ $userFile->tf_id }}')">
-                                                <i class="bi bi-trash3"></i>
-                                            </button>
+                                    <div class="mb-4">
+                                        <label for="salary" class="mb-2">Salary Expectation <small
+                                                class="text-danger mt-2">*</small></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">Rp</span>
+                                            <input type="text" placeholder="Enter Salary" name="salary" id="salary"
+                                                class="form-control"
+                                                value="{{ isset($userDetail) ? number_format((float) $userDetail->tsd_salary, 0, ',', '.') : '' }}"
+                                                required>
                                         </div>
-                                    @endif
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="alamat" class="mb-2">Alamat <small
+                                                class="text-danger mt-2">*</small></label>
+                                        <textarea name="alamat" id="alamat" placeholder="Enter Alamat" class="form-control"
+                                            style="resize: none; min-height: 100px;"
+                                            required>{{ $userDetail->tsd_alamat ?? '' }}</textarea>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label for="cv" class="mb-2">Dokumen CV <small
+                                                class="text-danger mt-2">*</small></label>
+                                        <input type="file" id="fileInput" class="form-control" name="cv" accept=".pdf"
+                                            >
+
+                                        @if (!empty($userFile))
+                                            <div class="input-group mt-2">
+                                                <input type="text" class="form-control" value="{{ $userFile->tf_filename }}"
+                                                    disabled>
+                                                <a class="btn btn-primary" target="_blank"
+                                                    href="{{ url('download-cv/' . $userFile->tf_id) }}">
+                                                    <i class="bi bi-download"></i>
+                                                </a>
+                                                <button type="button" class="btn btn-danger"
+                                                    onclick="confirmDelete('{{ $userFile->tf_id }}')">
+                                                    <i class="bi bi-trash3"></i>
+                                                </button>
+                                            </div>
+                                        @endif
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="card-footer p-4">
-                                <button type="submit" class="btn btn-primary">Update</button>
+                                <div class="card-footer p-4">
+                                    <button type="submit" class="btn btn-primary">Update</button>
+                                </div>
                             </div>
                         </div>
-                    </div>
                 </form>
             </div>
         </div>
@@ -135,6 +171,7 @@
     </form>
 
     <!-- script -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script>
         const salaryInput = document.getElementById('salary');
 
@@ -177,5 +214,133 @@
             .catch(error => {
                 console.error(error);
             });
+    </script>
+    <script>
+        document.getElementById('gpa').addEventListener('input', function (e) {
+            let input = e.target.value;
+
+            input = input.replace(/\./g, ',');
+
+            if (!/^\d*,?\d*$/.test(input)) {
+                e.target.value = input.slice(0, -1);
+                return;
+            }
+
+            let parts = input.split(',');
+            let integerPart = parts[0];
+            let decimalPart = parts[1] || '';
+
+            if (integerPart.length > 1 || parseInt(integerPart) > 4) {
+                e.target.value = '4,00';
+                return;
+            }
+
+            if (decimalPart.length > 2) {
+                e.target.value = `${integerPart},${decimalPart.slice(0, 2)}`;
+                return;
+            }
+
+            let gpaValue = parseFloat(input.replace(',', '.'));
+            if (gpaValue > 4.00) {
+                e.target.value = '4,00';
+                return;
+            }
+
+            e.target.value = input;
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            $("#university").on("keyup", function () {
+                let query = $(this).val();
+                let list = $("#university-list");
+                let loading = $("#loading-university");
+
+                if (query.length > 1) {
+                    loading.show();
+                    list.hide();
+
+                    $.ajax({
+                        url: "/search-university",
+                        type: "GET",
+                        data: { q: query },
+                        success: function (data) {
+                            list.empty();
+                            loading.hide();
+
+                            if (data.length > 0) {
+                                data.slice(0, 10).forEach(function (item) {
+                                    list.append(`<li class="list-group-item list-group-item-action" data-id="${item.univ_id}">${item.nama_universitas}</li>`);
+                                });
+                                list.show();
+                            } else {
+                                list.hide();
+                            }
+                        }
+                    });
+                } else {
+                    list.empty().hide();
+                    loading.hide();
+                }
+            });
+
+            $(document).on("click", "#university-list li", function () {
+                $("#university").val($(this).text());
+                $("#university-list").hide();
+            });
+
+            $(document).click(function (e) {
+                if (!$(e.target).closest("#university").length && !$(e.target).closest("#university-list").length) {
+                    $("#university-list").hide();
+                }
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            $("#majors").on("keyup", function () {
+                let query = $(this).val();
+                let list = $("#majors-list");
+                let loading = $("#loading");
+
+                if (query.length > 1) {
+                    loading.show();
+                    list.hide();
+
+                    $.ajax({
+                        url: "/search-majors",
+                        type: "GET",
+                        data: { q: query },
+                        success: function (data) {
+                            list.empty();
+                            loading.hide();
+
+                            if (data.length > 0) {
+                                data.slice(0, 10).forEach(function (item) {
+                                    list.append(`<li class="list-group-item list-group-item-action" data-id="${item.jurusan_id}">${item.nama_jurusan}</li>`);
+                                });
+                                list.show();
+                            } else {
+                                list.hide();
+                            }
+                        }
+                    });
+                } else {
+                    list.empty().hide();
+                    loading.hide();
+                }
+            });
+
+            $(document).on("click", "#majors-list li", function () {
+                $("#majors").val($(this).text());
+                $("#majors-list").hide();
+            });
+
+            $(document).click(function (e) {
+                if (!$(e.target).closest("#majors").length && !$(e.target).closest("#majors-list").length) {
+                    $("#majors-list").hide();
+                }
+            });
+        });
     </script>
 @endsection

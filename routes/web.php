@@ -4,6 +4,7 @@ use App\Http\Controllers\Candidate;
 use App\Http\Controllers\Dashboard;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Report;
+use App\Models\Majors;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Login;
 use App\Http\Controllers\User;
@@ -57,6 +58,8 @@ Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2,RL3'])->group(functio
     Route::get('/download-cv/{id}', [User::class, 'downloadCV']);
     Route::post('/deleteCV', [User::class, 'deleteCV'])->name('deleteCV');
 });
+Route::get('/search-university', [User::class, 'searchUniversity']);
+Route::get('/search-majors', [User::class, 'searchMajor']);
 
 // pic
 Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->get('/dashboard', [Dashboard::class, 'index'])->name('dashboard');

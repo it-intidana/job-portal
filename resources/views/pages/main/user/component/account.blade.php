@@ -25,9 +25,6 @@
                     <a href="{{route('jobApply')}}"><i class="bi bi-clipboard2-check m-2"></i>Jobs Applied</a>
                 </li>
                 <li class="list-group-item d-flex justify-content-between align-items-center p-3">
-                    <a href="{{route('jobSaved')}}"><i class="bi bi-bookmarks m-2"></i>Saved Jobs</a>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center p-3">
                     <form id="logout-form" action="{{ route('logout') }}" method="POST"
                         class="d-flex align-items-center">
                         @csrf

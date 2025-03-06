@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Majors;
 use App\Models\PCommon;
 use App\Models\MUser;
 use App\Models\TFiles;
 use App\Models\TImages;
 use App\Models\TLogEmail;
 use App\Models\TUserDetail;
+use App\Models\University;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -107,7 +109,7 @@ class User extends Controller
         try {
             Mail::send('pages.auth.forgotTemplate', $emailData, function ($message) use ($emailData) {
                 $message->to($emailData['email'], $emailData['name'])
-                    ->subject('Forgot Password - Web Career BPR Intidana');
+                    ->subject('Forgot Password - Job Portal BPR Intidana');
                 $message->from(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
             });
 
@@ -250,7 +252,7 @@ class User extends Controller
         try {
             Mail::send('pages.auth.verifyTemplate', $emailData, function ($message) use ($emailData) {
                 $message->to($emailData['email'], $emailData['name'])
-                    ->subject('Verifikasi Email - Web Career BPR Intidana');
+                    ->subject('Verifikasi Email - Job Portal BPR Intidana');
                 $message->from(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
             });
 
@@ -367,6 +369,9 @@ class User extends Controller
             'gender' => 'required',
             'education' => 'required',
             'joinNotice' => 'required',
+            'university' => 'required',
+            'majors' => 'required',
+            'gpa' => 'required',
             'experience' => 'required',
             'salary' => 'required',
             'alamat' => 'required',
@@ -374,12 +379,14 @@ class User extends Controller
         ], [
             'umur.required' => 'Age perlu diisi.',
             'gender.required' => 'Gender perlu diisi.',
+            'university.required' => 'Universitas perlu diisi.',
+            'majors.required' => 'Jurusan perlu diisi.',
+            'gpa.required' => 'IPK perlu diisi.',
             'education.required' => 'Pendidikan terakhir perlu diisi.',
             'joinNotice.required' => 'Waktu join perlu diisi.',
             'experience.required' => 'Pengalaman perlu diisi.',
             'salary.required' => 'Ekspektasi gaji perlu diisi.',
             'alamat.required' => 'Alamat perlu diisi.',
-
         ]);
 
         if ($validator->fails()) {
@@ -398,6 +405,9 @@ class User extends Controller
             $userDetail->update([
                 'tsd_umur' => $request->umur,
                 'tsd_gender' => $request->gender,
+                'tsd_university' => $request->university,
+                'tsd_majors' => $request->majors,
+                'tsd_gpa' => $request->gpa,
                 'tsd_education' => $request->education,
                 'tsd_join_notice' => $request->joinNotice,
                 'tsd_experience' => $request->experience,
@@ -410,6 +420,9 @@ class User extends Controller
                 'tsd_user_id' => $userId,
                 'tsd_umur' => $request->umur,
                 'tsd_gender' => $request->gender,
+                'tsd_university' => $request->university,
+                'tsd_majors' => $request->majors,
+                'tsd_gpa' => $request->gpa,
                 'tsd_education' => $request->education,
                 'tsd_join_notice' => $request->joinNotice,
                 'tsd_experience' => $request->experience,
@@ -496,13 +509,18 @@ class User extends Controller
         return view('pages.main.user.job_apply', compact('user', 'profileImage'));
     }
 
-    public function listJobSavedUser()
+    public function searchUniversity(Request $request)
     {
-        $userId = session('user_id');
-        $user = MUser::where('mu_id', $userId)->first();
-        $userImage = TImages::where('ti_user_id', $userId)->first();
-        $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
-        return view('pages.main.user.job_saved', compact('user', 'profileImage'));
+        $search = $request->query('q');
+        $university = University::where('nama_universitas', 'LIKE', "%{$search}%")->get();
+        return response()->json($university);
+    }
+
+    public function searchMajor(Request $request)
+    {
+        $search = $request->query('q');
+        $majors = Majors::where('nama_jurusan', 'LIKE', "%{$search}%")->get();
+        return response()->json($majors);
     }
 
     // user internal
