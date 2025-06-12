@@ -322,11 +322,17 @@ class User extends Controller
         $userDetail = TUserDetail::where('tsd_user_id', $userId)->first();
         $userFile = TFiles::where('tf_user_id', $userId)->first();
 
+        $universityName = University::where('univ_id', $userDetail->tsd_university)
+            ->value('nama_universitas');
+
+        $majorName = Majors::where('jurusan_id', $userDetail->tsd_major)
+            ->value('nama_jurusan');
+
         $user = MUser::where('mu_id', $userId)->first();
         $userImage = TImages::where('ti_user_id', $userId)->first();
         $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
 
-        return view('pages.main.user.accountDetail', compact('user', 'profileImage', 'educations', 'maritalStatuses', 'experiences', 'userDetail', 'userFile'));
+        return view('pages.main.user.accountDetail', compact('user', 'profileImage', 'educations', 'maritalStatuses', 'experiences', 'userDetail', 'userFile', 'universityName', 'majorName'));
     }
 
     public function imageUser(Request $request)
@@ -369,8 +375,8 @@ class User extends Controller
             'gender' => 'required',
             'education' => 'required',
             'joinNotice' => 'required',
-            'university' => 'required',
-            'majors' => 'required',
+            'university_id' => 'required',
+            'majors_id' => 'required',
             'gpa' => 'required',
             'experience' => 'required',
             'salary' => 'required',
@@ -379,8 +385,8 @@ class User extends Controller
         ], [
             'umur.required' => 'Age perlu diisi.',
             'gender.required' => 'Gender perlu diisi.',
-            'university.required' => 'Universitas perlu diisi.',
-            'majors.required' => 'Jurusan perlu diisi.',
+            'university_id.required' => 'Universitas perlu diisi.',
+            'majors_id.required' => 'Jurusan perlu diisi.',
             'gpa.required' => 'IPK perlu diisi.',
             'education.required' => 'Pendidikan terakhir perlu diisi.',
             'joinNotice.required' => 'Waktu join perlu diisi.',
@@ -405,8 +411,8 @@ class User extends Controller
             $userDetail->update([
                 'tsd_umur' => $request->umur,
                 'tsd_gender' => $request->gender,
-                'tsd_university' => $request->university,
-                'tsd_majors' => $request->majors,
+                'tsd_university' => $request->university_id,
+                'tsd_major' => $request->majors_id,
                 'tsd_gpa' => $request->gpa,
                 'tsd_education' => $request->education,
                 'tsd_join_notice' => $request->joinNotice,
@@ -420,8 +426,8 @@ class User extends Controller
                 'tsd_user_id' => $userId,
                 'tsd_umur' => $request->umur,
                 'tsd_gender' => $request->gender,
-                'tsd_university' => $request->university,
-                'tsd_majors' => $request->majors,
+                'tsd_university' => $request->university_id,
+                'tsd_major' => $request->majors_id,
                 'tsd_gpa' => $request->gpa,
                 'tsd_education' => $request->education,
                 'tsd_join_notice' => $request->joinNotice,

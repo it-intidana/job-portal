@@ -41,16 +41,20 @@
                                         <div class="mb-4">
                                             <label for="university" class="mb-2">University <small
                                                     class="text-danger mt-2">*</small></label>
-                                            <input type="text" name="university" id="university" placeholder="Enter University"
-                                                class="form-control" autocomplete="off" required>
-                                                <span><small
-                                                class="text-danger mt-2">*  Notes: choose a university from the options</small></span>
+                                            <input type="text" id="university" placeholder="Enter University"
+                                                class="form-control" autocomplete="off" value="{{ $universityName ?? '' }}"
+                                                required>
+                                            <input type="hidden" name="university_id" id="university_id"
+                                                value="{{ $userDetail->tsd_university ?? '' }}">
+                                            <span><small class="text-danger mt-2">* Notes: choose a university from the
+                                                    options</small></span>
 
-                                                <ul id="university-list" class="list-group position-absolute w-100"
+                                            <ul id="university-list" class="list-group position-absolute w-100"
                                                 style="max-height: 200px; overflow-y: auto; display: none; z-index: 1000;max-width: fit-content">
                                             </ul>
 
-                                            <div id="loading-university" class="text-muted text-center mt-1" style="display: none;">
+                                            <div id="loading-university" class="text-muted text-center mt-1"
+                                                style="display: none;">
                                                 Loading...</div>
                                         </div>
                                         <div class="mb-4">
@@ -95,10 +99,12 @@
                                         <div class="mb-4 position-relative">
                                             <label for="majors" class="mb-2">Majors <small
                                                     class="text-danger mt-2">*</small></label>
-                                            <input type="text" id="majors" name="majors" placeholder="Enter Majors"
-                                                class="form-control" autocomplete="off" required>
-                                                <span><small
-                                                class="text-danger mt-2">*  Notes: choose a major from the options</small></span>
+                                            <input type="text" id="majors" placeholder="Enter Majors" class="form-control"
+                                                autocomplete="off" value="{{ $majorName ?? '' }}" required>
+                                            <input type="hidden" name="majors_id" id="majors_id"
+                                                value="{{ $userDetail->tsd_major ?? '' }}">
+                                            <span><small class="text-danger mt-2">* Notes: choose a major from the
+                                                    options</small></span>
 
                                             <ul id="majors-list" class="list-group position-absolute w-100"
                                                 style="max-height: 200px; overflow-y: auto; display: none; z-index: 1000;">
@@ -111,7 +117,7 @@
                                             <label for="gpa" class="mb-2">GPA (Grade Point Average) <small
                                                     class="text-danger mt-2">*</small></label>
                                             <input type="text" id="gpa" name="gpa" placeholder="Enter GPA"
-                                                class="form-control" required>
+                                                class="form-control" value="{{ $userDetail->tsd_gpa ?? '' }}" required>
                                         </div>
                                     </div>
                                     <div class="mb-4">
@@ -126,17 +132,16 @@
                                         </div>
                                     </div>
                                     <div class="mb-4">
-                                        <label for="alamat" class="mb-2">Alamat <small
+                                        <label for="alamat" class="mb-2">Address <small
                                                 class="text-danger mt-2">*</small></label>
-                                        <textarea name="alamat" id="alamat" placeholder="Enter Alamat" class="form-control"
+                                        <textarea name="alamat" id="alamat" placeholder="Enter Address" class="form-control"
                                             style="resize: none; min-height: 100px;"
                                             required>{{ $userDetail->tsd_alamat ?? '' }}</textarea>
                                     </div>
                                     <div class="mb-4">
-                                        <label for="cv" class="mb-2">Dokumen CV <small
+                                        <label for="cv" class="mb-2">Document CV <small
                                                 class="text-danger mt-2">*</small></label>
-                                        <input type="file" id="fileInput" class="form-control" name="cv" accept=".pdf"
-                                            >
+                                        <input type="file" id="fileInput" class="form-control" name="cv" accept=".pdf">
 
                                         @if (!empty($userFile))
                                             <div class="input-group mt-2">
@@ -285,9 +290,14 @@
             });
 
             $(document).on("click", "#university-list li", function () {
-                $("#university").val($(this).text());
+                const selectedText = $(this).text();
+                const selectedId = $(this).data("id");
+
+                $("#university").val(selectedText);
+                $("#university_id").val(selectedId);
                 $("#university-list").hide();
             });
+
 
             $(document).click(function (e) {
                 if (!$(e.target).closest("#university").length && !$(e.target).closest("#university-list").length) {
@@ -332,9 +342,14 @@
             });
 
             $(document).on("click", "#majors-list li", function () {
-                $("#majors").val($(this).text());
+                const selectedText = $(this).text();
+                const selectedId = $(this).data("id");
+
+                $("#majors").val(selectedText);
+                $("#majors_id").val(selectedId);
                 $("#majors-list").hide();
             });
+
 
             $(document).click(function (e) {
                 if (!$(e.target).closest("#majors").length && !$(e.target).closest("#majors-list").length) {
