@@ -13,12 +13,13 @@ class Candidate extends Controller
     {
         $job = MJob::getJobById($id);
 
-        $screening = TJobApply::getAllCandidate($id, 1);
-        $interviewHC = TJobApply::getAllCandidate($id, 2);
-        $interviewUser = TJobApply::getAllCandidate($id, 3);
-        $offeringLetter = TJobApply::getAllCandidate($id, 4);
+        $screening = TJobApply::getAllCandidate($id, 1, 1);
+        $interviewHC = TJobApply::getAllCandidate($id, 2, 1);
+        $interviewUser = TJobApply::getAllCandidate($id, 3, 1);
+        $offeringLetter = TJobApply::getAllCandidate($id, 4, 1);
+        $rejectionCandidate = TJobApply::getAllCandidate($id, [1, 2, 3, 4], 0);
 
-        return view('pages.dashboard.candidate.index', compact('job', 'screening', 'interviewHC', 'interviewUser', 'offeringLetter'));
+        return view('pages.dashboard.candidate.index', compact('job', 'screening', 'interviewHC', 'interviewUser', 'offeringLetter', 'rejectionCandidate'));
     }
 
     public function updateProgressCandidate(Request $request, $jobId, $userId)

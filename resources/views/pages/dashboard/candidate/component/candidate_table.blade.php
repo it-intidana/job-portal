@@ -9,6 +9,8 @@
                     <tr>
                         <th>Nama</th>
                         <th>Pendidikan Terakhir</th>
+                        <th>Universitas</th>
+                        <th>Jurusan</th>
                         <th>Pengalaman</th>
                         <th>Waktu Pemberitahuan</th>
                         <th>Gaji Bulanan</th>
@@ -23,6 +25,8 @@
                             </td>
                             </td>
                             <td>{{ $item->education }}</td>
+                            <td>{{ $item->universitas }}</td>
+                            <td>{{ $item->jurusan }}</td>
                             <td>{{ $item->experience }}</td>
                             <td>{{ $item->join_notice }}</td>
                             <td>Rp {{ $item->formatted_salary }}</td>

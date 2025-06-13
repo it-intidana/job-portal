@@ -21,7 +21,7 @@ class TJobApply extends Model
         'tja_deleted_at'
     ];
 
-    public static function getAllCandidate($id, $progress)
+    public static function getAllCandidate($id, $progress, $active)
     {
         return self::select(
             't_job_apply.*',
@@ -37,7 +37,9 @@ class TJobApply extends Model
             't_files.tf_url as file_url',
             'p_job.pc_descrip as job_type',
             'loc.pc_descrip as location',
-            'cat.pc_descrip as category'
+            'cat.pc_descrip as category',
+            'universitas.nama_universitas as universitas',
+            'jurusan.nama_jurusan as jurusan'
         )
             ->leftJoin('m_job', 'm_job.mj_id', '=', 't_job_apply.tja_job_id')
             ->leftJoin('m_users', 'm_users.mu_id', '=', 't_job_apply.tja_user_id')
@@ -48,12 +50,14 @@ class TJobApply extends Model
             ->leftJoin('p_common as p_job', 'p_job.pc_fieldcd', '=', 'm_job.mj_type_job')
             ->leftJoin('p_common as loc', 'loc.pc_fieldcd', '=', 'm_job.mj_location')
             ->leftJoin('p_common as cat', 'cat.pc_fieldcd', '=', 'm_job.mj_category')
+            ->leftJoin('universitas', 'universitas.univ_id', '=', 't_user_details.tsd_university')
+            ->leftJoin('jurusan', 'jurusan.jurusan_id', '=', 't_user_details.tsd_major')
             ->leftJoin('t_images', 't_images.ti_user_id', '=', 'm_users.mu_id')
             ->leftJoin('t_files', 't_files.tf_user_id', '=', 'm_users.mu_id')
             ->whereNull('t_job_apply.tja_deleted_at')
             ->where('mj_id', $id)
             ->where('tja_progress', $progress)
-            ->where('tja_active', 1)
+            ->where('tja_active', $active)
             ->orderBy('t_job_apply.tja_id', 'asc')
             ->get()
             ->map(function ($item) {

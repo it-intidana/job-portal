@@ -1,11 +1,11 @@
 @extends('layout.dashboard.main_dashboard')
-@section('content')    
-        <div class="container-fluid">
+@section('content')
+    <div class="container-fluid">
         <div class="col-sm-12 mb-3">
             <a href="{{route('job.list')}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> &nbsp;Kembali</a>
         </div>
         <div class="row">
-            <!-- job -->
+            <!-- job information -->
             <div class="col-lg-12">
                 <div class="card shadow mb-3">
                     <div class="card-header py-3">
@@ -24,9 +24,9 @@
                                     Rp{{ number_format($job->mj_gaji_start, 0, ".", ".") }}
                                 @else
 
-                                    Rp{{ number_format($job->mj_gaji_start, 0, ".", ".") }} -
-                                    Rp{{ number_format($job->mj_gaji_end, 0, ".", ".") }}
-                                @endif
+                                        Rp{{ number_format($job->mj_gaji_start, 0, ".", ".") }} -
+                                        Rp{{ number_format($job->mj_gaji_end, 0, ".", ".") }}
+                                    @endif
 
                                 </h6>
                                 <h6><b>Published :</b> {{date('d/m/y', strtotime($job->mj_start_date))}} -
@@ -38,6 +38,7 @@
                 </div>
             </div>
 
+            <!-- candidate list -->
             <div class="col-lg-12">
                 <div class="card shadow mb-3 p-3">
                     <div class="card-header">
@@ -60,6 +61,10 @@
                                 <a class="nav-link" id="offering-letter-tab" data-bs-toggle="tab" href="#offering-letter"
                                     role="tab">Offering Letter</a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="rejection-candidate-tab" data-bs-toggle="tab"
+                                    href="#rejection-candidate" role="tab">Rejection Candidate</a>
+                            </li>
                         </ul>
                     </div>
 
@@ -67,30 +72,35 @@
                         <!-- Screening Tab -->
                         <div class="tab-pane fade show active" id="screening" role="tabpanel">
                             @include('pages.dashboard.candidate.component.candidate_table', ['candidates' => $screening, 'tableId' => 'datatable_screening'])
-                            </div>
+                        </div>
 
                         <!-- Interview HC Tab -->
                         <div class="tab-pane fade" id="interview-hc" role="tabpanel">
                             @include('pages.dashboard.candidate.component.candidate_table', ['candidates' => $interviewHC, 'tableId' => 'datatable_interview_hc'])
-                            </div>
+                        </div>
 
                         <!-- Interview User Tab -->
                         <div class="tab-pane fade" id="interview-user" role="tabpanel">
                             @include('pages.dashboard.candidate.component.candidate_table', ['candidates' => $interviewUser, 'tableId' => 'datatable_interview_user'])
-                            </div>
+                        </div>
 
                         <!-- Offering Letter Tab -->
                         <div class="tab-pane fade" id="offering-letter" role="tabpanel">
                             @include('pages.dashboard.candidate.component.candidate_table', ['candidates' => $offeringLetter, 'tableId' => 'datatable_offering_letter'])
-                            </div>
+                        </div>
+
+                        <!-- Rejection Candidate Tab -->
+                        <div class="tab-pane fade" id="rejection-candidate" role="tabpanel">
+                            @include('pages.dashboard.candidate.component.candidate_table', ['candidates' => $rejectionCandidate, 'tableId' => 'datatable_rejection_candidate'])
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    @foreach ($screening->merge($interviewHC)->merge($interviewUser)->merge($offeringLetter) as $item)
-                <div id="overlay-2" class="overlay-2" onclick="hideSidebar()"></div>
+    @foreach ($screening->merge($interviewHC)->merge($interviewUser)->merge($offeringLetter)->merge($rejectionCandidate) as $item)
+        <div id="overlay-2" class="overlay-2" onclick="hideSidebar()"></div>
         <div id="sidebar-2" class="sidebar-2">
             <div class="card border-right-primary border-bottom-primary shadow p-3">
                 <div class="d-flex align-items-center">
@@ -138,6 +148,11 @@
                                             value="{{ $item->tsd_gender == 'L' ? 'Laki - Laki' : 'Perempuan' }}" readonly>
                                     </div>
                                     <div class="mb-4">
+                                        <label for="university" class="mb-2">University</label>
+                                        <input type="text" id="university" class="form-control" value="{{ $item->universitas }}"
+                                            readonly>
+                                    </div>
+                                    <div class="mb-4">
                                         <label for="education" class="mb-2">Last Education</label>
                                         <input type="text" id="education" class="form-control" value="{{ $item->education }}"
                                             readonly>
@@ -155,13 +170,23 @@
                                             readonly>
                                     </div>
                                     <div class="mb-4">
-                                        <label for="salary" class="mb-2">Salary Expectation</label>
-                                        <div class="input-group">
-                                            <span class="input-group-text">Rp</span>
-                                            <input type="text" id="salary" class="form-control"
-                                                value="{{ $item->formatted_salary }}" readonly>
-                                        </div>
+                                        <label for="major" class="mb-2">Majors</label>
+                                        <input type="text" id="major" class="form-control" value="{{ $item->jurusan }}"
+                                            readonly>
                                     </div>
+                                    <div class="mb-4">
+                                        <label for="gpa" class="mb-2">GPA (Grade Point Average)</label>
+                                        <input type="text" id="gpa" class="form-control" value="{{ $item->tsd_gpa }}"
+                                            readonly>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="salary" class="mb-2">Salary Expectation</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">Rp</span>
+                                    <input type="text" id="salary" class="form-control" value="{{ $item->formatted_salary }}"
+                                        readonly>
                                 </div>
                             </div>
                             <div class="mb-4">
@@ -175,20 +200,20 @@
                     <div class="tab-pane fade" id="nav-resume" role="tabpanel" aria-labelledby="nav-resume-tab">
                         <div class="card-body p-4">
                             @if (!empty($item->file_url))
-                                            @php
-                                                $fileExtension = pathinfo($item->file_url, PATHINFO_EXTENSION);
-                                            @endphp
+                                @php
+                                    $fileExtension = pathinfo($item->file_url, PATHINFO_EXTENSION);
+                                @endphp
 
-                                            @if (in_array($fileExtension, ['pdf']))
-                                                <iframe src="{{ asset('storage/files/cv/' . $item->file_url) }}" width="100%"
-                                                    height="600px"></iframe>
-                                            @else
+                                @if (in_array($fileExtension, ['pdf']))
+                                    <iframe src="{{ asset('storage/files/cv/' . $item->file_url) }}" width="100%"
+                                        height="600px"></iframe>
+                                @else
 
-                                                <a href="{{ asset('storage/files/cv/' . $item->file_url) }}" target="_blank"
-                                                    class="btn btn-primary">
-                                                    Download Resume
-                                                </a>
-                                            @endif
+                                    <a href="{{ asset('storage/files/cv/' . $item->file_url) }}" target="_blank"
+                                        class="btn btn-primary">
+                                        Download Resume
+                                    </a>
+                                @endif
 
                             @else
 
@@ -200,6 +225,7 @@
 
                 </div>
             </div>
+            @if ($item->tja_active == 1)
             <div class="col-lg-12 text-end mb-4">
                 <button class="button btn btn-danger" data-job-id="{{ $item->tja_job_id }}"
                     data-user-id="{{ $item->tja_user_id }}">
@@ -211,188 +237,194 @@
                     <i class="fa-regular fa-thumbs-up" aria-hidden="true"></i>
                 </button>
             </div>
+            @endif
         </div>
     @endforeach
 
-        @section('script')
-                    <meta name="csrf-token" content="{{ csrf_token() }}">
-            <script>
-                $(document).ready(function () {
-                    function initializeDataTable(tableId) {
-                        const table = $(`#${tableId}`);
-                        if (table.length) {
-                            const headerCount = table.find('thead th').length;
-                            const bodyCount = table.find('tbody tr:first-child td').length;
+    @section('script')
+        <meta name="csrf-token" content="{{ csrf_token() }}">
+        <script>
+            $(document).ready(function () {
+                function initializeDataTable(tableId) {
+                    const table = $(`#${tableId}`);
+                    if (table.length) {
+                        const headerCount = table.find('thead th').length;
+                        const bodyCount = table.find('tbody tr:first-child td').length;
 
-                            if (headerCount === bodyCount && table.find('tbody tr').length > 0) {
-                                table.DataTable({
-                                    "paging": true,
-                                    "searching": true,
-                                    "ordering": true,
-                                    "info": true
+                        if (headerCount === bodyCount && table.find('tbody tr').length > 0) {
+                            table.DataTable({
+                                "paging": true,
+                                "searching": true,
+                                "ordering": true,
+                                "info": true
+                            });
+                        }
+                    }
+                }
+
+                initializeDataTable('datatable_screening');
+                initializeDataTable('datatable_interview_hc');
+                initializeDataTable('datatable_interview_user');
+                initializeDataTable('datatable_offering_letter');
+                initializeDataTable('datatable_rejection_candidate');
+            });
+        </script>
+
+        <script>
+            function showSidebar(name, profileImage, email, mobile) {
+                document.getElementById('sidebar-title').innerText = name;
+                document.getElementById('sidebar-profile-image').src = profileImage;
+                document.getElementById('sidebar-email').innerText = email;
+                document.getElementById('sidebar-mobile').innerText = mobile;
+                document.getElementById('overlay-2').style.display = 'block';
+                document.getElementById('sidebar-2').style.display = 'block';
+            }
+
+            function hideSidebar() {
+                document.getElementById('overlay-2').style.display = 'none';
+                document.getElementById('sidebar-2').style.display = 'none';
+            }
+        </script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const progressButton = document.getElementById("progressButton");
+                const progressText = document.getElementById("progressText");
+                const tabs = document.querySelectorAll("#candidateTab .nav-link");
+
+                function updateButtonText(activeTab) {
+                    switch (activeTab) {
+                        case "screening":
+                            progressText.textContent = "Interview HC";
+                            progressButton.disabled = false;
+                            break;
+                        case "interview-hc":
+                            progressText.textContent = "Interview User";
+                            progressButton.disabled = false;
+                            break;
+                        case "interview-user":
+                            progressText.textContent = "Offering Letter";
+                            progressButton.disabled = false;
+                            break;
+                        case "offering-letter":
+                            progressText.textContent = "Sudah Selesai";
+                            progressButton.disabled = true;
+                            break;
+                        case "rejection-candidate":
+                            progressText.textContent = "Rejection Candidate";
+                            progressButton.disabled = true;
+                            break;
+                    }
+                }
+
+                tabs.forEach((tab) => {
+                    tab.addEventListener("click", function () {
+                        const activeTab = this.getAttribute("href").replace("#", "");
+                        updateButtonText(activeTab);
+                    });
+                });
+
+                const activeTab = document.querySelector("#candidateTab .nav-link.active").getAttribute("href").replace("#", "");
+                updateButtonText(activeTab);
+            });
+        </script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const progressButtons = document.querySelectorAll(".btn-primary");
+                const rejectButtons = document.querySelectorAll(".btn-danger");
+
+                const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
+
+                function getCandidateData(button) {
+                    return {
+                        jobId: button?.getAttribute("data-job-id") || null,
+                        userId: button?.getAttribute("data-user-id") || null
+                    };
+                }
+
+                function handleProgressUpdate(event) {
+                    const button = event.currentTarget;
+                    const { jobId, userId } = getCandidateData(button);
+
+                    if (!jobId || !userId) {
+                        console.error("Job ID atau User ID tidak ditemukan!");
+                        return;
+                    }
+
+                    Swal.fire({
+                        title: "Konfirmasi",
+                        text: "Apakah anda yakin ingin melanjutkan ke tahap selanjutnya?",
+                        icon: "info",
+                        showCancelButton: true,
+                        confirmButtonText: "Ya, lanjutkan",
+                        cancelButtonText: "Batal"
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            fetch(`/candidate/progress/${jobId}/${userId}`, {
+                                method: "POST",
+                                headers: {
+                                    "X-CSRF-TOKEN": csrfToken,
+                                    "Content-Type": "application/json"
+                                }
+                            })
+                                .then(() => {
+                                    Swal.fire("Sukses!", "Progress berhasil diperbarui!", "success").then(() => {
+                                        location.reload();
+                                    });
+                                })
+                                .catch(() => {
+                                    Swal.fire("Error!", "Terjadi kesalahan saat memperbarui progress.", "error");
                                 });
-                            }
                         }
-                    }
-
-                    initializeDataTable('datatable_screening');
-                    initializeDataTable('datatable_interview_hc');
-                    initializeDataTable('datatable_interview_user');
-                    initializeDataTable('datatable_offering_letter');
-                });
-            </script>
-
-            <script>
-                function showSidebar(name, profileImage, email, mobile) {
-                    document.getElementById('sidebar-title').innerText = name;
-                    document.getElementById('sidebar-profile-image').src = profileImage;
-                    document.getElementById('sidebar-email').innerText = email;
-                    document.getElementById('sidebar-mobile').innerText = mobile;
-                    document.getElementById('overlay-2').style.display = 'block';
-                    document.getElementById('sidebar-2').style.display = 'block';
+                    });
                 }
 
-                function hideSidebar() {
-                    document.getElementById('overlay-2').style.display = 'none';
-                    document.getElementById('sidebar-2').style.display = 'none';
+                function handleRejectCandidate(event) {
+                    const button = event.currentTarget;
+                    const { jobId, userId } = getCandidateData(button);
+
+                    if (!jobId || !userId) {
+                        console.error("Job ID atau User ID tidak ditemukan!");
+                        return;
+                    }
+
+                    Swal.fire({
+                        title: "Tolak Kandidat?",
+                        text: "Kandidat akan dihapus dari daftar aktif!",
+                        icon: "warning",
+                        showCancelButton: true,
+                        confirmButtonText: "Ya, tolak",
+                        cancelButtonText: "Batal"
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            fetch(`/candidate/reject/${jobId}/${userId}`, {
+                                method: "POST",
+                                headers: {
+                                    "X-CSRF-TOKEN": csrfToken,
+                                    "Content-Type": "application/json"
+                                }
+                            })
+                                .then(() => {
+                                    Swal.fire("Ditolak!", "Kandidat berhasil ditolak!", "success").then(() => {
+                                        location.reload();
+                                    });
+                                })
+                                .catch(() => {
+                                    Swal.fire("Error!", "Terjadi kesalahan saat menolak kandidat.", "error");
+                                });
+                        }
+                    });
                 }
-            </script>
 
-            <script>
-                document.addEventListener("DOMContentLoaded", function () {
-                    const progressButton = document.getElementById("progressButton");
-                    const progressText = document.getElementById("progressText");
-                    const tabs = document.querySelectorAll("#candidateTab .nav-link");
-
-                    function updateButtonText(activeTab) {
-                        switch (activeTab) {
-                            case "screening":
-                                progressText.textContent = "Interview HC";
-                                progressButton.disabled = false;
-                                break;
-                            case "interview-hc":
-                                progressText.textContent = "Interview User";
-                                progressButton.disabled = false;
-                                break;
-                            case "interview-user":
-                                progressText.textContent = "Offering Letter";
-                                progressButton.disabled = false;
-                                break;
-                            case "offering-letter":
-                                progressText.textContent = "Sudah Selesai";
-                                progressButton.disabled = true;
-                                break;
-                        }
-                    }
-
-                    tabs.forEach((tab) => {
-                        tab.addEventListener("click", function () {
-                            const activeTab = this.getAttribute("href").replace("#", "");
-                            updateButtonText(activeTab);
-                        });
-                    });
-
-                    const activeTab = document.querySelector("#candidateTab .nav-link.active").getAttribute("href").replace("#", "");
-                    updateButtonText(activeTab);
+                progressButtons.forEach(button => {
+                    button.addEventListener("click", handleProgressUpdate);
                 });
-            </script>
 
-            <script>
-                document.addEventListener("DOMContentLoaded", function () {
-                    const progressButtons = document.querySelectorAll(".btn-primary");
-                    const rejectButtons = document.querySelectorAll(".btn-danger");
-
-                    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
-
-                    function getCandidateData(button) {
-                        return {
-                            jobId: button?.getAttribute("data-job-id") || null,
-                            userId: button?.getAttribute("data-user-id") || null
-                        };
-                    }
-
-                    function handleProgressUpdate(event) {
-                        const button = event.currentTarget;
-                        const { jobId, userId } = getCandidateData(button);
-
-                        if (!jobId || !userId) {
-                            console.error("Job ID atau User ID tidak ditemukan!");
-                            return;
-                        }
-
-                        Swal.fire({
-                            title: "Konfirmasi",
-                            text: "Apakah anda yakin ingin melanjutkan ke tahap selanjutnya?",
-                            icon: "info",
-                            showCancelButton: true,
-                            confirmButtonText: "Ya, lanjutkan",
-                            cancelButtonText: "Batal"
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                fetch(`/candidate/progress/${jobId}/${userId}`, {
-                                    method: "POST",
-                                    headers: {
-                                        "X-CSRF-TOKEN": csrfToken,
-                                        "Content-Type": "application/json"
-                                    }
-                                })
-                                    .then(() => {
-                                        Swal.fire("Sukses!", "Progress berhasil diperbarui!", "success").then(() => {
-                                            location.reload();
-                                        });
-                                    })
-                                    .catch(() => {
-                                        Swal.fire("Error!", "Terjadi kesalahan saat memperbarui progress.", "error");
-                                    });
-                            }
-                        });
-                    }
-
-                    function handleRejectCandidate(event) {
-                        const button = event.currentTarget;
-                        const { jobId, userId } = getCandidateData(button);
-
-                        if (!jobId || !userId) {
-                            console.error("Job ID atau User ID tidak ditemukan!");
-                            return;
-                        }
-
-                        Swal.fire({
-                            title: "Tolak Kandidat?",
-                            text: "Kandidat akan dihapus dari daftar aktif!",
-                            icon: "warning",
-                            showCancelButton: true,
-                            confirmButtonText: "Ya, tolak",
-                            cancelButtonText: "Batal"
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                fetch(`/candidate/reject/${jobId}/${userId}`, {
-                                    method: "POST",
-                                    headers: {
-                                        "X-CSRF-TOKEN": csrfToken,
-                                        "Content-Type": "application/json"
-                                    }
-                                })
-                                    .then(() => {
-                                        Swal.fire("Ditolak!", "Kandidat berhasil ditolak!", "success").then(() => {
-                                            location.reload();
-                                        });
-                                    })
-                                    .catch(() => {
-                                        Swal.fire("Error!", "Terjadi kesalahan saat menolak kandidat.", "error");
-                                    });
-                            }
-                        });
-                    }
-
-                    progressButtons.forEach(button => {
-                        button.addEventListener("click", handleProgressUpdate);
-                    });
-
-                    rejectButtons.forEach(button => {
-                        button.addEventListener("click", handleRejectCandidate);
-                    });
+                rejectButtons.forEach(button => {
+                    button.addEventListener("click", handleRejectCandidate);
                 });
-            </script>
-        @endsection
+            });
+        </script>
+    @endsection
 @endsection

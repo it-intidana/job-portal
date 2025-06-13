@@ -1,9 +1,9 @@
 @extends('layout.dashboard.main_dashboard')
 @section('content')
     <div class="container-fluid">
-    <div id="loading-overlay">
-    <div class="loading-spinner"></div>
-</div>
+        <div id="loading-overlay">
+            <div class="loading-spinner"></div>
+        </div>
         <div class="d-sm-flex align-items-center justify-content-between mb-4">
             <h1 class="h3 mb-0 text-gray-800">List Job</h1>
             <a href="{{ route('job.create') }}" type="button" class="btn btn-outline-info text-end">Buat Pekerjaan</a>
@@ -41,7 +41,8 @@
                                                 @endif
                                             </td>
                                             <td>
-                                                <a href="{{ route('job.edit', $jobs->mj_id) }}" style="text-decoration: underline">
+                                                <a href="{{ route('job.edit', $jobs->mj_id) }}"
+                                                    style="text-decoration: underline" >
                                                     {{ $jobs->mj_title }}
                                                 </a>
                                                 <br>
@@ -49,8 +50,8 @@
                                             </td>
                                             <td>{{ $jobs->job_type }}</td>
                                             <td>
-                                                <a href="{{ route('candidate.list', $jobs->mj_id) }}" style="text-decoration: underline"
-                                                    class="text-primary">
+                                                <a href="{{ route('candidate.list', $jobs->mj_id) }}"
+                                                    style="text-decoration: underline" class="text-primary">
                                                     {{ $jobs->candidate_count }}
                                                 </a>
                                             </td>
@@ -60,7 +61,7 @@
                                                         id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
                                                         <i class="fa-solid fa-ellipsis-vertical"></i>
                                                     </button>
-     <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                     @if ($jobs->mj_status == 0)
         <li>
             <a class="dropdown-item text-primary" href="#" data-id="{{ $jobs->mj_id }}" data-status="1" onclick="confirmUpdateStatus(this)">Active</a>
@@ -94,7 +95,7 @@
             <a class="dropdown-item text-danger" href="#" data-id="{{ $jobs->mj_id }}" onclick="confirmDeleteJob(this)">Hapus Pekerjaan</a>
         </li>
     @endif
-                                                    </ul>
+                                                    </ul>   
                                                 </div>
                                             </td>
                                         </tr>
@@ -111,123 +112,123 @@
     @section('script')
         <script>
             $(document).ready(function () {
-        $('#datatable_1').DataTable({
-        "ordering": false
-    });
-});
+                $('#datatable_1').DataTable({
+                    "ordering": false
+                });
+            });
         </script>
         <script>
-    function showLoading() {
-        $("#loading-overlay").css("display", "flex");
-    }
+            function showLoading() {
+                $("#loading-overlay").css("display", "flex");
+            }
 
-    function hideLoading() {
-        $("#loading-overlay").hide();
-    }
+            function hideLoading() {
+                $("#loading-overlay").hide();
+            }
 
-    function confirmUpdateStatus(element) {
-        const jobId = element.getAttribute('data-id');
-        const status = element.getAttribute('data-status');
+            function confirmUpdateStatus(element) {
+                const jobId = element.getAttribute('data-id');
+                const status = element.getAttribute('data-status');
 
-        Swal.fire({
-            title: 'Apakah Anda yakin?',
-            text: 'Anda akan mengubah status pekerjaan ini.',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Ya, ubah status!',
-            cancelButtonText: 'Batal'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                showLoading();
+                Swal.fire({
+                    title: 'Apakah Anda yakin?',
+                    text: 'Anda akan mengubah status pekerjaan ini.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Ya, ubah status!',
+                    cancelButtonText: 'Batal'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        showLoading();
 
-                fetch(`/job/update-status/${jobId}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                    },
-                    body: JSON.stringify({ status: status })
-                }).then(response => {
-                    hideLoading();
-                    if (response.ok) {
-                        Swal.fire({
-                            title: 'Berhasil!',
-                            text: 'Status pekerjaan berhasil diubah.',
-                            icon: 'success'
-                        }).then(() => {
-                            window.location.reload();
-                        });
-                    } else {
-                        Swal.fire({
-                            title: 'Gagal!',
-                            text: 'Terjadi kesalahan saat mengubah status.',
-                            icon: 'error'
+                        fetch(`/job/update-status/${jobId}`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                            },
+                            body: JSON.stringify({ status: status })
+                        }).then(response => {
+                            hideLoading();
+                            if (response.ok) {
+                                Swal.fire({
+                                    title: 'Berhasil!',
+                                    text: 'Status pekerjaan berhasil diubah.',
+                                    icon: 'success'
+                                }).then(() => {
+                                    window.location.reload();
+                                });
+                            } else {
+                                Swal.fire({
+                                    title: 'Gagal!',
+                                    text: 'Terjadi kesalahan saat mengubah status.',
+                                    icon: 'error'
+                                });
+                            }
+                        }).catch(error => {
+                            hideLoading();
+                            Swal.fire({
+                                title: 'Gagal!',
+                                text: 'Terjadi kesalahan jaringan!',
+                                icon: 'error'
+                            });
                         });
                     }
-                }).catch(error => {
-                    hideLoading();
-                    Swal.fire({
-                        title: 'Gagal!',
-                        text: 'Terjadi kesalahan jaringan!',
-                        icon: 'error'
-                    });
                 });
             }
-        });
-    }
 
-    function confirmDeleteJob(element) {
-        const jobId = element.getAttribute('data-id');
+            function confirmDeleteJob(element) {
+                const jobId = element.getAttribute('data-id');
 
-        Swal.fire({
-            title: 'Apakah Anda yakin?',
-            text: 'Anda akan menghapus pekerjaan ini.',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Ya, hapus!',
-            cancelButtonText: 'Batal'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                showLoading();
+                Swal.fire({
+                    title: 'Apakah Anda yakin?',
+                    text: 'Anda akan menghapus pekerjaan ini.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Ya, hapus!',
+                    cancelButtonText: 'Batal'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        showLoading();
 
-                fetch(`/job/delete/${jobId}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
-                    }
-                }).then(response => {
-                    hideLoading();
-                    if (response.ok) {
-                        Swal.fire({
-                            title: 'Berhasil!',
-                            text: 'Pekerjaan berhasil dihapus.',
-                            icon: 'success'
-                        }).then(() => {
-                            window.location.reload();
+                        fetch(`/job/delete/${jobId}`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                            }
+                        }).then(response => {
+                            hideLoading();
+                            if (response.ok) {
+                                Swal.fire({
+                                    title: 'Berhasil!',
+                                    text: 'Pekerjaan berhasil dihapus.',
+                                    icon: 'success'
+                                }).then(() => {
+                                    window.location.reload();
+                                });
+                            } else {
+                                Swal.fire({
+                                    title: 'Gagal!',
+                                    text: 'Terjadi kesalahan saat menghapus pekerjaan.',
+                                    icon: 'error'
+                                });
+                            }
+                        }).catch(error => {
+                            hideLoading();
+                            Swal.fire({
+                                title: 'Gagal!',
+                                text: 'Terjadi kesalahan jaringan!',
+                                icon: 'error'
+                            });
                         });
-                    } else {
-                        Swal.fire({
-                            title: 'Gagal!',
-                            text: 'Terjadi kesalahan saat menghapus pekerjaan.',
-                            icon: 'error'
-                        });
                     }
-                }).catch(error => {
-                    hideLoading();
-                    Swal.fire({
-                        title: 'Gagal!',
-                        text: 'Terjadi kesalahan jaringan!',
-                        icon: 'error'
-                    });
                 });
             }
-        });
-    }
-</script>
+        </script>
     @endsection
 @endsection

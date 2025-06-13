@@ -1,6 +1,6 @@
 @extends('layout.dashboard.main_dashboard')
 @section('content')
-<div class="container mt-5 mb-5">
+<div class="container mt-3 mb-5">
 <div class="col-sm-12 mb-3">
     <a href="{{route('job.list')}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> &nbsp;Kembali</a>
     </div>
@@ -43,15 +43,12 @@
                     </div>
                     <div class="mb-3">
                         <label class="font-weight-bold">Status Karyawan</label>
-                        @foreach($jobType as $jobTipe)
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="jobType"
-                                    id="jobType{{ $jobTipe->pc_fieldcd }}" value="{{ $jobTipe->pc_fieldcd }}">
-                                <label class="form-check-label" for="jobType{{ $jobTipe->pc_fieldcd }}">
-                                    {{ $jobTipe->pc_descrip }}
-                                </label>
-                            </div>
-                        @endforeach
+                        <select name="jobType" class="form-control" id="jobType">
+                            <option value="">Select Status</option>
+                            @foreach($jobType as $jobTipe)
+                                <option value="{{ $jobTipe->pc_fieldcd }}">{{ $jobTipe->pc_descrip }}</option>
+                            @endforeach
+                        </select>
                     </div>
                     <div class="mb-3">
                         <label class="font-weight-bold" for="gaji">Kisaran Gaji</label>
