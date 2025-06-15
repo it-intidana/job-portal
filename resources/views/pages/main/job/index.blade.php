@@ -17,8 +17,10 @@
         </div>
 
         <div class="row pt-5">
-            @include('pages.main.job.component.filter')
-            <div class="col-md-8 col-lg-9">
+            <div class="col-md-4">
+                @include('pages.main.job.component.filter')
+            </div>
+            <div class="col-md-8">
                 <div class="job_listing_area">
                     <div class="job_lists">
                         <div class="row">

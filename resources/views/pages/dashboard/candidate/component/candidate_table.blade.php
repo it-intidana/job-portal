@@ -19,9 +19,11 @@
                 <tbody>
                     @forelse ($candidates as $item)
                         <tr>
-                            <td class="text-primary" style="text-decoration: underline"
-                                onclick="showSidebar('{{ $item->mu_name }}', '{{ $item->profile_image_url }}', '{{ $item->mu_email }}', '{{ $item->mu_mobile }}')">
-                                {{ $item->mu_name }}
+                            <td class="text-primary" style="text-decoration: underline">
+                                <a href="{{ route('candidate.detail', $item->tja_id) }}" class="show-candidate-detail text-warning" style="text-decoration: underline"
+                                    data-id="{{ $item->tja_id }}">
+                                    {{ $item->mu_name }}
+                                </a>
                             </td>
                             </td>
                             <td>{{ $item->education }}</td>

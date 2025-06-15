@@ -28,6 +28,8 @@ Route::fallback(function () {
 // guest
 Route::get('/', [HomeController::class, 'index'])->name('index');
 Route::get('/job', [HomeController::class, 'list'])->name('job');
+Route::post('/jobs/filter', [HomeController::class, 'filterJobs'])->name('jobs.filter');
+Route::get('/jobs/category/{category}', [HomeController::class, 'jobsByCategory'])->name('jobs.by_category');
 Route::get('/detail/{id}', [HomeController::class, 'detail'])->name('job.detail');
 Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2,RL3'])->group(function () {
     Route::post('/job-apply/{id}', [HomeController::class, 'jobApply'])->name('job.apply');
@@ -89,6 +91,7 @@ Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('candidate
     Route::get('/list/{id}', [Candidate::class, 'listCandidate'])->name('candidate.list');
     Route::post('/progress/{jobId}/{userId}', [Candidate::class, 'updateProgressCandidate'])->name('candidate.updateProgress');
     Route::post('/reject/{jobId}/{userId}', [Candidate::class, 'rejectCandidate'])->name('candidate.reject');
+    Route::get('/detail/{id}', [Candidate::class, 'getCandidateDetail'])->name('candidate.detail');
 });
 
 // report pic

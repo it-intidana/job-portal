@@ -7,6 +7,7 @@ use App\Models\PCommon;
 use App\Models\MUser;
 use App\Models\TFiles;
 use App\Models\TImages;
+use App\Models\TJobApply;
 use App\Models\TLogEmail;
 use App\Models\TUserDetail;
 use App\Models\University;
@@ -512,7 +513,8 @@ class User extends Controller
         $user = MUser::where('mu_id', $userId)->first();
         $userImage = TImages::where('ti_user_id', $userId)->first();
         $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
-        return view('pages.main.user.job_apply', compact('user', 'profileImage'));
+        $jobList = TJobApply::getAllJobApplyUser($userId);
+        return view('pages.main.user.job_apply', compact('user', 'profileImage', 'jobList'));
     }
 
     public function searchUniversity(Request $request)

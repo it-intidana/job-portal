@@ -17,9 +17,6 @@
                 <li class="list-group-item d-flex justify-content-between p-3">
                     <a href="{{ route('profile') }}"><i class="fa-regular fa-user m-2"></i>Profile</a>
                 </li>
-                <li class="list-group-item d-flex justify-content-between p-3">
-                    <a href="{{route('accountDetail')}}"><i class="fa-regular fa-address-card m-2"></i>Account Detail</a>
-                </li>
             </ul>
         </div>
     </div>

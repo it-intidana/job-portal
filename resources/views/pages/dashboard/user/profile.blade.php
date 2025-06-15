@@ -20,11 +20,6 @@
                                 <input type="text" name="email" placeholder="Enter Email" class="form-control"
                                     value="{{  $user->mu_email ?? '' }}" required>
                             </div>
-                            <div class="mb-4">
-                                <label for="" class="mb-2">Mobile <small class="text-danger mt-2">*</small></label>
-                                <input type="number" name="mobile" placeholder="Mobile" class="form-control"
-                                value="{{ $user->mu_mobile ?? '' }}">
-                            </div>
                         </div>
                         <div class="card-footer  p-4">
                             <button type="submit" class="btn btn-primary">Update</button>
