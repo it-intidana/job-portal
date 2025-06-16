@@ -192,7 +192,7 @@
                     <div class="col-sm-12 text-end mt-2">
                         <button type="button" class="btn btn-secondary prev-step mr-1">Kembali</button>
                         <button type="submit" name="action" value="A" class="btn btn-warning mr-1">Draft</button>
-                        <button type="submit" name="action" value="B" class="btn btn-success">Simpan</button>
+                        <button type="submit" name="action" value="B" class="btn btn-primary">Simpan</button>
                     </div>
                 </div>
             </div>

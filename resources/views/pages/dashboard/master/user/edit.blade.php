@@ -7,26 +7,26 @@
                 <h6 class="m-0 font-weight-bold text-primary">Edit User</h6>
             </div>
             <div class="card-body">
-                <form action="{{ route('user.save') }}" method="POST">
+                <form action="{{ route('user.update', $user->mu_id) }}" method="POST">
                     @csrf
                     <div class="row">
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="" class="mb-2">Name</label>
-                                <input type="text" name="name" id="name" class="form-control" placeholder="Enter Name"
-                                    required>
+                                <input type="text" name="name" id="name" class="form-control" placeholder="Enter Name" value="{{ $user->mu_name ?? '' }}"
+                                    rqeuired>
                             </div>
                             <div class="mb-3">
                                 <label for="" class="mb-2">Email</label>
                                 <input type="text" name="email" id="email" class="form-control"
-                                    placeholder="Enter Email" required>
+                                    placeholder="Enter Email" value="{{ $user->mu_email ?? '' }}" required>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="mb-3">
                                 <label for="password" class="mb-2">Password</label>
                                 <input type="password" name="password" id="password" class="form-control"
-                                    placeholder="Enter Password" required>
+                                    placeholder="Enter Password">
                                 <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"
                                     id="togglePassword1"
                                     style="position: absolute; top: 19%; right: 30px; cursor: pointer; transform: translateY(-50%); width: 25px;">
@@ -34,7 +34,7 @@
                             <div class="mb-3">
                                 <label for="password_confirm" class="mb-2">Confirm Password</label>
                                 <input type="password" name="password_confirm" id="password_confirm"
-                                    class="form-control" placeholder="Enter Password" required>
+                                    class="form-control" placeholder="Enter Confirm Password">
                                 <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"
                                     id="togglePassword2"
                                     style="position: absolute; top: 51%; right: 30px; cursor: pointer; transform: translateY(-50%); width: 25px;">

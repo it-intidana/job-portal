@@ -42,7 +42,7 @@
                                             </td>
                                             <td>
                                                 <a href="{{ route('job.edit', $jobs->mj_id) }}"
-                                                    style="text-decoration: underline" >
+                                                    style="text-decoration: underline">
                                                     {{ $jobs->mj_title }}
                                                 </a>
                                                 <br>
@@ -61,7 +61,11 @@
                                                         id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
                                                         <i class="fa-solid fa-ellipsis-vertical"></i>
                                                     </button>
-                                                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+<ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+    <li>
+            <a class="dropdown-item" href="{{ route('job.duplicate', $jobs->mj_id) }}">Duplicate Job</a>
+        </li>
+        <div class="dropdown-divider"></div>
                                                     @if ($jobs->mj_status == 0)
         <li>
             <a class="dropdown-item text-primary" href="#" data-id="{{ $jobs->mj_id }}" data-status="1" onclick="confirmUpdateStatus(this)">Active</a>
@@ -95,7 +99,7 @@
             <a class="dropdown-item text-danger" href="#" data-id="{{ $jobs->mj_id }}" onclick="confirmDeleteJob(this)">Hapus Pekerjaan</a>
         </li>
     @endif
-                                                    </ul>   
+                                                    </ul>
                                                 </div>
                                             </td>
                                         </tr>

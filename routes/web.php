@@ -72,7 +72,10 @@ Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('user')->g
     Route::get('/list', [Musers::class, 'listUser'])->name('user.list');
     Route::get('/create', [Musers::class, 'createUser'])->name('user.create');
     Route::post('/save', [Musers::class, 'saveUser'])->name('user.save');
+    Route::get('/edit/{id}', [Musers::class, 'editUser'])->name('user.edit');
+    Route::post('/update/{id}', [Musers::class, 'updateUser'])->name('user.update');
     Route::post('/reset-password/{id}', [Musers::class, 'resetPassword'])->name('user.resetPassword');
+    Route::post('/delete/{id}', [Musers::class, 'deleteUser'])->name('user.delete');
 });
 
 // job pic
@@ -82,6 +85,8 @@ Route::middleware(['checkLoggedIn', 'checkUserRole:RL1,RL2'])->prefix('job')->gr
     Route::post('/save', [Mjobs::class, 'saveJob'])->name('job.save');
     Route::get('/edit/{id}', [Mjobs::class, 'editJob'])->name('job.edit');
     Route::get('/update/{id}', [Mjobs::class, 'updateJob'])->name('job.update');
+    Route::get('/duplicate/{id}', [Mjobs::class, 'duplicateJob'])->name('job.duplicate');
+    Route::post('/saveDuplicate/{id}', [Mjobs::class, 'saveDuplicateJob'])->name('job.saveDuplicate');
     Route::post('/update-status/{id}', [Mjobs::class, 'updateJobStatus'])->name('job.updateStatus');
     Route::post('/delete/{id}', [Mjobs::class, 'deleteJob'])->name('job.delete');
 });
