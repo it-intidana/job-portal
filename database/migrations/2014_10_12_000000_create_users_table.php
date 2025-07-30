@@ -4,32 +4,33 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration
+class CreateUsersTable extends Migration
 {
     /**
      * Run the migrations.
+     *
+     * @return void
      */
-    public function up(): void
+    public function up()
     {
-        Schema::create('m_users', function (Blueprint $table) {
-            $table->id('mu_id');
-            $table->string('mu_name');
-            $table->string('mu_email')->unique();
-            $table->string('mu_mobile')->nullable();
-            $table->string('mu_password');
-            $table->string('mu_role');
-            $table->integer('mu_verify')->default(0);
-            $table->timestamp('mu_last_login')->nullable();
+        Schema::create('users', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->timestamp('email_verified_at')->nullable();
+            $table->string('password');
             $table->rememberToken();
             $table->timestamps();
-        });        
+        });
     }
 
     /**
      * Reverse the migrations.
+     *
+     * @return void
      */
-    public function down(): void
+    public function down()
     {
-        Schema::dropIfExists('m_users');
+        Schema::dropIfExists('users');
     }
-};
+}

@@ -99,7 +99,7 @@ class Login extends Controller
                 try {
                     Mail::send('pages.auth.verifyTemplate', $emailData, function ($message) use ($emailData) {
                         $message->to($emailData['email'], $emailData['name'])
-                            ->subject('Verifikasi Email - Job Portal BPR Intidana');
+                            ->subject('Verifikasi Email - Web Career BPR Intidana');
                         $message->from(env('MAIL_FROM_ADDRESS'), env('MAIL_FROM_NAME'));
                     });
 

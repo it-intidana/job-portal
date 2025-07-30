@@ -1,7 +1,7 @@
 <div class="col-lg-3">
     <div class="card border-bottom-primary border-left-primary shadow mb-4 p-3">
         <div class="s-body text-center mt-3">
-            <img src="{{ $profileImage }}" alt="avatar" class="rounded-circle img-fluid"
+            <img src="{{ $profileImage }}" alt="avatar" class="rounded-circle img-fluid shadow"
                 style="width: 150px; height: 150px;">
             <h5 class="mt-3 pb-0">{{ $user->mu_name ?? '' }}</h5>
             <br>
@@ -23,9 +23,6 @@
                 </li>
                 <li class="list-group-item d-flex justify-content-between align-items-center p-3">
                     <a href="{{route('jobApply')}}"><i class="bi bi-clipboard2-check m-2"></i>Jobs Applied</a>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center p-3">
-                    <a href="{{route('jobSaved')}}"><i class="bi bi-bookmarks m-2"></i>Saved Jobs</a>
                 </li>
                 <li class="list-group-item d-flex justify-content-between align-items-center p-3">
                     <form id="logout-form" action="{{ route('logout') }}" method="POST"

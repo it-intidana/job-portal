@@ -38,11 +38,14 @@ class MJob extends Model
     {
         return self::select(
             'm_job.*',
-            'pc_descrip'
+            'p_job.pc_descrip as job_type',
+            'loc.pc_descrip as location',
         )
-            ->leftJoin('p_common', 'p_common.pc_fieldcd', '=', 'm_job.mj_type_job')
+            ->leftJoin('p_common as p_job', 'p_job.pc_fieldcd', '=', 'm_job.mj_type_job')
+            ->leftJoin('p_common as loc', 'loc.pc_fieldcd', '=', 'm_job.mj_location')
             ->whereNull('m_job.mj_deleted_at')
-            ->orderBy('m_job.mj_id', 'desc')
+            ->orderBy('m_job.mj_status', 'asc')
+            ->orderBy('mj_id', 'desc')
             ->get();
     }
 
@@ -76,5 +79,21 @@ class MJob extends Model
                 'cat.pc_descrip as category'
             )
             ->first();
+    }
+
+    public static function getAllJobReport()
+    {
+        return self::select(
+            'm_job.*',
+            'p_job.pc_descrip as job_type',
+            'loc.pc_descrip as location',
+        )
+            ->leftJoin('p_common as p_job', 'p_job.pc_fieldcd', '=', 'm_job.mj_type_job')
+            ->leftJoin('p_common as loc', 'loc.pc_fieldcd', '=', 'm_job.mj_location')
+            ->whereNull('m_job.mj_deleted_at')
+            ->orderBy('m_job.mj_status', 'asc')
+            ->orderBy('mj_id', 'desc')
+            ->whereNot('mj_status', 0)
+            ->get();
     }
 }

@@ -18,10 +18,12 @@ class TUserDetail extends Model
         'tsd_join_notice',
         'tsd_umur',
         'tsd_gender',
+        'tsd_university',
+        'tsd_major',
+        'tsd_gpa',
         'tsd_education',
         'tsd_experience',
         'tsd_salary',
-        'tsd_summary',
         'tsd_alamat',
     ];
 }
