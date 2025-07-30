@@ -22,6 +22,7 @@ class MUser extends Authenticatable
         'mu_role',
         'mu_verify',
         'mu_last_login',
+        'mu_deleted_at',
     ];
 
     protected $hidden = [
@@ -32,4 +33,11 @@ class MUser extends Authenticatable
     protected $casts = [
         'mu_last_login' => 'datetime',
     ];
+
+    public static function getAllUserPIC()
+    {
+        return MUser::where('mu_role', 'RL2')
+        ->where('mu_deleted_at', null)
+        ->get();
+    }
 }

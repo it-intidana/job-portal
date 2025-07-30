@@ -18,4 +18,24 @@ class PCommon extends Model
         'pc_fieldnm',
         'pc_descrip',
     ];
+
+    public static function jobLocation()
+    {
+        return PCommon::where('pc_fieldnm', 'JOBLOCATION')->get();
+    }
+
+    public static function jobType()
+    {
+        return PCommon::where('pc_fieldnm', 'JOBTYPE')->get();
+    }
+
+    public static function jobExperience()
+    {
+        return PCommon::where('pc_fieldnm', 'EXPERIENCE')->get();
+    }
+
+    public static function jobCategory()
+    {
+        return PCommon::where('pc_fieldnm', 'CATEGORYJOB')->get();
+    }
 }

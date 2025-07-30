@@ -15,13 +15,15 @@ class TUserDetail extends Model
 
     protected $fillable = [
         'tsd_user_id',
-        'tsd_married',
+        'tsd_join_notice',
         'tsd_umur',
         'tsd_gender',
+        'tsd_university',
+        'tsd_major',
+        'tsd_gpa',
         'tsd_education',
         'tsd_experience',
         'tsd_salary',
-        'tsd_summary',
         'tsd_alamat',
     ];
 }

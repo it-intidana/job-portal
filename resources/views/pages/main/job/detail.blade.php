@@ -1,102 +1,149 @@
 @extends('layout.main.main')
 @section('content')
-<section class="section-4 bg-2">    
-    <div class="container pt-5">
-        <div class="row">
-            <div class="col">
-                <nav aria-label="breadcrumb" class=" rounded-3 p-3">
-                    <ol class="breadcrumb mb-0">
-                        <li class="breadcrumb-item"><a href="{{url('/job')}}"><i class="fa fa-arrow-left" aria-hidden="true"></i> &nbsp;Back to Jobs</a></li>
-                    </ol>
-                </nav>
+    <section class="section-4 bg-2">
+        <div class="container pt-5">
+            <div class="row">
+                <div class="col">
+                    <nav aria-label="breadcrumb" class=" rounded-3 p-3">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="{{url('/job')}}"><i class="fa fa-arrow-left"
+                                        aria-hidden="true"></i> &nbsp;Back to Jobs</a></li>
+                        </ol>
+                    </nav>
+                </div>
             </div>
-        </div> 
-    </div>
-    <div class="container job_details_area">
-        <div class="row pb-5">
-            <div class="col-md-8">
-                <div class="card shadow border-bottom-primary">
-                    <div class="job_details_header">
-                        <div class="single_jobs white-bg d-flex justify-content-between">
-                            <div class="jobs_left d-flex align-items-center">
-                                
-                                <div class="jobs_conetent">
-                                    <a href="#">
-                                        <h4>Software Engineer</h4>
-                                    </a>
-                                    <div class="links_locat d-flex align-items-center">
-                                        <div class="location">
-                                            <p> <i class="fa fa-map-marker"></i> Noida, India</p>
-                                        </div>
-                                        <div class="location">
-                                            <p> <i class="fa fa-clock-o"></i> Part-time</p>
+        </div>
+        <div class="container job_details_area">
+            <div class="row pb-5">
+                <div class="col-md-8">
+                    <div class="card shadow border-bottom-primary">
+                        <div class="job_details_header">
+                            <div class="single_jobs white-bg d-flex justify-content-between">
+                                <div class="jobs_left d-flex align-items-center">
+
+                                    <div class="jobs_conetent">
+                                        <a href="#">
+                                            <h4>{{$job->mj_title}}</h4>
+                                        </a>
+                                        <div class="links_locat d-flex align-items-center">
+                                            <div class="location">
+                                                <p> <i class="fa fa-map-marker"></i> {{$job->location}}</p>
+                                            </div>
+                                            <div class="location">
+                                                <p> <i class="fa fa-clock-o"></i> {{$job->job_type}}</p>
+                                            </div>
+                                            <div class="location">
+                                                <p> <i class="fa fa-th-large"></i> {{$job->category}}</p>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="jobs_right">
-                                <div class="apply_now">
-                                    <a class="heart_mark" href="#"> <i class="fa fa-heart-o" aria-hidden="true"></i></a>
-                                </div>
+                        </div>
+                        <div class="descript_wrap white-bg">
+                            <div class="single_wrap">
+                                <h4>Job description</h4>
+                                <p>{!! $job->mj_description !!}</p>
+                            </div>
+                            <div class="single_wrap">
+                                <h4>Responsibility</h4>
+                                <p>{!! $job->mj_responsibility !!}</p>
+                            </div>
+                            <div class="single_wrap">
+                                <h4>Qualifications</h4>
+                                <p>{!! $job->mj_kualifikasi !!}</p>
+                            </div>
+                            <div class="single_wrap">
+                                <h4>Benefits</h4>
+                                <p>{!! $job->mj_benefits !!}</p>
+                            </div>
+                            <div class="border-bottom"></div>
+                            <div class="pt-3 text-end">
+                                @if($hasApplied)
+                                    <button class="btn btn-secondary" disabled>Applied</button>
+                                @else
+                                    <button class="btn btn-primary" id="applyButton">Apply</button>
+                                @endif
                             </div>
                         </div>
                     </div>
-                    <div class="descript_wrap white-bg">
-                        <div class="single_wrap">
-                            <h4>Job description</h4>
-                            <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing.</p>
-                            <p>Variations of passages of lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing.</p>
-                        </div>
-                        <div class="single_wrap">
-                            <h4>Responsibility</h4>
-                            <ul>
-                                <li>The applicants should have experience in the following areas.</li>
-                                <li>Have sound knowledge of commercial activities.</li>
-                                <li>Leadership, analytical, and problem-solving abilities.</li>
-                                <li>Should have vast knowledge in IAS/ IFRS, Company Act, Income Tax, VAT.</li>
-                            </ul>
-                        </div>
-                        <div class="single_wrap">
-                            <h4>Qualifications</h4>
-                            <ul>
-                                <li>The applicants should have experience in the following areas.</li>
-                                <li>Have sound knowledge of commercial activities.</li>
-                                <li>Leadership, analytical, and problem-solving abilities.</li>
-                                <li>Should have vast knowledge in IAS/ IFRS, Company Act, Income Tax, VAT.</li>
-                            </ul>
-                        </div>
-                        <div class="single_wrap">
-                            <h4>Benefits</h4>
-                            <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing.</p>
-                        </div>
-                        <div class="border-bottom"></div>
-                        <div class="pt-3 text-end">
-                            <a href="#" class="btn btn-secondary">Save</a>
-                            <a href="#" class="btn btn-primary">Apply</a>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow border-bottom-primary border-right-primary">
+                        <div class="job_sumary">
+                            <div class="summery_header pb-1 pt-4">
+                                <h3>Job Summary</h3>
+                            </div>
+                            <div class="job_content pt-3">
+                                <ul>
+                                    <li>Published on: <span>{{date('d-m-y', strtotime($job->mj_start_date))}}</span></li>
+                                    <li>Salary:
+                                        <span>
+                                            @if ($job->mj_gaji_show == 1)
+                                                @if ($job->mj_gaji_start == $job->mj_gaji_end)
+                                                    Rp{{ number_format($job->mj_gaji_start, 0, ".", ".") }}
+                                                @else
+                                                    Rp{{ number_format($job->mj_gaji_start, 0, ".", ".") }} -
+                                                    Rp{{ number_format($job->mj_gaji_end, 0, ".", ".") }}
+                                                @endif
+                                            @else
+                                                Tidak Ditampilkan
+                                            @endif
+                                        </span>
+                                    </li>
+                                    <li>Location: <span>{{$job->location}}</span></li>
+                                    <li>Job Status: <span>{{$job->job_type}}</span></li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
+                    @include('pages.main.job.component.company')
                 </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card shadow border-bottom-primary border-right-primary">
-                    <div class="job_sumary">
-                        <div class="summery_header pb-1 pt-4">
-                            <h3>Job Summery</h3>
-                        </div>
-                        <div class="job_content pt-3">
-                            <ul>
-                                <li>Published on: <span>12 Nov, 2019</span></li>
-                                <li>Vacancy: <span>2 Position</span></li>
-                                <li>Salary: <span>50k - 120k/y</span></li>
-                                <li>Location: <span>California, USA</span></li>
-                                <li>Job Nature: <span> Full-time</span></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                @include('pages.main.job.component.company')
             </div>
         </div>
-    </div>
-</section>
+    </section>
+    <script>
+        document.getElementById('applyButton').addEventListener('click', function (event) {
+            event.preventDefault();
+
+            @if(session('logged_in'))
+                @if(!$userDetail)
+                    Swal.fire({
+                        title: 'Info',
+                        text: 'Please complete the account details first before apply.',
+                        icon: 'info',
+                        confirmButtonText: 'OK'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            window.location.href = "{{ route('accountDetail') }}";
+                        }
+                    });
+                @else
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = "{{ route('job.apply', $job->mj_id) }}";
+
+                    const csrfToken = document.createElement('input');
+                    csrfToken.type = 'hidden';
+                    csrfToken.name = '_token';
+                    csrfToken.value = "{{ csrf_token() }}";
+                    form.appendChild(csrfToken);
+
+                    document.body.appendChild(form);
+                    form.submit();
+                @endif
+            @else
+                Swal.fire({
+                    title: 'Info',
+                    text: 'You must login first.',
+                    icon: 'info',
+                    confirmButtonText: 'OK'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = "{{ route('login') }}";
+                    }
+                });
+            @endif
+        });
+    </script>
 @endsection

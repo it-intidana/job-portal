@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Majors;
 use App\Models\PCommon;
 use App\Models\MUser;
 use App\Models\TFiles;
 use App\Models\TImages;
+use App\Models\TJobApply;
 use App\Models\TLogEmail;
 use App\Models\TUserDetail;
+use App\Models\University;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -128,8 +131,7 @@ class User extends Controller
         $specialCharacter = "!@#$%^&*()_+[]{}|;:,.<>\/?-";
         $special = substr(str_shuffle($specialCharacter), 0, 2);
 
-        $password = $upperCase . $lowerCase . $number . $special;
-        return str_shuffle($password);
+        return str_shuffle($upperCase . $lowerCase . $number . $special);
     }
 
     public function resetPassword(Request $request)
@@ -314,18 +316,24 @@ class User extends Controller
     public function accountDetail()
     {
         $educations = PCommon::where('pc_fieldnm', 'EDUCATION')->get();
-        $maritalStatuses = PCommon::where('pc_fieldnm', 'MARRIED')->get();
+        $maritalStatuses = PCommon::where('pc_fieldnm', 'JOINNOTICE')->get();
         $experiences = PCommon::where('pc_fieldnm', 'EXPERIENCE')->get();
 
         $userId = session('user_id');
         $userDetail = TUserDetail::where('tsd_user_id', $userId)->first();
         $userFile = TFiles::where('tf_user_id', $userId)->first();
 
+        $universityName = University::where('univ_id', $userDetail->tsd_university)
+            ->value('nama_universitas');
+
+        $majorName = Majors::where('jurusan_id', $userDetail->tsd_major)
+            ->value('nama_jurusan');
+
         $user = MUser::where('mu_id', $userId)->first();
         $userImage = TImages::where('ti_user_id', $userId)->first();
         $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
 
-        return view('pages.main.user.accountDetail', compact('user', 'profileImage', 'educations', 'maritalStatuses', 'experiences', 'userDetail', 'userFile'));
+        return view('pages.main.user.accountDetail', compact('user', 'profileImage', 'educations', 'maritalStatuses', 'experiences', 'userDetail', 'userFile', 'universityName', 'majorName'));
     }
 
     public function imageUser(Request $request)
@@ -367,20 +375,25 @@ class User extends Controller
             'umur' => 'required',
             'gender' => 'required',
             'education' => 'required',
-            'married' => 'required',
+            'joinNotice' => 'required',
+            'university_id' => 'required',
+            'majors_id' => 'required',
+            'gpa' => 'required',
             'experience' => 'required',
             'salary' => 'required',
             'alamat' => 'required',
 
         ], [
-            'umur.required' => 'Umur perlu diisi.',
-            'gender.required' => 'Jenis Kelamin perlu diisi.',
+            'umur.required' => 'Age perlu diisi.',
+            'gender.required' => 'Gender perlu diisi.',
+            'university_id.required' => 'Universitas perlu diisi.',
+            'majors_id.required' => 'Jurusan perlu diisi.',
+            'gpa.required' => 'IPK perlu diisi.',
             'education.required' => 'Pendidikan terakhir perlu diisi.',
-            'married.required' => 'Status pernikahan perlu diisi.',
+            'joinNotice.required' => 'Waktu join perlu diisi.',
             'experience.required' => 'Pengalaman perlu diisi.',
             'salary.required' => 'Ekspektasi gaji perlu diisi.',
             'alamat.required' => 'Alamat perlu diisi.',
-
         ]);
 
         if ($validator->fails()) {
@@ -399,8 +412,11 @@ class User extends Controller
             $userDetail->update([
                 'tsd_umur' => $request->umur,
                 'tsd_gender' => $request->gender,
+                'tsd_university' => $request->university_id,
+                'tsd_major' => $request->majors_id,
+                'tsd_gpa' => $request->gpa,
                 'tsd_education' => $request->education,
-                'tsd_married' => $request->married,
+                'tsd_join_notice' => $request->joinNotice,
                 'tsd_experience' => $request->experience,
                 'tsd_salary' => $request->salary,
                 'tsd_alamat' => $request->alamat,
@@ -411,8 +427,11 @@ class User extends Controller
                 'tsd_user_id' => $userId,
                 'tsd_umur' => $request->umur,
                 'tsd_gender' => $request->gender,
+                'tsd_university' => $request->university_id,
+                'tsd_major' => $request->majors_id,
+                'tsd_gpa' => $request->gpa,
                 'tsd_education' => $request->education,
-                'tsd_married' => $request->married,
+                'tsd_join_notice' => $request->joinNotice,
                 'tsd_experience' => $request->experience,
                 'tsd_salary' => $request->salary,
                 'tsd_alamat' => $request->alamat,
@@ -488,6 +507,30 @@ class User extends Controller
         return redirect()->back();
     }
 
+    public function listJobUser()
+    {
+        $userId = session('user_id');
+        $user = MUser::where('mu_id', $userId)->first();
+        $userImage = TImages::where('ti_user_id', $userId)->first();
+        $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
+        $jobList = TJobApply::getAllJobApplyUser($userId);
+        return view('pages.main.user.job_apply', compact('user', 'profileImage', 'jobList'));
+    }
+
+    public function searchUniversity(Request $request)
+    {
+        $search = $request->query('q');
+        $university = University::where('nama_universitas', 'LIKE', "%{$search}%")->get();
+        return response()->json($university);
+    }
+
+    public function searchMajor(Request $request)
+    {
+        $search = $request->query('q');
+        $majors = Majors::where('nama_jurusan', 'LIKE', "%{$search}%")->get();
+        return response()->json($majors);
+    }
+
     // user internal
     public function profileUserPIC()
     {
@@ -496,11 +539,5 @@ class User extends Controller
         $userImage = TImages::where('ti_user_id', $userId)->first();
         $profileImage = $userImage ? asset('images/profile/' . $userImage->ti_url) : asset('images/default-profile.png');
         return view('pages.dashboard.user.profile', compact('user', 'profileImage'));
-    }
-
-    public function listUser()
-    {
-        $users = MUser::where('mu_role', 'RL2')->get();
-        return view('pages.dashboard.master.user.index', compact('users'));
     }
 }

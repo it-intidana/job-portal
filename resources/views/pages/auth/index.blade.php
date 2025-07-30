@@ -10,11 +10,11 @@
                     <form action="{{ url('/login') }}" method="POST">
                     @csrf
                         <div class="mb-3">
-                            <label for="" class="mb-2">Email*</label>
+                            <label for="" class="mb-2">Email <small class="text-danger mt-2">*</small></label>
                             <input type="text" name="email" id="email" class="form-control" placeholder="example@example.com">
                         </div> 
                         <div class="mb-3">
-                            <label for="" class="mb-2">Password*</label>
+                            <label for="" class="mb-2">Password <small class="text-danger mt-2">*</small></label>
                             <input type="password" name="password" id="password" class="form-control" placeholder="Enter Password">
                             <img src="{{ asset('images/eye.png') }}" alt="Show Password" class="eye-icon"
                                 id="togglePassword1"
